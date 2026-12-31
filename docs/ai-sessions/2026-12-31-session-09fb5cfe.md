@@ -1662,8 +1662,103 @@ I'll check that your last push arrived before changing the deck.
 
 Both slides now fit. The glossary is dense, as 64 terms on one page must be, but readable. A quick test that `--week 2` really moves the highlight, then the export and commit:
 
-<details><summary>Actions run (1)</summary>
+<details><summary>Actions run (3)</summary>
 
 - `Bash`: Test week highlight, export PDF, commit and try push
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+
+</details>
+
+### 🤖 Assistant
+
+This time the Git panel push finished without asking for a login. Checking it actually reached GitHub, and that every link in the new PDF opens:
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Confirm push and check all PDF links
+
+</details>
+
+### 🤖 Assistant
+
+I've added both slides; the deck is now 23 slides and committed locally. It isn't on GitHub yet: the Git panel opened but the push didn't complete, so your two new commits are still waiting. Check JupyterLab for the credentials window and enter your username and token. If it isn't there, open the Git panel and click **Push**.
+
+That's also why one link in the PDF doesn't work yet: the new glossary file isn't on GitHub. The other 44 links all open.
+
+**New slide 3: the FDE lifecycle, end to end:**
+- **Top row:** the five FDE stages from Day 1 (Discover → Frame and value → Design options → Build and harden → Prove and present).
+- **Below it:** the four weeks, each placed under the stages it covers.
+  - **Week 1 (Sprint 1, Days 1–6):** spans the first three stages, with its deliverables under each stage. It's highlighted as **"● THIS WEEK"**.
+  - **Week 2:** build (triage call, knowledge base, approval flow).
+  - **Week 3:** deploy, integrate, secure.
+  - **Week 4:** prove, observe, operate.
+- **Under the weeks:** a note that week 1 already looped back twice, and that the capstone follows.
+- **Moving the highlight next week:** one command does it:
+  ```
+  python3 scripts/build_showcase.py --week 2
+  ```
+  Week 1 then shows as "✔ Done", week 2 as "This week", and weeks 3–4 as upcoming. I tested it.
+
+**New slide 5: glossary, one page:**
+- **64 terms**, each with a short explanation, grouped by where they first matter:
+  - **Domain basics:** trade break, SSI, T+1, four-eyes and so on.
+  - **Then by course day and deck step:** Day 1 · Steps 01–03, Day 2 · Steps 04–05, through Day 6 · Steps 13–14.
+- **Generated from `docs/glossary.md`:** that file is also in the repo for reading, so the slide and the document can't drift apart.
+- **Text size:** fitting 64 terms on one slide means the text is small. The full glossary in Git is the version to share for reading.
+- **Index slide:** now links to both new slides.
+
+**Also fixed:**
+- **A ✔ styling bug:** the check mark was appearing in front of every bold word in the "bottom line" boxes.
+- **Checks:** nothing overflows in light or dark mode, the secret scan is clean, all 12 tests pass, and the deck copies in `00 START HERE - Sprint 1` are refreshed.
+
+Reply **"done"** once the push completes, and I'll recheck that the glossary link works.
+
+Files are in `FDE Training/sdc/`:
+- docs/sprint-review/sprint1-showcase.pdf
+- docs/sprint-review/sprint1-showcase.html
+- docs/glossary.md
+
+## 🧑 You
+
+this is very good.
+few changes
+1. sle 1/2 should not immediately mention trhe solution yet, its more about the problem and the project, what do you think?
+2. dont mention trainer realtes narrative or points, it should be a reverse knowledge transfer kind for the trainer from us. and should be like a education recap slide for participants and a project slide for leaders.
+3. terms you will hear - re word this as - Agentic  Terms Glossary or something like thaat
+
+### 🤖 Assistant
+
+Agreed on all three. Revealing the answer on slide 1 kills the story: leaders should see the problem first and reach the recommendation at the end. I'll also make the framing two-track throughout: each step slide becomes a **concept recap** for participants and a **business takeaway** for leaders, with no trainer-facing remarks. First, every trainer- or course-flavoured phrase in the builder:
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Find trainer/course references and early solution mentions
+- `Bash`: List trainer/course and solution mentions by line
+- `Bash`: Apply problem-first framing, two-track labels, glossary rename
+- `Bash`: Rebuild, verify no solution on slides 1–2, render checks
+
+</details>
+
+### 🤖 Assistant
+
+Slides 1–3 no longer mention the solution, and nothing in the deck refers to the trainer. The index slide now runs 21px over because of the longer reading guide, so I'll shorten it.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Shorten index note and re-render both themes
+- `Read`: /tmp/shots/v-01.png
+- `Read`: /tmp/shots/v-02.png
+- `Read`: /tmp/shots/v-07.png
+
+</details>
+
+### 🤖 Assistant
+
+The changes read as intended: the story opens with the problem, and each step speaks to both audiences. Exporting the PDF, committing, and starting the push:
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Export PDF, commit and try push
 
 </details>
