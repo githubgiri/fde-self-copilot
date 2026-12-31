@@ -18,6 +18,10 @@ TK = json.loads((ROOT / "evals/results/token_cost_model.json").read_text())
 TO = TK["options"]
 GH = "https://github.com/githubgiri/fde-self-copilot"
 OWNER = "Giri Prasath Velumani"
+import argparse  # noqa: E402
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--week", type=int, default=1, help="current week to highlight on the lifecycle slide (1-4)")
+CURRENT_WEEK = _ap.parse_args().week
 
 
 def gh(path):
@@ -126,7 +130,7 @@ WEEK = [
 rows = "".join(f'<tr><td><b>{d}</b></td><td>{t}</td><td>{p}</td><td>' + " · ".join(f'<a href="#st{k}">Step {k:02d}</a>' for k in range(r[0], r[1] + 1)) + "</td></tr>"
                for d, t, p, r in WEEK)
 plain("index", "INDEX", "Week 1 at a glance: what we learned, and where it shows up", "Days 1 to 6 · Modules 1 and 2", f"""
-<div class="goal"><b>Sprint 1 objective:</b> turn a vague ask (<i>"use AI on our breaks"</i>) into a <b>measured problem</b>, a <b>value case</b> and a <b>recommended solution option</b>.<br><span class="small">Each step: 📘 the concept → 🛠 how we used it → ✔ why it matters → 📁 the artefact in Git</span></div>
+<div class="goal"><b>Sprint 1 objective:</b> turn a vague ask (<i>"use AI on our breaks"</i>) into a <b>measured problem</b>, a <b>value case</b> and a <b>recommended solution option</b>.<br><span class="small">Each step: 📘 the concept → 🛠 how we used it → ✔ why it matters → 📁 the artefact in Git · See also: <a href="#lifecycle">the lifecycle</a> · <a href="#glossary">the glossary</a></span></div>
 <table class="t mini"><tr><th>Day</th><th>Concepts covered</th><th>Applied in the project as</th><th>Go to</th></tr>{rows}
 <tr><td><b>Close</b></td><td>For leadership</td><td>Recommendation and ask · risks and controls · Sprint 1 close and next steps</td><td><a href="#ask">Ask</a> · <a href="#risks">Risks</a> · <a href="#close">Close</a></td></tr></table>
 """)
@@ -333,6 +337,69 @@ bash scripts/check_secrets.sh &amp;&amp; PYTHONPATH=src pytest -q tests</pre>"""
       "Every number in this deck comes from a script in the repo and can be rerun.",
       [("Repository", "")])
 
+# ---------------------------------------------------------------- lifecycle (end to end) and glossary
+STAGES = [("01", "Discover", "People, pain, data, systems"), ("02", "Frame and value", "Problem, metrics, ROI"),
+          ("03", "Design options", "Buy, build, workflow, agent"), ("04", "Build and harden", "Prototype, deploy, integrate, secure"),
+          ("05", "Prove and present", "Evals, observability, readout")]
+WEEKS = [  # (week, sprint, days, grid columns, theme, deliverables, increments)
+    (1, "Sprint 1", "Days 1–6", "1 / 4", "Discover · frame · value · options",
+     ["Stakeholder map · 3 interviews · systems inventory", "Problem statement · success criteria · ROI", "Costed options · matrix · recommendation: B"], "1.0–1.9"),
+    (2, "Sprint 2", "Days 7–11", "4 / 5", "Build the copilot",
+     ["Triage call, tools", "SOP knowledge base", "Approval flow"], "2.1–2.9"),
+    (3, "Sprint 3", "Days 12–16", "5 / 6", "Deploy, integrate, secure",
+     ["Deployed, callable", "Legacy batch round trip", "Threat model, red-team"], "3.1–3.9"),
+    (4, "Sprint 4", "Days 17–19", "6 / 7", "Prove, observe, operate",
+     ["Golden set, evals", "Dashboard, eval gate", "Executive readout"], "4.1–4.8"),
+]
+
+
+def week_state(w):
+    return "done" if w < CURRENT_WEEK else "now" if w == CURRENT_WEEK else "next"
+
+
+stage_cells = "".join(
+    f'<div class="stg" style="grid-column:{i + 1 if i < 3 else ("4 / 6" if i == 3 else "6 / 7")}"><span>{n}</span><b>{t}</b><small>{d}</small></div>'
+    for i, (n, t, d) in enumerate(STAGES))
+week_cells = ""
+for w, sp, days, cols, theme, items, inc in WEEKS:
+    st = week_state(w)
+    badge = {"done": "✔ Done", "now": "● THIS WEEK", "next": "Upcoming"}[st]
+    body_ = (f'<ul class="three">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>") if w == 1 else ul(items)
+    week_cells += (f'<div class="wk {st}" style="grid-column:{cols}"><div class="wkh"><b>Week {w}</b><span class="badge">{badge}</span></div>'
+                   f'<div class="wkd">{sp} · {days} · inc. {inc}</div><div class="wkt">{theme}</div>{body_}</div>')
+LIFECYCLE = (f'<header class="sh"><span class="kick">LIFECYCLE</span><h2>The FDE lifecycle, end to end, for this project</h2>'
+             f'<span class="inc">Highlighted: week {CURRENT_WEEK}</span></header>'
+             f'<div class="lc"><div class="lc-row">{stage_cells}</div><div class="lc-row weeks">{week_cells}</div></div>'
+             '<p class="small">A <b>loop, not a line</b>: week 1 already looped back twice (ticket data corrected the baseline; the switch to Bedrock KB / Flows / Agents re-ran the cost model). After week 4: the capstone, Days 19–22.</p>'
+             '<div class="why"><b>Bottom line</b> Week 1 took the project through the first three stages: we know <b>what</b> to build and <b>why</b>. '
+             'Weeks 2 to 4 build it, harden it and prove it against the same success criteria.</div>'
+             f'<p class="art"><b>In Git</b> {a("Project brief: sprint plan", "README.md")} · {a("Sprint 1 retro and handover", "docs/sprint-review/sprint1-retro.md")}</p>')
+
+
+def glossary_groups():
+    """Parse docs/glossary.md: '## Group' headings and '| Term | Meaning |' rows → short definitions for the slide."""
+    groups, cur = [], None
+    for line in (ROOT / "docs/glossary.md").read_text().splitlines():
+        if line.startswith("## "):
+            cur = [line[3:].strip(), []]
+            groups.append(cur)
+        elif line.startswith("| ") and cur and not line.startswith("| Term") and not line.startswith("|---"):
+            term, meaning = [c.strip() for c in line.strip("|").split("|")][:2]
+            short = meaning
+            cur[1].append((term, short))
+    return groups
+
+
+gg = "".join(f'<div class="gg"><h4>{html.escape(g)}</h4><dl>' + "".join(f"<dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd>" for t, d in items) + "</dl></div>"
+             for g, items in glossary_groups())
+GLOSSARY = ('<header class="sh"><span class="kick">GLOSSARY</span><h2>Terms you will hear, grouped by step</h2><span class="inc">One page · source: docs/glossary.md</span></header>'
+            f'<div class="gl">{gg}</div><p class="art"><b>In Git</b> {a("Glossary", "docs/glossary.md")}</p>')
+
+_ids = [i for i, _ in SLIDES]
+SLIDES.insert(_ids.index("index"), ("lifecycle", LIFECYCLE))
+_ids = [i for i, _ in SLIDES]
+SLIDES.insert(_ids.index("index") + 1, ("glossary", GLOSSARY))
+
 # ================================================================== render
 CSS = """
 .viz-root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#898781;
@@ -361,7 +428,7 @@ a{color:var(--series-1)}
 .col.concept{background:var(--wash2)}.col.project{border-color:var(--series-1)}
 .col ul{margin:.2em 0;padding-left:1.2em}.col li{margin:.3em 0}
 .why{border-left:4px solid var(--series-1);background:var(--wash);padding:.55em 1em;margin:.9em 0 .35em;border-radius:0 8px 8px 0}
-.why b{margin-right:.5em}.why b::before{content:"✔ "}
+.why>b:first-child{margin-right:.5em}.why>b:first-child::before{content:"✔ "}
 .art{font-size:.84em;color:var(--text-secondary);margin:.15em 0 0}.art b{color:var(--text-primary);margin-right:.4em}.art b::before{content:"📁 "}
 .t{border-collapse:collapse;width:100%;margin:.3em 0 .5em;font-size:.92em}.t.mini{font-size:.86em}
 .t th,.t td{text-align:left;padding:.36em .55em;border-bottom:1px solid var(--grid);vertical-align:top}
@@ -382,6 +449,20 @@ a{color:var(--series-1)}
 .ask{font-size:1.1em;border:2px solid var(--series-1);border-radius:10px;padding:.7em 1em;margin-bottom:.6em}
 pre{background:var(--page);border:1px solid var(--border);border-radius:8px;padding:.6em .9em;font-size:.8em;overflow-x:auto;margin:.5em 0}
 code{font-size:.9em}ul.nots li::marker{content:"✕  ";color:var(--crit)}
+.lc{display:flex;flex-direction:column;gap:.6em;margin:.2em 0 .4em}.lc-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.5em}
+.stg{background:var(--wash2);border:1px solid var(--border);border-radius:10px;padding:.5em .7em;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,4% 50%)}
+.stg span{color:var(--series-1);font-weight:700;margin-right:.4em}.stg small{display:block;color:var(--text-secondary);font-size:.8em}
+.wk{border:1px dashed var(--axis);border-radius:10px;padding:.5em .8em;color:var(--text-secondary);font-size:.86em}
+.wk ul{margin:.2em 0;padding-left:1.1em}.wk li{margin:.1em 0}.wkh{display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap}
+.wkh .badge{margin-left:auto;font-size:.8em;font-weight:700;white-space:nowrap}.wkt{font-weight:700;color:var(--text-primary);margin:.15em 0}
+.wki{font-size:.8em;color:var(--muted)}.wk.now{border:3px solid var(--series-1);background:var(--wash);color:var(--text-primary)}
+.wk.now .badge{color:var(--series-1)}.wk.done{border-style:solid;opacity:.75}.wk.done .badge{color:var(--good)}
+.gl{columns:4;column-gap:1.2em;font-size:.56em;line-height:1.24}.gg{break-inside:avoid;margin:0 0 .5em}
+.gg h4{margin:0 0 .25em;color:var(--series-1);font-size:1.05em;border-bottom:1px solid var(--grid);padding-bottom:.15em}
+.gg dl{margin:0}.gg dt{font-weight:700;display:inline}.gg dt::after{content:" — ";font-weight:400;color:var(--muted)}
+.gg dd{display:inline;margin:0;color:var(--text-secondary)}.gg dd::after{content:"";display:block;margin-bottom:.18em}
+ul.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;list-style:none;padding:0;margin:.3em 0}ul.three li{border-left:3px solid var(--series-1);padding-left:.5em}
+.wkd{font-size:.82em;color:var(--muted)}
 .mx{display:grid;grid-template-columns:1fr;gap:.2em}
 .chart{width:100%;height:auto;max-height:34vh;overflow:visible}.chart text{font-family:inherit}
 .chart .grid{stroke:var(--grid)}.chart .axis{stroke:var(--axis)}.chart .ref{stroke:var(--text-secondary);stroke-dasharray:4 4}
