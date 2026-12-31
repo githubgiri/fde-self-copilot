@@ -1,0 +1,8 @@
+{
+  "_comment": "Sandbox budget with alarms (Platform and DevOps, Sprint 1 / Day 4). Apply with: aws budgets create-budget --account-id <ACCOUNT_ID> --budget file://infra/budgets/budget.json --notifications-with-subscribers file://infra/budgets/notifications.json . Never commit the account ID.",
+  "BudgetName": "sdc-sandbox-monthly",
+  "BudgetLimit": { "Amount": "150", "Unit": "USD" },
+  "TimeUnit": "MONTHLY",
+  "BudgetType": "COST",
+  "CostFilters": { "TagKeyValue": ["user:project$sdc"] }
+}
