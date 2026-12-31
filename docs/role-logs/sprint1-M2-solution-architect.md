@@ -1,4 +1,4 @@
-# Role log: Sprint 1 · Solution Architect (M2 `<name>`)
+# Role log: Sprint 1 · Solution Architect (Giri Prasath Velumani)
 *Draft. Personalise before the gate.*
 
 **Owned:** solution spectrum scan, systems inventory, as-is map, cost model with the Pricing Calculator (1.7), weights facilitation and options matrix and scoring (1.8), recommendation and sensitivity table.
@@ -16,7 +16,7 @@
 
 **My five-line pick:** B · fixed path for 80% of breaks · cheapest to run and auditable · risk: injection can steer routing · C for corporate actions if an in-region robust model appears.
 
-## Handover note → Sprint 2 Architect (M3)
+## Handover note → Sprint 2 (self-handover: notes for when I next wear the Solution Architect hat)
 - **Open:** calculator links; vector store choice (OpenSearch Serverless vs S3 Vectors) to be justified in 2.3; approved region.
 - **Decisions:** option B; fixed-edge graph; Settlement Core write is always a deterministic, approved step.
 - **Watch:** keep the agent's choices inside bounded nodes. The 2.9 diagram must map every box to a service and define failure handling (model timeout, tool error, empty retrieval).

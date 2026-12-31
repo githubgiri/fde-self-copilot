@@ -20,7 +20,7 @@ If it fails, log the exact error for eClerx IT (Day 1 rule) and ask the facilita
 | Key | Values | Used for |
 |---|---|---|
 | `project` | `sdc` | Budget filter, cost explorer |
-| `team` | `<team-name>` | Separate teams sharing an account |
+| `team` | `solo-giri` | Separate teams sharing an account |
 | `env` | `sandbox` / `pilot` | Never mix pilot and sandbox spend |
 | `component` | `kb`, `vector-store`, `workflow`, `agent`, `mcp-trade`, `mcp-ssi`, `batch`, `observability` | Cost per component → cost per break |
 | `owner-role` | `platform`, `builder`, `trust` | Who to ask before deleting |

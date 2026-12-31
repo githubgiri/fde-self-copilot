@@ -1,4 +1,4 @@
-# Role log: Sprint 1 · AI Builder (M3 `<name>`)
+# Role log: Sprint 1 · AI Builder (Giri Prasath Velumani)
 *Draft. Personalise before the gate.*
 
 **Owned:** sandbox readiness and first Converse call (1.0), data profiling (`scripts/baseline_check.py`), feasibility spike, token measurements (Day 4), classify spike on 20 breaks and the A/B/C probe (Day 5).
@@ -18,7 +18,7 @@
 
 **My five-line pick:** B · a tiny model classifies well enough · the agent costs 14× in tokens for little gain · risk: injection fooled every model · re-test when type definitions and Guardrails are in.
 
-## Handover note → Sprint 2 Builder (M4)
+## Handover note → Sprint 2 (self-handover: notes for when I next wear the AI Builder hat)
 - **Open:** the data pack (rerun `baseline_check.py`); prompt with type definitions and ignore-instructions; stability (3 runs per case).
 - **Decisions:** Nova Micro for classify; Nova Pro for answer/draft; in-region model IDs only.
 - **Watch:** 2.1 needs **100% valid JSON with retry**. Use a tool schema (Day 4 notebook section 10). Log tokens and cost per call via `bedrock_util.converse`. Never pass full account numbers to the model.

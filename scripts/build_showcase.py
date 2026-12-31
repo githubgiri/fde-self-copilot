@@ -75,9 +75,9 @@ S(f"""<div class="title">
 <h1>Settlement Desk Copilot</h1>
 <p class="sub">Sprint 1 review: Discover, frame, value and options (Days 1 to 6)</p>
 <p class="meta">Client (fictional): Northbridge Securities, settlement operations desk<br>
-Group <b>&lt;n&gt;</b> · Team <b>&lt;n&gt;</b> · Presenter <b>&lt;name&gt;</b> · 31 Dec 2026</p>
+Solo project · Presenter <b>Giri Prasath Velumani</b> · 31 Dec 2026</p>
 <p class="answer">Recommendation: pilot <b>Option B</b>, a fixed workflow that gathers, checks and drafts, with an <b>analyst approving every action</b>, on SSI and allocation breaks. Handling time on those breaks drops <b>{V['slice_baseline_ssi_alloc']} → {B['slice_minutes']} min ({B['slice_saved_pct']}%)</b>.</p>
-<p class="fine">All money in USD (client INR figures converted at ₹88 = $1) · All data synthetic · AI-assisted artefacts (disclosed), reviewed by the team · Use the arrow keys to move</p></div>""")
+<p class="fine">All money in USD (client INR figures converted at ₹88 = $1) · All data synthetic · AI-assisted artefacts (disclosed), reviewed by the author · Use the arrow keys to move</p></div>""")
 
 S(f"""<h2>What the trainer asked for in Sprint 1, and where it is</h2>
 <table class="t dense"><tr><th>Trainer expectation (deck + Day 5 session)</th><th>Our artefact</th><th>Status</th></tr>
@@ -91,7 +91,7 @@ S(f"""<h2>What the trainer asked for in Sprint 1, and where it is</h2>
 <tr><td>Weight matrix: stakeholder weights, 3 options, scored 1 to 5 ("3.95 can beat 4.00")</td><td>{link('03-options/weights.md','weights')} · {link('03-options/options-matrix.md','matrix')} · {link('03-options/recommendation.md','recommendation')}</td><td>{OK}</td></tr>
 <tr><td>Synthetic data generated with the assistant</td><td>{link('../data/README.md','data pack')}: 5,000 trades, 300 tickets, 120 emails, 40 SOPs</td><td>{OK}</td></tr>
 <tr><td>Put the data into AWS stores (S3), not only local</td><td>Upload script + KMS bucket (Sprint 2 start)</td><td>{NEXT}</td></tr>
-<tr><td>One team GitHub repo; commits from every member, by role; roster emailed</td><td>Self repo pushed ({link('../README.md','fde-self-copilot')}); team repo PR + roster email pending</td><td>{TODO}</td></tr>
+<tr><td>Project GitHub repo; commits by role; link shared with the trainers</td><td>Solo project, all roles: {link('../README.md','fde-self-copilot')} (pushed); email the link to the trainers</td><td>{TODO}</td></tr>
 <tr><td>Golden dataset (hand-labelled ~40 cases)</td><td>Spec ready; 20-case signal set + answer key</td><td>{NEXT} (Sprint 4)</td></tr>
 </table>""")
 
@@ -252,7 +252,7 @@ bash scripts/check_secrets.sh &amp;&amp; PYTHONPATH=src pytest -q tests</pre>
 META = [  # (section title, increment tag, objective, label, conclusion, [(artefact label, repo path)])
  ("Sprint 1 scorecard: trainer expectations vs our artefacts", "Sprint 1 gate",
   "Show that every Sprint 1 expectation (project brief + Day 5 session) has an artefact, and what is still open.",
-  "Conclusion", "9 of 12 expectations are done. Two are planned next steps (S3 upload, golden set) and one is due today (team repo PR + roster email).",
+  "Conclusion", "9 of 12 expectations are done. Two are planned next steps (S3 upload, golden set). One is due today: email the repo link to the trainers, noting it is a solo project.",
   [("Repo README", "README.md"), ("docs/", "docs")]),
  ("The client's problem, in their numbers", "1.3 · 1.4",
   "Size the pain with the client's own numbers, each marked S (said), M (measured) or A (assumed).",
@@ -326,7 +326,7 @@ INDEX = (f'<header class="sh"><span class="secno">00</span><h2>Contents and Spri
          '<h3>Exit gate (mentor checks)</h3><ul>'
          '<li>Stakeholder map and problem statement with measurable success criteria, accepted by the client role-player</li>'
          '<li>Options matrix with cost and value rationale, and a preferred option</li>'
-         '<li>A role log for every member</li></ul>'
+         '<li>A role log for every role (solo project: one log per role, all by Giri Prasath Velumani)</li></ul>'
          '<h3>How each slide reads</h3><p class="note"><b>Objective</b> → content → <b>Conclusion / Deliverable</b> → <b>In Git</b> links to the artefact</p>'
          f'<p class="note">Repository: <a href="{GH}">{GH.replace("https://", "")}</a> · all data synthetic · all money in USD</p></div>'
          '<div><h3>Contents</h3><ol class="toc">' +

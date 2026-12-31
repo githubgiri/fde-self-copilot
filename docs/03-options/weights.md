@@ -23,13 +23,13 @@ Rule: weights come from **the client's priorities**, not ours. Changing them aft
 | **Total** | **100** | |
 
 ## Solo weights posted before agreement (Lab 1)
-| Member (role) | Fit | Cost | Feas. | Adopt. | Sec. | Main argument |
+| Role hat (solo) | Fit | Cost | Feas. | Adopt. | Sec. | Main argument |
 |---|---|---|---|---|---|---|
-| M1 Client Lead | 35 | 15 | 10 | 20 | 20 | Sponsor and ops lead care most about outcome and adoption |
-| M2 Architect | 30 | 15 | 20 | 10 | 25 | Legacy integration makes feasibility matter |
-| M3 AI Builder | 30 | 10 | 20 | 15 | 25 | Spike: tokens are cheap; injection is real |
-| M4 Platform | 25 | 25 | 20 | 10 | 20 | Run cost and support load |
-| M5 Trust and Eval | 25 | 10 | 15 | 15 | 35 | Compliance gate; confidential SSI |
+| Client Lead | 35 | 15 | 10 | 20 | 20 | Sponsor and ops lead care most about outcome and adoption |
+| Solution Architect | 30 | 15 | 20 | 10 | 25 | Legacy integration makes feasibility matter |
+| AI Builder | 30 | 10 | 20 | 15 | 25 | Spike: tokens are cheap; injection is real |
+| Platform and DevOps | 25 | 25 | 20 | 10 | 20 | Run cost and support load |
+| Trust and Eval | 25 | 10 | 15 | 15 | 35 | Compliance gate; confidential SSI |
 | **Agreed** | **30** | **15** | **15** | **15** | **25** | Biggest difference was security (20 to 35); settled at 25 because compliance and InfoSec can each stop the pilot |
 
-*(Solo rows: replace with what your teammates actually posted.)*
+*(Solo project: each row is the weighting I set while wearing that role's hat, before comparing them. The agreed set is the stakeholders' average above.)*

@@ -1,4 +1,4 @@
-# Role log: Sprint 1 · Client Lead (M1 `<name>`)
+# Role log: Sprint 1 · Client Lead (Giri Prasath Velumani)
 *Draft. Rewrite it in your own words before the Day 6 gate; you must be able to defend every line.*
 
 **Owned:** stakeholder map (1.1), lead interviewer for all three discovery interviews (1.3), problem statement (1.5), value narrative and ROI v1 (1.6), value case for option B (Day 5).
@@ -15,7 +15,7 @@
 
 **My five-line pick:** B · it meets the 16-min floor at USD 1.86 a break · every gatekeeper accepts draft-and-approve · risk: review time is unmeasured · A wins if the sponsor puts cost above outcome.
 
-## Handover note → Sprint 2 Client Lead (M2)
+## Handover note → Sprint 2 (self-handover: notes for when I next wear the Client Lead hat)
 - **Open:** problem statement confirmation date and changes (README); compliance's written answer on four-eyes; finance check of INR 12/min (USD 0.136); owners of trade capture and the confirmation platform.
 - **Decisions made:** pilot slice; capacity framing; full automation out of scope (reasons in problem-statement.md).
 - **Watch:** the sponsor may push "full automation" again at the Day 6 readout. Answer with the constraints, not with opinions. The ops lead needs to see analysts in control at the Sprint 2 demo.

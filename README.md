@@ -12,20 +12,18 @@ All data in this repo is synthetic. No real client data, no secrets, no model ke
 Problem statement: [docs/01-discovery/problem-statement.md](docs/01-discovery/problem-statement.md).
 Last confirmed with the client role-player: **_<date of the Day 3 Lab 2 confirmation>_**. Status: draft until the role-player confirms it.
 
-## Team and roles: Sprint 1 (Days 1 to 6)
-Group `<n>` · Team `<n>` · Team leads (lab access): `<TL1>`, `<TL2>` · Team channel: `<MS Teams link>`
-Roles come from the Hatchtra team sheet. Teams have 7 to 8 members, so **two people may share a role** (pair on it, both commit).
-Weekly roster emailed to Asheesh / Aman. Roles rotate every sprint; nobody repeats a role.
+## Owner and roles: Sprint 1 (Days 1 to 6)
+**Solo project: Giri Prasath Velumani** (GitHub `githubgiri`). Repo: https://github.com/githubgiri/fde-self-copilot
 
-| Role | Member(s) this sprint | Sprint 1 deliverables | Role log |
+The program defines five roles that rotate every sprint. Working solo, I play **every role in every sprint** and keep one role log per role, so each hat's decisions stay separate and reviewable. Cross-role review is done by switching hats (for example, reviewing the Architect's matrix as Trust and Eval), and recorded in the role logs.
+
+| Role | Owner | Sprint 1 deliverables | Role log |
 |---|---|---|---|
-| Client Lead | `<name>`, `<name>` | Stakeholder map, discovery interviews, problem statement, ROI v1, value case | [log](docs/role-logs/sprint1-M1-client-lead.md) |
-| Solution Architect | `<name>`, `<name>` | Solution spectrum, options matrix and scoring, cost model | [log](docs/role-logs/sprint1-M2-solution-architect.md) |
-| AI Builder | `<name>`, `<name>` | Data profiling, synthetic data pack, feasibility spike, sandbox readiness | [log](docs/role-logs/sprint1-M3-ai-builder.md) |
-| Platform and DevOps | `<name>` | Repo and CI skeleton, budgets and cost alarms, effort notes | [log](docs/role-logs/sprint1-M4-platform-devops.md) |
-| Trust and Eval | `<name>` | Success criteria into eval metrics, data sensitivity inventory, risk register | [log](docs/role-logs/sprint1-M5-trust-eval.md) |
-
-Every member writes their **own** role log and commits their **own** role's artefacts (evaluation is by individual commits per role).
+| Client Lead | Giri Prasath Velumani | Stakeholder map, discovery interviews, problem statement, ROI v1, value case | [log](docs/role-logs/sprint1-M1-client-lead.md) |
+| Solution Architect | Giri Prasath Velumani | Solution spectrum, options matrix and scoring, cost model | [log](docs/role-logs/sprint1-M2-solution-architect.md) |
+| AI Builder | Giri Prasath Velumani | Data profiling, synthetic data pack, feasibility spike, sandbox readiness | [log](docs/role-logs/sprint1-M3-ai-builder.md) |
+| Platform and DevOps | Giri Prasath Velumani | Repo and CI skeleton, budgets and cost alarms, effort notes | [log](docs/role-logs/sprint1-M4-platform-devops.md) |
+| Trust and Eval | Giri Prasath Velumani | Success criteria into eval metrics, data sensitivity inventory, risk register | [log](docs/role-logs/sprint1-M5-trust-eval.md) |
 
 ## Sprint 1 increments
 | ID | Increment | Where | Status |

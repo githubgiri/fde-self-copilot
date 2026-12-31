@@ -1,4 +1,4 @@
-# Role log: Sprint 1 · Platform and DevOps (M4 `<name>`)
+# Role log: Sprint 1 · Platform and DevOps (Giri Prasath Velumani)
 *Draft. Personalise before the gate.*
 
 **Owned:** repo and CI skeleton (1.0): layout, `.gitignore`, `scripts/check_secrets.sh`, `.github/workflows/ci.yml`, tests. Budgets and cost alarms + tag plan (Day 4). Effort and deployment notes per option (Day 5). Fixed floors and support lines in the cost model.
@@ -15,7 +15,7 @@
 
 **My five-line pick:** B · easiest to deploy and operate safely · a stranger can read the state machine · risk: support effort is a guess · A if the client's run team is very small.
 
-## Handover note → Sprint 2 Platform (M5)
+## Handover note → Sprint 2 (self-handover: notes for when I next wear the Platform and DevOps hat)
 - **Open:** apply the budget (or log the error for eClerx IT); activate cost allocation tags; check that CI runs on the first PR.
 - **Decisions:** tag keys `project, team, env, component, owner-role, data-class`.
 - **Watch:** the KB vector store is the first real cost. Create it with tags, choose S3 Vectors in the sandbox if allowed, and delete test resources after labs. Your Sprint 2 deliverables: packaging and deploy scripts, KB infra.
