@@ -1390,8 +1390,74 @@ All 38 links work. A final visual check of a framed slide in each theme:
 
 Both themes look right. Last, I'll refresh the copies in your start-here folder, then commit and push.
 
-<details><summary>Actions run (1)</summary>
+<details><summary>Actions run (3)</summary>
 
 - `Bash`: Refresh copies, commit and push the improved deck
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+
+</details>
+
+### 🤖 Assistant
+
+The sprint review deck is rebuilt as you asked, but it's not on GitHub yet: your cached login had expired. A Git credentials window should now be open in JupyterLab. Enter your GitHub username and paste your token, as before. If no window appeared, open the Git panel in the left sidebar and click **Push**.
+
+**What changed in the deck (now 16 slides):**
+- **Index slide (00):** the Sprint 1 objective, the three exit-gate checks, how to read each slide, the repo link, and a numbered contents list. In the HTML version, each contents entry jumps to its slide.
+- **Clear titles:** every slide has a numbered title (01–14) plus a tag showing its increment (for example "1.5" or "1.8").
+- **Objective** at the top of every slide.
+- **Conclusion or Deliverable** box at the bottom of every slide: a conclusion where the slide analyses something, a deliverable where it produces an artefact (problem statement, success criteria, recommendation, pilot ask).
+- **"In Git" links** under each slide to its documents and code on GitHub, for example `token_cost_model.py` on the cost slide and the spike code on the evidence slide.
+
+**Checks:**
+- The PDF has 16 pages and 38 clickable links, and I confirmed all 38 open on GitHub.
+- No slide overflows the screen in light or dark mode. The matrix slide was 25px over, so I tightened its text rather than shrink the font.
+- The links point at the files' current place on GitHub. They'll keep working as long as files aren't renamed or moved.
+
+**Before presenting:** slide 1 still has the `<name>` and group/team placeholders. I refreshed the deck and PDF copies in your `00 START HERE - Sprint 1` folder.
+
+Reply **"done"** once the push goes through, and I'll confirm on GitHub that both new commits (the deck and an updated chat log) arrived.
+
+Files are in `FDE Training/sdc/docs/sprint-review/`:
+- sprint1-showcase.pdf
+- sprint1-showcase.html
+
+## 🧑 You
+
+Remove teh name placeholders, I am doing as solo project - Giri Prasath Velumani
+
+replace and recreate using this
+
+### 🤖 Assistant
+
+I'll find every placeholder across the repo, the deck builder and your study files.
+
+<details><summary>Actions run (5)</summary>
+
+- `Bash`: Find name and team placeholders
+- `Bash`: Find team-rotation wording to adapt for a solo project
+- `Bash`: Replace placeholders with the solo owner name
+- `Bash`: Adapt deck for solo project, rebuild and check
+- `Read`: /tmp/shots/light-01.png
+
+</details>
+
+### 🤖 Assistant
+
+The title slide reads well, but its footer still says "reviewed by the team". I'll change that to "reviewed by the author", then set your full name on the commit identity.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Fix footer, rebuild, set full name, list unpushed commits
+
+</details>
+
+### 🤖 Assistant
+
+Nothing is unpushed, so your Git-panel push of the deck went through. I'll confirm against GitHub directly, then commit the name changes.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Verify remote, commit name changes, try push
 
 </details>
