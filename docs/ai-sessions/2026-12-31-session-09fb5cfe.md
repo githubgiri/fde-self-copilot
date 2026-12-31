@@ -1582,3 +1582,88 @@ At the bigger font only the index slide overflows, by about 100px. I'll compact 
 - `Bash`: Export PDF, run checks, commit Day 6 artefacts and deck
 
 </details>
+
+### 🤖 Assistant
+
+Three commits are ready. Let me try the push; if the cached login has expired, I'll open the Git panel dialog.
+
+<details><summary>Actions run (3)</summary>
+
+- `Bash`: Try pushing with any cached credentials
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+
+</details>
+
+### 🤖 Assistant
+
+I've rebuilt the sprint review deck in the structure you asked for. It's committed, but not on GitHub yet: the login had expired, so a Git credentials window should now be open in JupyterLab. Enter your username and token as before. If no window appeared, open the Git panel in the left sidebar and click **Push**.
+
+**New structure (21 slides):**
+1. **Title**, with the recommendation in one sentence.
+2. **Project overview on one page:** four headline numbers (1,200 breaks a day, 22 minutes each, 6% still open after T+2, $3.00 a break). Then four boxes: the problem, what we're building, what we recommend, where we are.
+3. **Week 1 at a glance (the index):** Days 1 to 6 as a table, covering the concepts taught, how each was applied in the project, and clickable links to the matching steps.
+4. **Steps 01–14, one concept per slide, in course order.** Each slide has two columns: **📘 the concept** (what the course taught) and **🛠 in this project** (what we did with it). Below that is a **✔ Why it matters** line that works for leadership, then **📁 In Git** links to the actual files.
+   - **Day 1:** way of working, stakeholders, the "is it an agent?" ladder.
+   - **Day 2:** interviews, success criteria.
+   - **Day 3:** problem framing, process map and value story, ROI.
+   - **Day 4:** solution spectrum, cost of AI model calls.
+   - **Day 5:** evidence from tests, the trade-off matrix with its chart.
+   - **Day 6:** the AWS reference map with least privilege, LLM fundamentals.
+5. **Leadership close:** the recommendation and ask (the $52k pilot, go/no-go criteria, what would change our mind), risks and controls, and Sprint 1 close with Sprint 2 next steps.
+6. **Appendix:** how a technical reviewer can check and rerun everything.
+
+Wording is much shorter than before, and the text is bigger for projection. Nothing overflows a 1600×900 screen in light or dark mode.
+
+**Day 6 material added to the repo, so the Day 6 slides link to real files:**
+- **Lab A, individual recommendation:** the two-page version, following the brief's six parts.
+- **Lab B, AWS reference map:** one service per box, with the approval point marked. It shows the wide permission rule from the Day 6 slide (`bedrock:*` on everything) rewritten to grant only what's needed: two named models, one knowledge base, one Lambda. The policy files are in `infra/iam/`.
+- **Lab C, triage call design:** the record format with its allowed values (including "unknown"), the five-line system prompt, the read-only tool descriptions, and the "retry once, then hand to the analyst" rule. I also saved the record format as a schema file and checked it: the valid example passes and the invalid one is rejected.
+- **Lab D, Sprint 1 retro:** the exit-gate status, what to keep, stop and start, one action with an owner, and the handover.
+
+One design point surfaced for Sprint 2: Bedrock Flows has no step that pauses for a person. The approval wait therefore runs through Step Functions, which Day 6 covers.
+
+Reply **"done"** once the push completes. I'll then confirm the 3 new commits are on GitHub and check that every link in the PDF opens.
+
+Files are in `FDE Training/sdc/`:
+- docs/sprint-review/sprint1-showcase.pdf
+- docs/sprint-review/sprint1-showcase.html
+- docs/sprint-review/individual-recommendation.md
+- docs/04-architecture/reference-map.md
+- docs/04-architecture/triage-call-design.md
+- docs/sprint-review/sprint1-retro.md
+
+## 🧑 You
+
+Add a end to end fde lifecycle for this project and highlight which place is week 1, next week we highlight week 2 like that.
+can you add one slide to list all the terminologies we need to know with a short explanation and group them to which step it goes to.
+
+### 🤖 Assistant
+
+I'll check that your last push arrived before changing the deck.
+
+<details><summary>Actions run (11)</summary>
+
+- `Bash`: Check whether the last push reached GitHub
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/glossary.md
+- `Bash`: Add lifecycle and glossary slides; render and check fit
+- `Read`: /tmp/shots/new-03.png
+- `Read`: /tmp/shots/new-05.png
+- `Bash`: Shorten glossary, compact lifecycle cards, re-render
+- `Read`: /tmp/shots/new-05.png
+- `Read`: /tmp/shots/new-03.png
+- `Bash`: Fix check-mark selector, tighten glossary, re-render
+- `Read`: /tmp/shots/light-05.png
+- `Read`: /tmp/shots/dark-03.png
+
+</details>
+
+### 🤖 Assistant
+
+Both slides now fit. The glossary is dense, as 64 terms on one page must be, but readable. A quick test that `--week 2` really moves the highlight, then the export and commit:
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Test week highlight, export PDF, commit and try push
+
+</details>
