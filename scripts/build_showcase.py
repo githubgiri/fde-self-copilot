@@ -168,11 +168,11 @@ S(f"""<h2>Value narrative and ROI (CAPEX vs OPEX)</h2>
 
 S(f"""<h2>Three options, costed with real AWS prices</h2>
 <table class="t"><tr><th></th><th>A · Knowledge-base copilot</th><th>B · Deterministic workflow</th><th>C · Agent with approval</th></tr>
-<tr><td>Rung</td><td>Managed AWS (Bedrock KB)</td><td>Workflow (Step Functions / fixed graph)</td><td>Agent on AgentCore</td></tr>
+<tr><td>Built on (trainer's choice)</td><td>Bedrock Knowledge Bases</td><td>Bedrock Flows</td><td>Bedrock Agents</td></tr>
 <tr><td>Does</td><td>Answers SOP questions with citations</td><td>Classify → rules → lookups → cite → draft → <b>approve</b></td><td>Chooses tools and order → <b>approve</b></td></tr>
-<tr><td>Model tokens per break (measured on the pack)</td><td>$0.0075</td><td><b>$0.0038</b></td><td>$0.081 (57% reasoning)</td></tr>
-<tr><td>Model tokens per month</td><td>$198</td><td><b>$101</b></td><td>$2,132</td></tr>
-<tr><td>Cloud OPEX / month (Day 4 model: tokens without reasoning + vector store)</td><td>$626</td><td><b>$487</b></td><td>$1,568 (≈ $2,540 with reasoning)</td></tr>
+<tr><td>Model tokens per break (measured on the pack)</td><td>$0.0069</td><td><b>$0.0033</b></td><td>$0.069 (74% re-sent prompt)</td></tr>
+<tr><td>Model tokens per month</td><td>$182</td><td><b>$88</b></td><td>$1,816 ($991 with caching)</td></tr>
+<tr><td>Cloud OPEX / month (Day 4 model + vector store)</td><td>$626</td><td><b>$487</b></td><td>$1,568 (≈ $2,222 with measured tokens)</td></tr>
 <tr><td>CAPEX (build)</td><td>$28k</td><td>$75k</td><td>$126k</td></tr>
 <tr><td>Year-1 total cost</td><td><b>$46k</b></td><td>$101k</td><td>$185k</td></tr></table>
 <p class="lead">Model calls are a rounding error next to $3.00 of analyst time. <b>The search index (vector store) and people drive cost.</b> The biggest lever is S3 Vectors instead of OpenSearch Serverless: −$345/month. Prices came from the AWS Price List API and run up to 14× below the deck's teaching numbers. {link('03-options/cost-model.md','→')}</p>""")

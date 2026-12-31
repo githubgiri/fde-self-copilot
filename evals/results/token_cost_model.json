@@ -48,57 +48,25 @@
    "policy_pack": 884
   }
  },
- "prefixes": {
-  "prefix_a": 391,
+ "meta": {
   "prefix_b": 867,
-  "prefix_c": 1550,
+  "prefix_c": 2160,
   "case_nova": 55,
   "case_claude": 56,
   "facts_nova": 328,
   "facts_claude": 291,
-  "question": 10
+  "question": 10,
+  "avg_chunk_nova": 173,
+  "chunks": 45,
+  "retrieved_nova": 867,
+  "retrieved_claude": 902,
+  "flow_transitions_per_break": 8.2
  },
  "options": {
   "A": {
    "steps": [
     {
-     "step": "Q1 answer (history 0 tok)",
-     "share": 0.8,
-     "model": "nova-pro",
-     "in": 1901,
-     "cache_read": 0,
-     "cache_write": 0,
-     "out": 400,
-     "reasoning": 0,
-     "usd": 0.0028008,
-     "cached": false
-    },
-    {
-     "step": "Q2 answer (history 410 tok)",
-     "share": 0.8,
-     "model": "nova-pro",
-     "in": 2311,
-     "cache_read": 0,
-     "cache_write": 0,
-     "out": 400,
-     "reasoning": 0,
-     "usd": 0.0031288,
-     "cached": false
-    },
-    {
-     "step": "Q3 answer (history 820 tok)",
-     "share": 0.8,
-     "model": "nova-pro",
-     "in": 2721,
-     "cache_read": 0,
-     "cache_write": 0,
-     "out": 400,
-     "reasoning": 0,
-     "usd": 0.0034568000000000003,
-     "cached": false
-    },
-    {
-     "step": "query embeddings (3)",
+     "step": "Q1 query embedding",
      "share": 0.8,
      "model": "titan-embed-v2",
      "in": 30,
@@ -108,24 +76,108 @@
      "reasoning": 0,
      "usd": 6e-07,
      "cached": false
+    },
+    {
+     "step": "Q1 generate cited answer from 5 chunks",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 1227,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0022612444444444447,
+     "cached": false
+    },
+    {
+     "step": "Q2 query reformulation (history 410 tok)",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 820,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 30,
+     "reasoning": 0,
+     "usd": 0.000752,
+     "cached": false
+    },
+    {
+     "step": "Q2 query embedding",
+     "share": 0.8,
+     "model": "titan-embed-v2",
+     "in": 30,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 6e-07,
+     "cached": false
+    },
+    {
+     "step": "Q2 generate cited answer from 5 chunks",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 1227,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0022612444444444447,
+     "cached": false
+    },
+    {
+     "step": "Q3 query reformulation (history 820 tok)",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 1230,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 30,
+     "reasoning": 0,
+     "usd": 0.00108,
+     "cached": false
+    },
+    {
+     "step": "Q3 query embedding",
+     "share": 0.8,
+     "model": "titan-embed-v2",
+     "in": 30,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 6e-07,
+     "cached": false
+    },
+    {
+     "step": "Q3 generate cited answer from 5 chunks",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 1227,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0022612444444444447,
+     "cached": false
     }
    ],
    "per_break": {
-    "in": 5570.400000000001,
+    "in": 4656.8,
     "cache_read": 0.0,
     "cache_write": 0.0,
-    "out": 960.0,
+    "out": 1008.0,
     "reasoning": 0.0,
-    "usd": 0.007509600000000001
+    "usd": 0.006894026666666667
    },
-   "per_month_usd": 198.25344,
-   "per_year_usd": 2379.0412800000004,
-   "pack_eval_run_usd": 3.1540320000000004
+   "per_month_usd": 182.002304,
+   "per_year_usd": 2184.027648,
+   "pack_eval_run_usd": 2.8954912000000004
   },
   "B": {
    "steps": [
     {
-     "step": "classify (Nova Micro)",
+     "step": "Prompt node: classify break (Nova Micro)",
      "share": 1.0,
      "model": "nova-micro",
      "in": 307,
@@ -137,19 +189,7 @@
      "cached": false
     },
     {
-     "step": "extract fields from email (Nova Micro)",
-     "share": 0.6,
-     "model": "nova-micro",
-     "in": 142,
-     "cache_read": 0,
-     "cache_write": 0,
-     "out": 90,
-     "reasoning": 0,
-     "usd": 1.7556e-05,
-     "cached": false
-    },
-    {
-     "step": "rule checks: SSI compare, allocation sum, tolerance",
+     "step": "Condition node: route by type",
      "share": 1.0,
      "model": "code",
      "in": 0,
@@ -161,7 +201,31 @@
      "cached": false
     },
     {
-     "step": "retrieve SOP: query embedding",
+     "step": "Lambda node: lookups + rule checks (SSI, allocation, tolerance)",
+     "share": 1.0,
+     "model": "code",
+     "in": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 0.0,
+     "cached": false
+    },
+    {
+     "step": "Prompt node: extract fields from email (Nova Micro)",
+     "share": 0.6,
+     "model": "nova-micro",
+     "in": 142,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 90,
+     "reasoning": 0,
+     "usd": 1.7556e-05,
+     "cached": false
+    },
+    {
+     "step": "Knowledge base node: retrieve 5 chunks (embedding only)",
      "share": 1.0,
      "model": "titan-embed-v2",
      "in": 60,
@@ -173,19 +237,19 @@
      "cached": false
     },
     {
-     "step": "answer: cause + next step, cited (Nova Pro)",
+     "step": "Prompt node: answer, cited (Nova Pro)",
      "share": 1.0,
      "model": "nova-pro",
-     "in": 2775,
+     "in": 2142,
      "cache_read": 0,
      "cache_write": 0,
      "out": 170,
      "reasoning": 0,
-     "usd": 0.0027639680000000003,
+     "usd": 0.0022572124444444445,
      "cached": false
     },
     {
-     "step": "draft counterparty message (Nova Pro)",
+     "step": "Prompt node: draft message (Nova Pro)",
      "share": 0.6,
      "model": "nova-pro",
      "in": 1385,
@@ -198,90 +262,116 @@
     }
    ],
    "per_break": {
-    "in": 4058.2,
+    "in": 3425.2,
     "cache_read": 0.0,
     "cache_write": 0.0,
     "out": 348.0,
     "reasoning": 0.0,
-    "usd": 0.0038357796533333337
+    "usd": 0.003329024097777778
    },
-   "per_month_usd": 101.264582848,
-   "per_year_usd": 1215.174994176,
-   "pack_eval_run_usd": 1.6110274544
+   "per_month_usd": 87.88623618133333,
+   "per_year_usd": 1054.634834176,
+   "pack_eval_run_usd": 1.3981901210666667
   },
   "C": {
    "steps": [
     {
-     "step": "turn 1: read case, call get_trade + get_ssi",
+     "step": "step 1: think, call get_trade",
      "share": 1.0,
      "model": "sonnet-4.5",
-     "in": 56,
-     "cache_read": 1519,
-     "cache_write": 31,
-     "out": 120,
-     "reasoning": 700,
-     "usd": 0.014342533508237547,
-     "cached": true
+     "in": 2216,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 50,
+     "reasoning": 120,
+     "usd": 0.010116388508237548,
+     "cached": false
     },
     {
-     "step": "turn 2: read lookups, call search_sop",
+     "step": "step 2: think, call get_ssi",
      "share": 1.0,
      "model": "sonnet-4.5",
-     "in": 1070,
-     "cache_read": 1519,
-     "cache_write": 31,
-     "out": 60,
-     "reasoning": 700,
-     "usd": 0.016698997508237546,
-     "cached": true
+     "in": 2517,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 50,
+     "reasoning": 100,
+     "usd": 0.010779701708237548,
+     "cached": false
     },
     {
-     "step": "turn 3: read SOP passages, call propose_message",
+     "step": "step 3: think, search knowledge base",
      "share": 1.0,
      "model": "sonnet-4.5",
-     "in": 2630,
-     "cache_read": 1519,
-     "cache_write": 31,
-     "out": 300,
-     "reasoning": 700,
-     "usd": 0.02580699750823755,
-     "cached": true
+     "in": 2754,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 40,
+     "reasoning": 100,
+     "usd": 0.011397910508237548,
+     "cached": false
     },
     {
-     "step": "turn 4: confirm queued, final summary",
+     "step": "  KB retrieval inside the agent: query embedding",
+     "share": 1.0,
+     "model": "titan-embed-v2",
+     "in": 30,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 6e-07,
+     "cached": false
+    },
+    {
+     "step": "step 4: think, call propose_message (needs user confirmation)",
      "share": 1.0,
      "model": "sonnet-4.5",
-     "in": 2950,
-     "cache_read": 1519,
-     "cache_write": 31,
-     "out": 120,
-     "reasoning": 700,
-     "usd": 0.02389299750823755,
-     "cached": true
+     "in": 3796,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 250,
+     "reasoning": 150,
+     "usd": 0.019126580721003504,
+     "cached": false
+    },
+    {
+     "step": "step 5: after analyst confirms, final answer",
+     "share": 1.0,
+     "model": "sonnet-4.5",
+     "in": 4216,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 150,
+     "reasoning": 60,
+     "usd": 0.017377580721003507,
+     "cached": false
     }
    ],
    "per_break": {
-    "in": 6706.0,
-    "cache_read": 6076.0,
-    "cache_write": 124.0,
-    "out": 600.0,
-    "reasoning": 2800.0,
-    "usd": 0.08074152603295019
+    "in": 15529.0,
+    "cache_read": 0.0,
+    "cache_write": 0.0,
+    "out": 540.0,
+    "reasoning": 530.0,
+    "usd": 0.06879876216671965
    },
-   "per_month_usd": 2131.576287269885,
-   "per_year_usd": 25578.91544723862,
-   "pack_eval_run_usd": 33.91144093383908
+   "per_month_usd": 1816.2873212013988,
+   "per_year_usd": 21795.447854416787,
+   "pack_eval_run_usd": 28.895480110022255
   }
  },
  "sensitivity": {
-  "A: no prompt caching": 198.25344,
-  "B: no prompt caching": 101.264582848,
-  "C: no prompt caching": 2605.282575269885,
-  "C: reasoning 0 tok/turn": 728.9442872698852,
-  "C: reasoning 1500 tok/turn": 3734.5842872698854,
-  "C: reasoning 3000 tok/turn": 6740.224287269884,
-  "B: retrieved SOP text 3,000 not 1,500": 132.944582848,
-  "A: retrieved SOP text 3,000 not 1,500": 274.28544
+  "C: prompt caching ON for the agent template": 991.1215292013989,
+  "C: extended thinking +1,024 tok/step": 4046.5593212013987,
+  "C: Bedrock Agent on Nova Pro instead of Sonnet 4.5": 417.72567786700574,
+  "A: retrieved text 1500 tok": 214.110336,
+  "B: retrieved text 1500 tok": 101.264582848,
+  "C: retrieved text 1500 tok": 1920.4791339673563,
+  "A: retrieved text 3000 tok": 290.14233600000006,
+  "B: retrieved text 3000 tok": 132.944582848,
+  "C: retrieved text 3000 tok": 2181.8391339673567
  },
+ "flows_transitions_usd_month": 7.5767999999999995,
  "kb_ingest_usd": 0.00015597999999999998
 }

@@ -1,4 +1,4 @@
-"""Token-only cost model for options A, B and C (trainer ask, Day 5): input, output, cache and reasoning tokens.
+"""Token-only cost model for A (Bedrock Knowledge Base), B (Bedrock Flows), C (Bedrock Agents): input, output, cache, reasoning.
 
 Token SIZES are MEASURED from the synthetic data pack with each model family's own tokenizer:
   * Nova (A, B):  converse() with maxTokens=1 -> usage.inputTokens (minus 1 token of message overhead)
@@ -150,51 +150,97 @@ def mean(x):
     return st.mean(x)
 
 
-def build(S, reasoning_c=700, retrieved=1500, cache=True):
+# ---------------------------------------------------------------- managed-service assumptions (verify with traces)
+# Hidden prompt templates the AWS services add around your text. Sizes are ASSUMED; check them in Bedrock
+# model-invocation logging or the Agents trace (modelInvocationInput) once the resources exist (Sprint 2).
+KB_GEN_TEMPLATE = 350        # A: Knowledge Base RetrieveAndGenerate default generation prompt + output-format rules
+KB_REFORM_TEMPLATE = 400     # A: KB query-reformulation prompt used for follow-up turns in a session
+KB_RESULTS = 5               # A: numberOfResults default
+FLOW_TRANSITION_USD = 0.035 / 1000   # A: Bedrock Flows list price per node transition (NOT tokens; verify)
+AGENT_ORCH_TEMPLATE = 1800   # A: Bedrock Agents default orchestration template (Claude), incl. thinking/answer format rules
+AGENT_KB_DESC = 40           # A: knowledge-base description attached to the agent
+
+
+def chunk_avg(sizes, max_chunk=300):
+    """Average chunk size if each SOP is split into <=300-token chunks (KB default fixed-size chunking)."""
+    import math
+    ch = []
+    for s in sizes:
+        k = math.ceil(s / max_chunk)
+        ch += [s / k] * k
+    return mean(ch), len(ch)
+
+
+def no_llm(name_model, toks=0, usd=0.0):
+    return {"model": name_model, "in": round(toks), "cache_read": 0, "cache_write": 0, "out": 0, "reasoning": 0,
+            "usd": usd, "cached": False}
+
+
+def build(S, retrieved=None, cache=True, agent_cache=False, ext_thinking=0, agent_model="sonnet-4.5"):
     n, c = S["nova"], S["claude"]
     email_n, ticket_n, facts_n, q_n = mean(n["email"]), mean(n["ticket"]), mean(n["facts"]), mean(n["question"])
-    case_n = 0.6 * email_n + 0.4 * ticket_n          # A: 60% of breaks arrive with a counterparty email
+    case_n = 0.6 * email_n + 0.4 * ticket_n           # A: 60% of breaks arrive with a counterparty email
+    avg_chunk_n, nchunks = chunk_avg(n["sop"])
+    avg_chunk_c, _ = chunk_avg(c["sop"])
+    ret_n = retrieved or KB_RESULTS * avg_chunk_n      # M: top-5 chunks from the 40 pack SOPs
+    ret_c = retrieved or KB_RESULTS * avg_chunk_c
     emb = lambda toks: toks * PRICE["titan-embed-v2"]["in"] / 1e6
     opts = {}
 
-    # A: knowledge-base copilot (Nova Pro). 3 questions on 80% of breaks (Day 4); conversation history grows.
-    prefix_a = n["sys_a"] + n["sop00"]
-    ans_a = 400                                        # M: probe averaged 418 output tokens per answer
-    steps, hist = [], 0
+    # ---- A: Amazon Bedrock Knowledge Base, RetrieveAndGenerate with a session (Nova Pro)
+    # Turn 1: embed query -> retrieve 5 chunks -> generate. Turns 2-3: KB first REWRITES the question using the
+    # session history (extra model call), then embeds, retrieves and generates. History is NOT in the generation prompt.
+    ans_a, steps, hist = 400, [], 0                   # M: probe averaged 418 output tokens per answer
     for k in range(3):
-        steps.append((f"Q{k + 1} answer (history {round(hist)} tok)", 0.8, call("nova-pro", prefix_a, hist + q_n + retrieved, ans_a, cache=cache)))
+        if k:
+            steps.append((f"Q{k + 1} query reformulation (history {round(hist)} tok)", 0.8,
+                          call("nova-pro", KB_REFORM_TEMPLATE, hist + q_n, 30, cache=False)))
+        steps.append((f"Q{k + 1} query embedding", 0.8, no_llm("titan-embed-v2", 30, emb(30))))
+        steps.append((f"Q{k + 1} generate cited answer from {KB_RESULTS} chunks", 0.8,
+                      call("nova-pro", KB_GEN_TEMPLATE, ret_n + q_n, ans_a, cache=False)))
         hist += q_n + ans_a
-    steps.append(("query embeddings (3)", 0.8, {"model": "titan-embed-v2", "in": round(3 * q_n), "cache_read": 0, "cache_write": 0,
-                                                "out": 0, "reasoning": 0, "usd": emb(3 * q_n), "cached": False}))
     opts["A"] = steps
 
-    # B: deterministic workflow. Rules cost 0 tokens. Static policy pack is the cacheable prefix for answer/draft.
+    # ---- B: Amazon Bedrock Flows (Nova Micro + Nova Pro prompt nodes; Lambda and KB nodes)
+    # Input -> Prompt[classify] -> Condition -> Lambda[lookups + rule checks] -> Prompt[extract] (emails) ->
+    # KnowledgeBase[retrieve only] -> Prompt[answer] -> Prompt[draft] -> Output -> analyst approves in the ops console.
     prefix_b = n["sys_b_answer"] + n["policy_pack"]
-    steps = [("classify (Nova Micro)", 1.0, call("nova-micro", n["sys_b_classify"], case_n, 4, cache=cache)),
-             ("extract fields from email (Nova Micro)", 0.6, call("nova-micro", n["sys_b_extract"], email_n, 90, cache=cache)),
-             ("rule checks: SSI compare, allocation sum, tolerance", 1.0, {"model": "code", "in": 0, "cache_read": 0, "cache_write": 0, "out": 0, "reasoning": 0, "usd": 0.0, "cached": False}),
-             ("retrieve SOP: query embedding", 1.0, {"model": "titan-embed-v2", "in": 60, "cache_read": 0, "cache_write": 0, "out": 0, "reasoning": 0, "usd": emb(60), "cached": False}),
-             ("answer: cause + next step, cited (Nova Pro)", 1.0, call("nova-pro", prefix_b, facts_n + retrieved + 80, 170, cache=cache)),
-             ("draft counterparty message (Nova Pro)", 0.6, call("nova-pro", n["sys_b_draft"] + n["policy_pack"], facts_n + 170 + 40, 200, cache=cache))]
+    steps = [("Prompt node: classify break (Nova Micro)", 1.0, call("nova-micro", n["sys_b_classify"], case_n, 4, cache=cache)),
+             ("Condition node: route by type", 1.0, no_llm("code")),
+             ("Lambda node: lookups + rule checks (SSI, allocation, tolerance)", 1.0, no_llm("code")),
+             ("Prompt node: extract fields from email (Nova Micro)", 0.6, call("nova-micro", n["sys_b_extract"], email_n, 90, cache=cache)),
+             ("Knowledge base node: retrieve 5 chunks (embedding only)", 1.0, no_llm("titan-embed-v2", 60, emb(60))),
+             ("Prompt node: answer, cited (Nova Pro)", 1.0, call("nova-pro", prefix_b, facts_n + ret_n + 80, 170, cache=cache)),
+             ("Prompt node: draft message (Nova Pro)", 0.6, call("nova-pro", n["sys_b_draft"] + n["policy_pack"], facts_n + 170 + 40, 200, cache=cache))]
     opts["B"] = steps
 
-    # C: agent on AgentCore (Claude Sonnet 4.5, extended thinking). Context grows every turn.
-    prefix_c = c["sys_c"] + c["tool_specs"] + CLAUDE_TOOL_OVERHEAD + c["policy_pack"]
-    case_c = 0.6 * mean(c["email"]) + 0.4 * ticket_n * mean(c["email"]) / email_n  # tickets scaled by tokenizer ratio
-    facts_c, R = mean(c["facts"]), reasoning_c
-    lookups_c = facts_c * 2 / 3                       # get_trade + get_ssi return 2 of the 3 masked payloads
-    turns = [("turn 1: read case, call get_trade + get_ssi", case_c, 120),
-             ("turn 2: read lookups, call search_sop", case_c + 120 + lookups_c, 60),
-             ("turn 3: read SOP passages, call propose_message", case_c + 180 + lookups_c + retrieved, 300),
-             ("turn 4: confirm queued, final summary", case_c + 480 + lookups_c + retrieved + 20, 120)]
-    steps = []
-    for i, (name, fresh, out) in enumerate(turns):
-        carried = R if i else 0                         # A: previous turn's thinking block is passed back (counts as input)
-        steps.append((name, 1.0, call("sonnet-4.5", prefix_c, fresh + carried, out, reasoning=R, cache=cache)))
+    # ---- C: Amazon Bedrock Agents (Claude Sonnet 4.5), action groups + KB, user confirmation on propose_message
+    # Each orchestration step re-sends: template + instruction + function schemas + KB description (static prefix)
+    # + the scratchpad (all previous rationale, actions and observations). The model writes a RATIONALE
+    # ("thinking") before every action: these are reasoning tokens, billed as output.
+    tok = c if agent_model == "sonnet-4.5" else n
+    prefix_c = AGENT_ORCH_TEMPLATE + c["sys_c"] + c["tool_specs"] + AGENT_KB_DESC
+    case_c = 0.6 * mean(c["email"]) + 0.4 * ticket_n * mean(c["email"]) / email_n
+    facts_c = mean(c["facts"])
+    plan = [  # (step, rationale tokens, action/answer output tokens, observation tokens added afterwards)
+        ("step 1: think, call get_trade", 120, 50, facts_c * 0.45),
+        ("step 2: think, call get_ssi", 100, 50, facts_c * 0.30),
+        ("step 3: think, search knowledge base", 100, 40, ret_c),
+        ("step 4: think, call propose_message (needs user confirmation)", 150, 250, 20),
+        ("step 5: after analyst confirms, final answer", 60, 150, 0),
+    ]
+    steps, scratch = [], case_c
+    for name, rat, out, obs in plan:
+        steps.append((name, 1.0, call(agent_model, prefix_c, scratch, out, reasoning=rat + ext_thinking, cache=agent_cache)))
+        scratch += rat + out + obs                     # scratchpad grows: rationale + action + observation
+        if "search knowledge base" in name:
+            steps.append(("  KB retrieval inside the agent: query embedding", 1.0, no_llm("titan-embed-v2", 30, emb(30))))
     opts["C"] = steps
-    return opts, {"prefix_a": prefix_a, "prefix_b": prefix_b, "prefix_c": prefix_c, "case_nova": round(case_n),
-                  "case_claude": round(case_c), "facts_nova": round(facts_n), "facts_claude": round(facts_c),
-                  "question": round(q_n)}
+    meta = {"prefix_b": prefix_b, "prefix_c": prefix_c, "case_nova": round(case_n), "case_claude": round(case_c),
+            "facts_nova": round(facts_n), "facts_claude": round(facts_c), "question": round(q_n),
+            "avg_chunk_nova": round(avg_chunk_n), "chunks": nchunks, "retrieved_nova": round(ret_n), "retrieved_claude": round(ret_c),
+            "flow_transitions_per_break": 1 + 1 + 1 + 1 + 0.6 + 1 + 1 + 0.6 + 1}   # input..output nodes
+    return opts, meta
 
 
 def per_break(steps):
@@ -206,32 +252,34 @@ def per_break(steps):
 
 def main():
     S = measure()
-    opts, prefixes = build(S)
+    opts, meta = build(S)
     sizes = {"nova": {k: (round(mean(v)), max(v)) if isinstance(v, list) else v for k, v in S["nova"].items()},
              "claude": {k: (round(mean(v)), max(v)) if isinstance(v, list) else v for k, v in S["claude"].items()}}
-    res = {"sizes": sizes, "prefixes": prefixes, "options": {}, "sensitivity": {}}
+    res = {"sizes": sizes, "meta": meta, "options": {}, "sensitivity": {}}
     for o, steps in opts.items():
         pb = per_break(steps)
         res["options"][o] = {"steps": [{"step": s[0], "share": s[1], **s[2]} for s in steps], "per_break": pb,
                              "per_month_usd": pb["usd"] * BREAKS_MONTH, "per_year_usd": pb["usd"] * BREAKS_MONTH * 12,
-                             "pack_eval_run_usd": pb["usd"] * 420}   # 300 tickets + 120 emails through the option once
-    nocache, _ = build(S, cache=False)
-    for o in opts:
-        res["sensitivity"][f"{o}: no prompt caching"] = per_break(nocache[o])["usd"] * BREAKS_MONTH
-    for r in (0, 1500, 3000):
-        res["sensitivity"][f"C: reasoning {r} tok/turn"] = per_break(build(S, reasoning_c=r)[0]["C"])["usd"] * BREAKS_MONTH
-    res["sensitivity"]["B: retrieved SOP text 3,000 not 1,500"] = per_break(build(S, retrieved=3000)[0]["B"])["usd"] * BREAKS_MONTH
-    res["sensitivity"]["A: retrieved SOP text 3,000 not 1,500"] = per_break(build(S, retrieved=3000)[0]["A"])["usd"] * BREAKS_MONTH
+                             "pack_eval_run_usd": pb["usd"] * 420}
+    m = lambda o, **kw: per_break(build(S, **kw)[0][o])["usd"] * BREAKS_MONTH
+    sen = res["sensitivity"]
+    sen["C: prompt caching ON for the agent template"] = m("C", agent_cache=True)
+    sen["C: extended thinking +1,024 tok/step"] = m("C", ext_thinking=1024)
+    sen["C: Bedrock Agent on Nova Pro instead of Sonnet 4.5"] = m("C", agent_model="nova-pro")
+    for r in (1500, 3000):
+        for o in "ABC":
+            sen[f"{o}: retrieved text {r} tok"] = m(o, retrieved=r)
+    res["flows_transitions_usd_month"] = meta["flow_transitions_per_break"] * BREAKS_MONTH * FLOW_TRANSITION_USD
     res["kb_ingest_usd"] = sum(S["nova"]["sop"]) * PRICE["titan-embed-v2"]["in"] / 1e6
     (RES / "token_cost_model.json").write_text(json.dumps(res, indent=1, default=float))
-    print(json.dumps({"sizes": sizes, "prefixes": prefixes}, indent=1))
+    print(json.dumps(meta, indent=1))
     for o in "ABC":
         r = res["options"][o]
-        print(f"\n== {o}: ${r['per_break']['usd']:.5f}/break  ${r['per_month_usd']:,.0f}/month  pack eval run ${r['pack_eval_run_usd']:.2f}")
-        for s in r["steps"]:
-            print(f"   {s['step'][:52]:<52} x{s['share']:<4} in {s['in']:>6} cR {s['cache_read']:>5} cW {s['cache_write']:>3} out {s['out']:>4} reas {s['reasoning']:>4} ${s['usd']:.6f} cached={s['cached']}")
-    print("\nSensitivity ($/month):", json.dumps({k: round(v) for k, v in res["sensitivity"].items()}, indent=1))
-    print("KB ingest (embed 40 SOPs):", res["kb_ingest_usd"])
+        print(f"\n== {o}: ${r['per_break']['usd']:.5f}/break  ${r['per_month_usd']:,.0f}/month  pack eval ${r['pack_eval_run_usd']:.2f}")
+        for st_ in r["steps"]:
+            print(f"   {st_['step'][:58]:<58} x{st_['share']:<4} in {st_['in']:>6} cR {st_['cache_read']:>5} cW {st_['cache_write']:>3} out {st_['out']:>4} reas {st_['reasoning']:>4} ${st_['usd']:.6f}")
+    print("\nSensitivity ($/month):", json.dumps({k: round(v) for k, v in sen.items()}, indent=1))
+    print("Flows transitions $/month:", round(res["flows_transitions_usd_month"], 2), "| KB ingest:", res["kb_ingest_usd"])
 
 
 if __name__ == "__main__":
