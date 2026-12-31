@@ -1757,8 +1757,182 @@ Slides 1–3 no longer mention the solution, and nothing in the deck refers to t
 
 The changes read as intended: the story opens with the problem, and each step speaks to both audiences. Exporting the PDF, committing, and starting the push:
 
-<details><summary>Actions run (1)</summary>
+<details><summary>Actions run (3)</summary>
 
 - `Bash`: Export PDF, commit and try push
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+- `mcp__Jupyter_MCP_Server__execute_command`: 
+
+</details>
+
+### 🤖 Assistant
+
+I agreed with all three changes and made them; the deck is rebuilt and committed. Four commits are waiting to go to GitHub: these changes and the earlier lifecycle and glossary slides. A Git credentials window should be open in JupyterLab now; enter your username and token as before.
+
+**1. Problem first, solution later.** Holding the answer back works better for leaders: they meet the problem, then watch the evidence build to the decision.
+- **Slide 1** asks *"Can AI help a settlement desk clear trade breaks faster, without adding risk?"*, followed by the facts (1,200 breaks a day, 22 minutes each, 6% still open after T+2) and the desk's ask for "full automation".
+- **Slide 2** has four cards: the problem, the ask, the constraints, and the questions week 1 had to answer.
+- The first three slides no longer mention Option B, Bedrock Flows or the recommendation; I checked. The answer now first appears at Step 12 (the trade-off matrix) and on the Decision slide.
+
+**2. A recap for participants and a project story for leaders, with nothing aimed at the trainer.**
+- **Left column on each step slide:** **📘 Concept recap** (the FDE method), for participants.
+- **Right column:** **🛠 Applied to Northbridge**: what we did.
+- **Bottom box:** **✔ Business takeaway**, for leaders.
+- The index slide says who should read what.
+- I removed the one reference to the trainer's service choice and the "what the course taught" wording. A search finds no trainer or course references left in the deck.
+
+**3. Glossary renamed** to **"Agentic AI glossary: key terms by step"**, on the slide and in `docs/glossary.md`.
+
+Nothing overflows in light or dark mode, the secret scan is clean, all 12 tests pass, and the copies in `00 START HERE - Sprint 1` are refreshed.
+
+Reply **"done"** after the push, and I'll confirm it landed and recheck all the PDF links, including the glossary link that was waiting on GitHub.
+
+Files are in `FDE Training/sdc/`:
+- docs/sprint-review/sprint1-showcase.pdf
+- docs/sprint-review/sprint1-showcase.html
+- docs/glossary.md
+
+## 🧑 You
+
+thanks, giv eme few lines to add to email as summary of week 1 and what i have done, keep it bullet points and sections
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Check whether the latest commits are pushed
+
+</details>
+
+### 🤖 Assistant
+
+Your last push went through, so GitHub is fully up to date and every link in the deck now works. Here's the email text, ready to paste:
+
+---
+
+**Subject:** FDE Program – Week 1 (Sprint 1) summary – Settlement Desk Copilot – Giri Prasath Velumani
+
+**Repository:** https://github.com/githubgiri/fde-self-copilot (solo project, all five roles)
+**Sprint review deck:** `docs/sprint-review/sprint1-showcase.pdf` in the repo
+
+**Week 1 objective**
+- Turn the vague ask, "use AI on our breaks", into a measured problem, a value case and a recommended solution for Northbridge's settlement desk.
+
+**What I covered (Days 1–6)**
+- **Discovery:** stakeholder map (11 stakeholders), 3 simulated interviews with every number marked said, measured or assumed, a systems inventory, and every break type checked for whether it needs an agent.
+- **Framing:** a one-page problem statement and 11 measurable success criteria. The hard gate is zero unapproved actions.
+- **Value:** as-is and to-be process maps, a value narrative, and an ROI model with sensitivity analysis.
+- **Options:** three options compared, built on Bedrock Knowledge Bases, Flows and Agents. A token cost model covering input, output, cache and reasoning tokens, plus a weighted trade-off matrix.
+- **AWS and LLM basics:** an AWS reference map, a least-privilege IAM policy, and a design for the first structured model call.
+
+**Key findings**
+- Most of the ~22 minutes per break goes on gathering information, not fixing the break.
+- 80% of breaks follow a fixed path, so a workflow fits better than an agent.
+- Recommendation: Option B, a Bedrock Flows workflow with analyst approval, piloted on SSI and allocation breaks.
+  - Handling time drops 18.2 → 10.5 minutes (−42%).
+  - Model costs are about $88 a month; payback is about 3.5 months.
+- Prompt injection is the top risk. An improved prompt caught 17 of 18 attempts, and routing will use rule checks rather than the model's own judgement.
+
+**Artefacts in the repo**
+- Docs: discovery, value, options, architecture, security and evaluation folders, one role log per role, an Agentic AI glossary, and my individual recommendation.
+- A synthetic data pack (5,000 trades, 300 tickets, 120 emails, 40 SOPs), mock trade and SSI services, and a mock legacy settlement system.
+- Scripts that produce every number in the docs, CI with a secret scan, and 12 passing tests.
+- Redacted AI session logs as the AI-assistance disclosure.
+
+**Next (Week 2)**
+- Build the SOP knowledge base and the structured triage call.
+- Add tool calling and the human approval flow.
+- Measure analyst review time on 10 breaks.
+
+**Open items**
+- Client confirmation of the problem statement.
+- The approved AWS region.
+- Compliance's written answer on whether "model drafts, analyst approves" counts as four-eyes.
+
+---
+
+Two things to edit before sending:
+- **The figures:** all money is in USD and the data is synthetic. Say so if your trainers expect rupees.
+- **Recipients:** in the Day 5 session the trainers asked for repo links to go to Asheesh and Aman, so add them.
+
+## 🧑 You
+
+Keep it very precise and human tone, no need step details all, that will be in the deck
+
+### 🤖 Assistant
+
+**Subject:** Week 1 summary – Settlement Desk Copilot (Giri Prasath Velumani)
+
+Hi Asheesh, Aman,
+
+Here's a quick summary of my Week 1 work. I've done it as a solo project and played all five roles.
+
+**What I did**
+- Took the "use AI on our breaks" ask through discovery, problem framing, a value case and an options comparison.
+- Built a synthetic data pack and ran small tests on Bedrock to back the numbers with evidence.
+
+**Where I landed**
+- Most of the time on each break goes into gathering information, not fixing it.
+- I'm recommending a Bedrock Flows workflow with analyst approval, piloted on SSI and allocation breaks. In my estimates it cuts handling time by about 40% and pays back in about 3–4 months.
+
+**Next week**
+- Start building: the SOP knowledge base, the triage call and the approval flow.
+
+Everything is in the repo, and the sprint review deck walks through it step by step:
+- Repo: https://github.com/githubgiri/fde-self-copilot
+- Deck: `docs/sprint-review/sprint1-showcase.pdf`
+
+Happy to walk through it anytime.
+
+Thanks,
+Giri
+
+## 🧑 You
+
+Hey you know actually we should change to Agent flow kniw? is teh worklflow the best? then there is no agent involved in teh solution?
+
+### 🤖 Assistant
+
+Good question. It's not a black-and-white choice, and the honest answer has two parts.
+
+**1. Option B still uses AI, just not an autonomous agent.**
+In B, the AI does the reading and writing: it classifies the break, extracts details from the email, finds the right SOP and drafts the message. What it doesn't do is **choose the path**. The code fixes the steps, and a person approves every action. The industry usually separates the two this way:
+- **Workflow:** AI at fixed steps, the code decides what happens next.
+- **Agent:** the AI decides its own next step and which tools to call.
+
+Both count as "agentic AI". B is the more controlled end of it.
+
+**2. For the pilot slice, the workflow is still the right call. Desk-wide, a pure workflow leaves value on the table.**
+- **Where the workflow wins:** SSI and allocation breaks always follow the same recipe. On those, our numbers show the agent saves no extra time (10.8 vs 10.5 minutes), costs about 2× in year one and about 20× in tokens. It was also easier to mislead with injected email text. Compliance wants a fixed, auditable path, and that's what a workflow gives.
+- **Where an agent earns its place:**
+  - **Corporate actions:** 9% of breaks but 21% of analyst effort, and the path varies case by case.
+  - **Messy breaks:** the ~25% that fall out of the fixed path, such as forwarded chains, unclear emails, or breaks that need several systems checked.
+
+  Today those all go back to the analyst. That's why B only reaches about 16 minutes desk-wide, against about 13 for the agent.
+
+**My suggestion: workflow first, with an agent for the exceptions.**
+- **Backbone:** the Bedrock Flows workflow handles the predictable breaks, as now.
+- **Exceptions:** when the workflow is unsure (low confidence, "unknown" type, or a corporate action), it hands the break to a **bounded agent**. The agent investigates with read-only tools and proposes a resolution. The same analyst approval applies, so nothing is sent or written on its own.
+
+**Rough effect, before re-running the models:**
+- **Coverage:** the agent would handle roughly 30% of breaks, the workflow the rest.
+- **Tokens:** roughly $600 a month, up from $88. That's still about 2 cents a break, against $3 of analyst time.
+- **Time:** desk-wide handling should move closer to the agent's ~13 minutes, while keeping most breaks on the cheap, auditable path.
+
+This isn't the "average two close scores into a hybrid" mistake from Day 5. Each kind of break goes to the approach the evidence favours, and the Sprint 2 build (an agent with tools and human approval) fits it naturally.
+
+**What I'd need to change if you agree:**
+1. Add this as **Option D (workflow + agent for exceptions)** and score it in the matrix, with the weights unchanged.
+2. Cost it properly with the token model.
+3. Update the recommendation, value case and deck. The decision would become: pilot the workflow on SSI and allocation now, and bring in the exception agent in phase 2 or Sprint 2.
+
+Shall I go ahead? It changes the recommendation story across several documents, so I'd rather confirm first.
+
+## 🧑 You
+
+Its ok, we do that next week, can you ensure the lates is comitted to GIT please?
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Check local vs GitHub state
+- `Bash`: Export session log, commit and try push
 
 </details>
