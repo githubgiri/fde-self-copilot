@@ -1179,3 +1179,109 @@ I have all the numbers. To avoid copying mistakes, I'll generate the README sect
 - `Bash`: Commit cost model, update session log, try push
 
 </details>
+
+### 🤖 Assistant
+
+I've added a tokens-only cost model for all three options to the options README, and pushed it to `fde-self-copilot`. The login you entered in the Git panel was still cached, so no prompt was needed.
+
+## Cross-check against your trainer's ask
+| Trainer asked for | Before | Now |
+|---|---|---|
+| In the options README | Only a link to a separate file | Full section in `docs/03-options/README.md` |
+| All 3 options | Yes | Yes, step by step |
+| Tokens only | Mixed with fixed costs (search index, support) | Tokens only; fixed costs stay in `cost-model.md` |
+| Input and output | Yes | Yes, per step |
+| Cache | Not modelled | Modelled |
+| Reasoning | Missing | Modelled for C |
+| Based on the synthetic data | 3 stand-in SOPs plus a guess | Token sizes measured on the whole pack |
+
+## Key assumptions
+- **Volume:** 1,200 breaks a day, 26,400 a month.
+- **Token sizes measured from the pack:** SOP 195 tokens on average (max 680), email 70, ticket 33, lookup data 328. I used each model's own tokenizer.
+- **Cache:** only a fixed prompt start of at least 1,024 tokens can be cached. At this volume the cache stays warm, so 98% of those tokens are cheap reads. Cache writes are free on Nova and cost 1.25× the input price on Claude.
+- **Reasoning:** billed at the output price, and only C uses it: 700 tokens per step, over 4 steps.
+- **A:** each follow-up question re-sends the whole conversation so far, so input grows from 1,901 to 2,721 tokens by the third question.
+
+## Results (tokens only)
+| | A · Knowledge base | **B · Workflow** | C · Agent |
+|---|---|---|---|
+| Input / cached / output / reasoning tokens per break | 5,570 / 0 / 960 / 0 | **4,058 / 0 / 348 / 0** | 6,706 / 6,200 / 600 / 2,800 |
+| Cost per break | $0.0075 | **$0.0038** | $0.081 |
+| Cost per month | $198 | **$101** | $2,132 |
+| One test run over the pack (300 tickets + 120 emails) | $3.15 | **$1.61** | $33.91 |
+
+**What drives the numbers:**
+- **C costs about 21× B, mostly because of reasoning:** 57% of C's cost is reasoning tokens. Its reasoning setting alone moves it from $729 to $6,740 a month.
+- **Caching only works for C:** C's fixed prompt start is 1,550 tokens, and caching it saves $473 a month. A's and B's are too short to cache at all (391 and 867 tokens).
+- **A costs about 2× B** even though it does less, because of the growing conversation history.
+
+## Two things to know
+- **New numbers differ from Day 4:** the old token figures in `cost-model.md` were A $236, B $89, C $1,162 a month. The new model replaces them, and I've noted that in both files. The ranking is the same: B is cheapest, A next, C far more expensive.
+- **Deck slide 10 now shows both:** the full-cost figures (cloud running cost, year-1 total) still use the Day 4 token lines. With reasoning, C's cloud cost would rise to about $2,540 a month and its year-1 total to about $197k. The slide's cloud-cost row is labelled with this, rather than reworking every ROI doc. A and B change by under $30 a month, and the recommendation doesn't change.
+
+Two commits went to GitHub, the cost model and an updated redacted chat log. The secret scan and all 12 tests pass.
+
+## 🧑 You
+
+This one
+
+
+Based on the amount of synthetic data generated.. i want cost model to be added in the options readme.....
+for the 3 options
+Make relevant assumptions and add cost models to it (for now assume tokens cost only)... Include reasoning, cache, input and output tokens where relevant
+
+Will be using AWS Bedrock knowledge base for option A, Bedrock flows for Option B and Bedrock Agent for option C
+So build cost model accordingly
+
+### 🤖 Assistant
+
+The trainer has now pinned the implementation, and it changes the model:
+- **A** runs on a **Bedrock Knowledge Base**.
+- **B** runs on **Bedrock Flows**.
+- **C** runs on **Bedrock Agents**, the managed agent service, not the AgentCore build I modelled.
+
+Each managed service sends tokens you don't write yourself:
+- **Knowledge Base (A):** adds its own prompt template. For a follow-up question it makes an extra model call to rewrite the question using the chat history.
+- **Flows (B):** runs a fixed chain of steps: prompt steps, a branch, a Lambda for rule checks, a knowledge-base lookup.
+- **Agents (C):** wraps every step in a long built-in prompt. The model writes its reasoning as text at each step, billed as output, and every step re-sends everything so far.
+
+I'll rebuild the model around these behaviours, reusing the token sizes already measured on the pack. First, how the 40 SOPs would split into the Knowledge Base's default 300-token chunks; that sets how much text each lookup returns:
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Compute KB chunking from measured SOP sizes
+- `Read`: /home/sagemaker-user/FDE Training/sdc/scripts/token_cost_model.py
+
+</details>
+
+### 🤖 Assistant
+
+Now the replacement: a service-specific model for the three Bedrock options, and a new `main()` that runs the sensitivity cases the trainer cares about.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Rewrite model for Bedrock KB, Flows and Agents; run it
+- `Bash`: Regenerate the options README token section
+
+</details>
+
+### 🤖 Assistant
+
+The README section now covers the three services. Last, I'll bring the `cost-model.md` note and deck slide 10 into line: service names in the rung row, new token figures, and C's cloud running cost.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Update cost-model note and deck slide; rebuild deck
+- `Read`: /tmp/shots/light-10.png
+
+</details>
+
+### 🤖 Assistant
+
+Slide 10 now names the trainer's services and shows the new figures. I'll run the checks, commit, refresh the chat log and push. Your Git-panel login is still cached.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Check, commit, update session log and push
+
+</details>
