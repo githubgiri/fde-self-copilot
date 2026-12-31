@@ -1285,3 +1285,113 @@ Slide 10 now names the trainer's services and shows the new figures. I'll run th
 - `Bash`: Check, commit, update session log and push
 
 </details>
+
+### 🤖 Assistant
+
+I rebuilt the tokens-only cost model around the trainer's three services, added it to the options README (`docs/03-options/README.md`), and pushed it to `fde-self-copilot`. The secret scan is clean, all 12 tests pass, and the redacted chat log is updated too.
+
+**Cross-check against the trainer's ask:**
+- **Based on the synthetic data:** token sizes are measured from the pack with each model's own tokenizer. Lookup text now comes from how the 40 SOPs split into 45 chunks: a 5-chunk lookup is about 870 tokens, not the 1,500 I had assumed.
+- **Built on the named services:**
+  - **A, Bedrock Knowledge Base:** the hidden answer template, plus the extra call it makes to rewrite each follow-up question.
+  - **B, Bedrock Flows:** prompt steps, a branching step, a Lambda for lookups and rule checks, and a knowledge-base lookup step.
+  - **C, Bedrock Agents:** the large built-in prompt, re-sent at all 5 steps along with everything so far; the built-in confirmation step serves as the approval gate.
+- **Tokens only:** fixed charges are kept out of the totals. Flows step charges (about $7.60 a month) are shown for information only.
+- **Input, output, cache and reasoning:** all counted per step.
+  - **Reasoning:** only C has it. Bedrock Agents makes the model write its reasoning before each action, billed as output.
+  - **Cache:** none of the three is cached in the base case. A can't use caching, B's fixed prompt is too short, and for C it depends on whether Agents supports caching for our model and region. C with caching is shown as a sensitivity.
+
+**Results (tokens only, at 26,400 breaks a month):**
+
+| | A · Knowledge Base | **B · Flows** | C · Bedrock Agents |
+|---|---|---|---|
+| Input / output / reasoning tokens per break | 5,280 / 1,032 / 0 | **3,449 / 233 / 0** | 15,499 / 540 / 530 |
+| Cost per break | $0.0069 | **$0.0033** | $0.069 |
+| Cost per month | $182 | **$88** | $1,816 |
+| One test run over the pack (420 cases) | $2.90 | **$1.40** | $28.90 |
+
+- **C costs about 20× B,** and 74% of that is input re-sent at every step, not reasoning.
+- **Caching would cut C to $991 a month,** if Agents supports it for our model and region.
+- **Extended thinking would push C to $4,047 a month.**
+- **B stays cheapest** because its rules and branching use no tokens. The recommendation doesn't change.
+
+**Assumptions to check in Sprint 2:**
+- **Hidden prompt sizes are my estimates:** about 350 and 400 tokens for the Knowledge Base, 1,800 for Agents. You can measure the real sizes from the request logs once the resources exist.
+- **Effort and cost docs still describe the old builds:** `effort-and-deployment.md` and the ROI still assume a custom workflow and a custom agent build. Bedrock Agents is a managed service, so C's build effort should drop when re-estimated. The deck's cloud running cost for C is now noted at about $2,222 a month with the measured tokens.
+
+Deck slide 10 now names the services and shows these figures. Files are in `FDE Training/sdc/`:
+- docs/03-options/README.md
+- scripts/token_cost_model.py
+- docs/sprint-review/sprint1-showcase.html
+
+## 🧑 You
+
+The pdf that is sprint review- I need to to be better. clearly title each slide. Add a index slide to list the content, objective of teh sprint etc.
+
+Then in each slide, lets add the objectove, colclusion or delieverable.
+If any code or artefact related to it - add the link to that file in Git repo there
+
+### 🤖 Assistant
+
+I'll restructure the deck so every slide has a clear numbered title, an objective at the top, and a conclusion or deliverable at the bottom. Where a slide has artefacts, it will show links to the files on GitHub; those links stay clickable in the PDF too. I'll also add an index slide covering the sprint objective, exit gate and contents. First I'll re-read the current builder.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Map the slide structure in the deck builder
+- `Bash`: Add slide frame, index slide and GitHub links to deck builder
+
+</details>
+
+### 🤖 Assistant
+
+Sixteen slides now: title, index, then 14 sections. I'll render them all and check for overflow, since the added objective and conclusion lines take space.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Render all slides and report heights
+- `Read`: /tmp/shots/light-02.png
+- `Read`: /tmp/shots/light-13.png
+- `Read`: /tmp/shots/light-03.png
+
+</details>
+
+### 🤖 Assistant
+
+The frame works, but slide 13 (the matrix) runs 25px over a 1600×900 screen. I'll tighten its wording rather than shrink the font.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Tighten matrix slide, recheck overflow, export PDF and count links
+
+</details>
+
+### 🤖 Assistant
+
+Nothing overflows in either theme, and the 16-page PDF contains 38 clickable GitHub links. I'll check that every one of them resolves on GitHub, rather than assume.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Check every PDF link resolves on GitHub
+
+</details>
+
+### 🤖 Assistant
+
+All 38 links work. A final visual check of a framed slide in each theme:
+
+<details><summary>Actions run (2)</summary>
+
+- `Read`: /tmp/shots/light-11.png
+- `Read`: /tmp/shots/dark-13.png
+
+</details>
+
+### 🤖 Assistant
+
+Both themes look right. Last, I'll refresh the copies in your start-here folder, then commit and push.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Refresh copies, commit and push the improved deck
+
+</details>
