@@ -1,0 +1,948 @@
+# AI-assisted session 2026-12-31 (09fb5cfe)
+
+> Exported with `scripts/export_ai_session.py`: prompts, replies and actions only; raw tool output dropped; account IDs, ARNs, emails, links and keys masked. AI assistance disclosed per program rules.
+
+## 🧑 You
+
+Hey be my Forward deployed Engineer expert - I need hep to work on this evolving project part of my training course.  The detailed files and materials are in in this folder - /FDE Training/ 
+
+go through the documents first share with me your understanding. Then let me know  what needs to be submitted by today.
+The created teh needed artifacts, folders , files, giv eme the complete details and train me on that so I can learn in detail. I need to play every role as mentioned in the doc
+
+create the needed docs in a folder, we may have to ous to GIT.
+
+### 🤖 Assistant
+
+I'll start by exploring the training folder to understand what we're working with.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: List files in the FDE Training folder
+- `Bash`: Check PDF tools and page counts
+- `Bash`: Extract PDFs to text and read the project doc
+- `Read`: /tmp/fdetxt/Evolving_Project_Settlement_Desk_Copilot.txt
+
+</details>
+
+### 🤖 Assistant
+
+Now let me read the daily course PDFs and notebooks. I'll check for dates first so I can work out what is due today.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Search day docs for dates and deliverables
+
+</details>
+
+### 🤖 Assistant
+
+The latest material is Day 5, so today's submission is most likely the Day 5 daily assignment plus the Day 6 Sprint 1 readout prep. I'll read every day deck in full, starting with Day 5.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Read Day 5 deck text compactly
+
+</details>
+
+### 🤖 Assistant
+
+Now the earlier days. I'll read Days 1 to 4 to pick up every daily assignment and template that feeds today's gate.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Read Day 1 and Day 2 deck text
+- `Read`: /home/sagemaker-user/.claude/projects/-home-sagemaker-user/09fb5cfe-a6e3-4f4e-92f4-a5c29075cae8/tool-results/be0iy3x3s.txt
+- `Bash`: Compact Day 3 and Day 4 text
+- `Read`: /tmp/fdetxt/d34.txt
+
+</details>
+
+### 🤖 Assistant
+
+Now the two lab notebooks (Day 4 AWS Playground and Day 5 Trade-off Lab).
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Print notebook cells and outputs
+- `Read`: /home/sagemaker-user/.claude/projects/-home-sagemaker-user/09fb5cfe-a6e3-4f4e-92f4-a5c29075cae8/tool-results/bo4fivh20.txt
+
+</details>
+
+### 🤖 Assistant
+
+I've read all six PDFs and both notebooks. Before I build anything, I'll check what this environment can actually run: AWS/Bedrock access for real token measurements, git, and Python libraries.
+
+<details><summary>Actions run (8)</summary>
+
+- `Bash`: Check git, Python libs and AWS identity
+- `Bash`: Find Bedrock models that respond in us-east-1
+- `Bash`: Query AWS Price List API for Bedrock model prices
+- `Bash`: Create the sdc repo folder skeleton
+- `Write`: /home/sagemaker-user/FDE Training/sdc/data/breaks/spike_breaks.jsonl
+- `Write`: /home/sagemaker-user/FDE Training/sdc/data/sops/SOP-04-ssi-mismatch.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/data/sops/SOP-05-allocation.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/data/sops/SOP-00-general-controls.md
+
+</details>
+
+### 🤖 Assistant
+
+Next, the AI Builder spike code: a shared Bedrock helper, a classify spike over all 20 breaks on three models, and a probe that runs Options A, B and C side by side.
+
+<details><summary>Actions run (15)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/spikes/bedrock_util.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/spikes/classify_spike.py
+- `Bash`: Run the classify spike on 20 breaks, 3 models
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/spikes/options_probe.py
+- `Bash`: Run options A/B/C probe on three breaks
+- `Bash`: Inspect B and C drafts for B01 and B17
+- `Bash`: Look up OpenSearch Serverless, Step Functions, AgentCore prices
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/sprint1_models.py
+- `Bash`: Compute cost, ROI, matrix and sensitivity numbers
+- `Write`: /home/sagemaker-user/FDE Training/sdc/.gitignore
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/check_secrets.sh
+- `Write`: /home/sagemaker-user/FDE Training/sdc/.github/workflows/ci.yml
+- `Write`: /home/sagemaker-user/FDE Training/sdc/requirements.txt
+- `Write`: /home/sagemaker-user/FDE Training/sdc/tests/test_sprint1_models.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/baseline_check.py
+
+</details>
+
+### 🤖 Assistant
+
+Now the Platform budget and tag plan, then the README.
+
+<details><summary>Actions run (4)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/infra/budgets/budget.json
+- `Write`: /home/sagemaker-user/FDE Training/sdc/infra/budgets/notifications.json
+- `Write`: /home/sagemaker-user/FDE Training/sdc/infra/budgets/tag-plan.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/README.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the discovery docs (Client Lead and Trust lenses, increments 1.1 to 1.5). These are the inputs the rest of Sprint 1 depends on.
+
+<details><summary>Actions run (7)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/stakeholder-map.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/interview-notes.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/pain-point-log.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/systems-inventory.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/success-criteria.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/problem-statement.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/01-discovery/baseline-and-readiness.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the value docs (increment 1.6): process maps, value narrative and ROI v1.
+
+<details><summary>Actions run (3)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/02-value/process-maps.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/02-value/roi-model-v1.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/02-value/value-narrative.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the options folder, the core of today's submission. I'll pull the per-break spike results to build the log table from real data.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Format classify spike results as a table
+
+</details>
+
+### 🤖 Assistant
+
+Now the spike log, options probe write-up, weights and the solution spectrum.
+
+<details><summary>Actions run (3)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/spike-log.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/weights.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/solution-spectrum.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the cost model (1.7), matrix and recommendation (1.8), and the role deliverables for today.
+
+<details><summary>Actions run (3)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/cost-model.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/options-matrix.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+
+</details>
+
+### 🤖 Assistant
+
+I'll correct one claim in the spike log. "4 to 14×" was imprecise; the true ratios are 1.7× and 2.6× on the same model, and 14× as designed.
+
+<details><summary>Actions run (5)</summary>
+
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/spike-log.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/value-case.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/effort-and-deployment.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/security-evidence.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/pitch.md
+
+</details>
+
+### 🤖 Assistant
+
+Checking the effort table arithmetic turned up two mistakes: the B column sums to 120, not 110, and C sums to 180, not 170. I'll fix the line items so the totals are right.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Fix effort line items and verify column totals
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/05-security/data-sensitivity-inventory.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/05-security/risk-register.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/06-eval/eval-metrics.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the five role logs. Each covers owned, decided and why, merged, would change, a personal five-line pick, and the half-page handover note for the next sprint's owner.
+
+<details><summary>Actions run (5)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/role-logs/sprint1-M1-client-lead.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/role-logs/sprint1-M2-solution-architect.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/role-logs/sprint1-M3-ai-builder.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/role-logs/sprint1-M4-platform-devops.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/role-logs/sprint1-M5-trust-eval.md
+
+</details>
+
+### 🤖 Assistant
+
+Now the Day 6 sprint review pack: the 10-minute readout script, objection handling, and individual assessment prep.
+
+<details><summary>Actions run (5)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/sprint-review/day6-readout.md
+- `Write`: /home/sagemaker-user/FDE Training/sdc/docs/sprint-review/day6-individual-prep.md
+- `Bash`: Run secret scan and unit tests
+- `Write`: /home/sagemaker-user/FDE Training/SDC-Study-Guide.md
+- `Bash`: Initialise git repo and list untracked files
+
+</details>
+
+### 🤖 Assistant
+
+I've read all six PDFs and both notebooks, and built the full Sprint 1 package as a git-ready repo at `FDE Training/sdc/`, with every role's deliverable in it. I also ran the Day 5 tests against real Bedrock models in your sandbox, so the scores rest on measured results rather than the deck's example numbers. The repo is initialised on branch `main` but nothing is committed; the commit-by-commit steps are in the study guide.
+
+## My understanding
+- **The client:** Northbridge Securities (fictional). Its desk gets about 1,200 trade breaks a day at about 22 minutes each, roughly 440 analyst-hours. About 6% are still open after T+2 and turn into failed settlements.
+- **The project:** you build one "Settlement Desk Copilot" over four sprints, and each member plays a different role every sprint.
+- **The trap:** the sponsor asks for "full automation". You're being tested on whether you can explain when *not* to use an agent: compliance requires two-person review on every outbound message, and the core system only accepts batch files.
+- **Where you are:** today is Day 5, the end of Sprint 1. Sprint 1 turns the vague ask into a measured problem, a value case and a recommended option.
+
+## What's due
+**Tonight (Day 5 assignment, in `docs/03-options`):**
+- **Client Lead:** value case for the preferred option.
+- **Architect:** finished options matrix and sensitivity table.
+- **AI Builder:** spike rerun on 10 more breaks.
+- **Platform:** effort and deployment notes.
+- **Trust and Eval:** security evidence and first risk register.
+- **Everyone:** role log and your own five-line pick.
+
+Everything from Days 1–4 (increments 1.0–1.7) should also be in the repo.
+
+**Tomorrow (Day 6):** a 10-minute readout to the sponsor, plus an individual design and trade-off assessment.
+
+## What's in the repo
+- **Discovery** (`docs/01-discovery`): stakeholder map, pain-point log, interview notes, systems inventory, success criteria (10 metrics, with zero unapproved writes as a hard gate), problem statement, sandbox readiness.
+- **Value** (`docs/02-value`): as-is and to-be process maps, value narrative, ROI model.
+- **Options** (`docs/03-options`): cost model, weights, spike log, matrix, recommendation, value case, effort notes, security evidence, pitch.
+- **Security and evals:** data sensitivity inventory, risk register (12 risks), eval spec.
+- **Role logs:** one per role, each ending with a handover note for the next sprint's owner.
+- **Day 6 pack:** readout script with objection handling, and prep for the individual assessment.
+- **Code:** the two Bedrock test scripts, one script that computes every number in the docs, CI, a secret scan, a budget plan and tests. The secret scan is clean and the 5 tests pass.
+
+## What the tests found
+- **Small model wins:** Nova Micro, the smallest and cheapest model, classified 19 of 20 test breaks. Two larger models scored 17/20.
+- **Injection works:** every model was fooled by instructions pasted into a counterparty email.
+- **Prices:** live prices are up to 14× lower than the deck's example numbers. Model calls cost about ₹0.30 per break. The real costs are the search index and people.
+- **Recommendation: Option B, a fixed workflow with an analyst approval step.**
+
+| | A. Knowledge base | **B. Workflow** | C. Agent |
+|---|---|---|---|
+| Minutes per break (now 22) | 19.6 | **13.0** | 12.3 |
+| Cost per break (now ₹264) | ₹240 | **₹163** | ₹164 |
+| First-year cost | ₹4.0M | **₹8.9M** | ₹16.3M |
+| Weighted score | 3.80 | **4.00** | 2.90 |
+
+The matrix says openly that A wins if the sponsor ranks cost or security above results. What separates them is that A misses the 16-minute minimum worth shipping.
+
+## Before you submit
+1. **Interview notes:** I wrote these from the brief. Replace them with what the role-players actually said in class.
+2. **Confirmation:** fill in who confirmed the problem statement and when, in the statement and the README.
+3. **Names and weights:** add teammate names. Replace the solo weight rows in `weights.md`, which I invented, with what people actually posted.
+4. **Pricing Calculator:** create the two estimates at calculator.aws and paste the links into `cost-model.md`.
+5. **Role logs:** rewrite them in your own words. The course rules say the author must be able to explain every line.
+6. **Facilitator facts:** your project PDF still contains Appendix C, the facilitator sheet marked "remove before sharing with learners". Some facts in my notes come from it, such as ₹12 per minute and the 18:00 cut-off. Ask for them in the role-play so they genuinely count as "said by the client".
+7. **Data pack:** the synthetic data pack isn't in your folder. I wrote clearly labelled stand-in breaks and SOPs. When the pack arrives, run `scripts/baseline_check.py` on the ticket file.
+8. **Open questions:** your sandbox runs in us-east-1, but the client's approved region isn't stated. Compliance also hasn't confirmed in writing that "model drafts, analyst approves" counts as two-person review. Both are logged as open questions.
+
+## Your training
+Start with **`FDE Training/SDC-Study-Guide.md`**. It maps every file to its increment, role and lesson. It also covers the evidence story to learn for Day 6, how to play each role, quiz answers for Days 1–5 with reasons, and the commit-by-commit steps to push to Git.
+
+Then practise the readout in `day6-readout.md` out loud with a stopwatch.
+
+Files are in `FDE Training/sdc/`:
+- README.md
+- docs/03-options/recommendation.md
+- docs/03-options/options-matrix.md
+- docs/03-options/spike-log.md
+- docs/sprint-review/day6-readout.md
+
+And the guide: `FDE Training/SDC-Study-Guide.md`
+
+## 🧑 You
+
+The synthetic data needs to be generated by you
+
+### 🤖 Assistant
+
+I'll generate the full synthetic data pack described in Appendix B, using a seeded script so it can be reproduced. First, a check of which libraries are available for PDFs and the mock services.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Check available Python libraries and fonts
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/datapack/minipdf.py
+
+</details>
+
+### 🤖 Assistant
+
+Now the SOP and policy content. SOP-00, SOP-04 and SOP-05 already exist, so this module holds the other 37 SOPs and the 10 policies.
+
+<details><summary>Actions run (1)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/datapack/sop_content.py
+
+</details>
+
+### 🤖 Assistant
+
+Now the main generator. It is seeded (fixed RNG) so every team gets the same pack, and it writes the reference data, trades, confirmations, tickets, emails, PDFs and a separate answer key.
+
+<details><summary>Actions run (2)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/generate_data_pack.py
+- `Bash`: Run the data pack generator
+
+</details>
+
+### 🤖 Assistant
+
+The first run turned up a bug: all 300 tickets came out as escalated. The per-type escalation weights weren't normalised before being split across a total of 105. I'll fix that and rerun.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Fix escalation weighting, regenerate, run baseline check
+- `Bash`: Fix Y/N flag parsing and add effort analysis
+- `Bash`: Spot-check PDFs, an injection email, and sizes
+- `Bash`: Fix email encoding and casing, regenerate, verify outputs
+
+</details>
+
+### 🤖 Assistant
+
+Digital PDFs extract cleanly, scanned ones are image-only (so they need Textract, as intended), and emails are readable. Now a quick visual check of a scanned confirmation.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Render a scanned PDF page to PNG
+- `Read`: /tmp/scan-1.png
+
+</details>
+
+### 🤖 Assistant
+
+The scanned confirmation looks right: slightly skewed, speckled, image-only. Now the two mock REST services (trade lookup, SSI lookup) and the mock Settlement Core batch processor.
+
+<details><summary>Actions run (21)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/mock_services/common.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/mock_services/trade_service.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/mock_services/ssi_service.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/integrations/mock_settlement_core.py
+- `Write`: /home/sagemaker-user/FDE Training/sdc/tests/test_data_pack.py
+- `Bash`: Run all tests and a mock core round trip
+- `Bash`: Update headers of the three original SOPs
+- `Write`: /home/sagemaker-user/FDE Training/sdc/src/sdc/spikes/email_spike.py
+- `Bash`: Run email classification spike, prompt v1 vs v2
+- `Bash`: List emails v2 still misclassifies
+- `Write`: /home/sagemaker-user/FDE Training/sdc/data/README.md
+- `Bash`: Verify seeded findings, secret scan and tests
+- `Bash`: Re-run seeded findings check, secrets, tests
+- `Bash`: Add per-type effort model and compute v1.1 numbers
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+- `Edit`: /home/sagemaker-user/FDE Training/sdc/docs/03-options/recommendation.md
+- `Bash`: Add matrix re-score section and pilot-slice criterion
+- `Bash`: Update value, readout and pitch docs to v1.1 numbers
+
+</details>
+
+### 🤖 Assistant
+
+Two lines in the value case still carry v1 claims. I'll fix those, then add Part 3 to the spike log and update the readiness doc, risk register, problem statement and README.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Update spike log, readiness, risks, problem statement
+
+</details>
+
+### 🤖 Assistant
+
+Last round of updates: the problem statement's MEASURED line, the systems inventory, the repo README, the AI Builder role log and the study guide.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Final doc updates, secret scan, tests, cleanup
+
+</details>
+
+### 🤖 Assistant
+
+Final check: a scan for stale v1 numbers in the documents you'll present tomorrow.
+
+<details><summary>Actions run (6)</summary>
+
+- `Bash`: Find stale v1 numbers in presentation docs
+- `Bash`: Fix last stale claims in the Day 6 readout
+- `Bash`: Locate the agent objection line
+- `Bash`: Search readout for the 0.7-minute claim
+- `Bash`: Fix agent objection answer to v1.1 evidence
+- `Bash`: Fix remaining v1 claims, rerun checks
+
+</details>
+
+### 🤖 Assistant
+
+I've generated the full synthetic data pack from Appendix B in `sdc/data/`, and it matches every size the brief asks for. Using it to check our Day 5 numbers changed the business case. B is still the recommendation for the pilot, but it now promises less across the whole desk, and I've updated the docs to say so.
+
+The data comes from a seeded script (`scripts/generate_data_pack.py`), so it rebuilds identically every time. Everything is invented: names, codes, account numbers and email addresses are all fictional. The secret scan is clean and all 12 tests pass.
+
+## What's in the pack
+| Brief item | What I built |
+|---|---|
+| 40 SOPs (Markdown and PDF) | 40 SOPs, 10 of them also as PDFs. Six contradict each other on purpose, and one outdated SOP (still listed as current) says an SSI change by email alone is fine. |
+| 300 break tickets (CSV and JSON) | 300 tickets with resolution notes and outcomes. 35% escalated, 6% still open after T+2, average logged effort 22.4 minutes. |
+| 120 counterparty emails | 24 forwarded chains, 8 suspicious email-only SSI change requests, and 18 prompt-injection attempts of 6 kinds. |
+| 5,000 trades and 60 confirmation PDFs | Confirmations, allocations, positions and corporate actions, with 600 deliberate mismatches. 12 of the PDFs are scanned images, so they need Textract to read. |
+| 150 counterparties' SSIs | Marked Confidential, with realistic-looking account numbers. |
+| 10 policy extracts | Policy extracts that leave your open questions (approved region, the two-person review rule) unanswered, so they stay part of discovery. |
+| Mock Settlement Core | Drop and response folders plus a processor that enforces the 18:00 cut-off, the two-person review rule and SSI checks, and writes a response file. |
+| Mock trade and SSI services | Two read-only services. The SSI one masks account numbers by default and offers a "does it match?" check, so the model never needs the full number. |
+
+The correct labels live in a separate answer key (`data/answer_key/`). They must never be put into a prompt or the knowledge base.
+
+## What the data changed
+**Effort differs by break type.** In-scope SSI and allocation breaks take about 18 minutes, not 22. Corporate actions take 50 minutes and insufficient-securities breaks 31; together they are 20% of breaks but 36% of analyst effort.
+
+| | Before the data (every break 22 min) | After (effort by break type) | Pilot slice: SSI + allocation (now 18.2 min) |
+|---|---|---|---|
+| B (workflow) | 13.0 min | **15.7 min**, just inside the 16-minute minimum | **10.5 min, 42% saved** |
+| C (agent) | 12.3 min | 13.2 min | 10.8 min |
+
+- **Matrix:** B's fit score drops from 4 to 3, which ties it with A (3.70 vs 3.80). The tie is broken by evidence: A misses the 16-minute minimum, and on the pilot slice A saves 13% against B's 42%.
+- **Pilot:** B stays the recommendation. B alone won't reach the 12-minute desk-wide target, so the docs now say that honestly.
+- **Phase 2:** our own "choose differently if corporate actions are 30% or more of effort" condition was triggered (36%). Phase 2 becomes a limited agent for corporate actions only.
+- **Prompt test on all 120 emails:** the hardened prompt classified 107 correctly versus 79, handled 17 of the 18 injection attempts versus 9, and never obeyed the fake "system note" (the old prompt did all 3 times). It still fails in two places:
+  - Forwarded emails where a third party wrote "this is an SSI issue" were misrouted 6 times out of 6.
+  - Insufficient-securities emails can't be classified from the text at all, because the shortfall only shows in the position data.
+- **Why that matters:** these failures are the strongest evidence yet for routing on rule checks and data lookups rather than on the model's label.
+- **Audit findings in the history:** 3 tickets where someone approved their own message, and 14 tickets with a full account number pasted in.
+
+I updated the ROI model, success criteria (new pilot-slice row), problem statement, matrix, recommendation, value case, pitch, Day 6 readout, spike log, risk register (three new risks) and study guide. The pre-data numbers are kept as history.
+
+**One honest caveat to repeat if a mentor asks:** I built the pack from the client's own stated numbers. Matching numbers prove the tooling works, not that the client's numbers are true. If Hatchtra issues its own pack, swap it in and rerun `baseline_check.py`, `email_spike` and `sprint1_models.py`.
+
+Files are in `sdc/` (the study guide is next to it, outside the repo):
+- data/README.md
+- scripts/generate_data_pack.py
+- docs/03-options/recommendation.md
+- docs/sprint-review/day6-readout.md
+- ../SDC-Study-Guide.md
+
+## 🧑 You
+
+FDE Training/Day5 Zoom/
+go through the transcipt to ensure that the trainer expecattaions and our project is all the same.
+Then I need you to explain me understand this domain and terms - I am from marketing, not fin tech, so need help to understand, what is breaks etc etc
+Finally one document that I can just project on screen to show what I have done and how does it match with teh trainer's expectation of sprint 1
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: List the Day5 Zoom folder contents
+
+</details>
+
+### 🤖 Assistant
+
+I'll read the chat file first, then turn the transcript into plain text.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Read chat log and flatten transcript to text
+
+</details>
+
+### 🤖 Assistant
+
+The transcript is about 23,000 words across 213 speaker turns, mostly the trainer (Taran). I'll read it all, since the details matter for checking alignment.
+
+<details><summary>Actions run (5)</summary>
+
+- `Read`: /tmp/day5.txt
+- `Read`: /tmp/day5.txt
+- `Read`: /tmp/day5.txt
+- `Bash`: Check current weights and roles sections
+- `Bash`: Update README roster and add stakeholder-weight averaging
+
+</details>
+
+### 🤖 Assistant
+
+Now a README in each docs folder, matching the trainer's convention. Each gives a short summary and links to the detailed files.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Write README index for each docs folder
+
+</details>
+
+### 🤖 Assistant
+
+Now the domain primer, written for someone from marketing. It uses an online-order analogy throughout, then covers the AI and FDE jargon.
+
+<details><summary>Actions run (3)</summary>
+
+- `Write`: /home/sagemaker-user/FDE Training/Domain-Primer-Trade-Settlement.md
+- `Skill`: dataviz
+- `Bash`: Read reference palette and hero-number guidance
+
+</details>
+
+### 🤖 Assistant
+
+I'll use a KPI row and a single-series bar chart, so only one hue is needed. Next I'll grab the status, neutral and surface values from the reference palette.
+
+<details><summary>Actions run (6)</summary>
+
+- `Bash`: Get status, neutral and surface palette values
+- `Bash`: Validate the single series color in both modes
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/build_showcase.py
+- `Bash`: Build the showcase deck and look for a headless browser
+- `Bash`: Install Playwright and Chromium in a temp venv
+- `Bash`: Screenshot every slide and check for overflow
+
+</details>
+
+### 🤖 Assistant
+
+Chromium ran, and no slide overflows a 1600×900 screen. Now I'll look at the key slides: title, the alignment table, the process map, and the matrix with its chart in both themes.
+
+<details><summary>Actions run (3)</summary>
+
+- `Read`: /tmp/shots/light-01.png
+- `Read`: /tmp/shots/light-02.png
+- `Read`: /tmp/shots/light-13.png
+
+</details>
+
+### 🤖 Assistant
+
+Slides 1, 2 and 13 look clean. The "◔" status glyph renders as a speck, so I'll swap it for an arrow. Next, the matrix slide with the chart, the process map and the ROI slide.
+
+<details><summary>Actions run (4)</summary>
+
+- `Read`: /tmp/shots/light-12.png
+- `Read`: /tmp/shots/light-08.png
+- `Read`: /tmp/shots/light-09.png
+- `Bash`: Verify payback claim, enlarge fonts and chart, re-render
+
+</details>
+
+### 🤖 Assistant
+
+The arithmetic correction: ₹20 per minute gives a 2.0-month payback, not 2.1, so I'll fix that. Slide 2 overflows by 44px at the larger font, so its table gets a denser style.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Fix payback text, densify slide 2, re-render
+
+</details>
+
+### 🤖 Assistant
+
+No slide overflows now. A final look at the matrix chart in light and dark mode, and at the densest table slide:
+
+<details><summary>Actions run (4)</summary>
+
+- `Read`: /tmp/shots/light-12.png
+- `Read`: /tmp/shots/dark-13.png
+- `Read`: /tmp/shots/light-11.png
+- `Bash`: Export light-theme PDF and rerun checks
+
+</details>
+
+### 🤖 Assistant
+
+The trainer's expectations and our project line up on all 12 points I checked. I found five gaps, fixed three, and two need you: one approval and one piece of advice. Your submission is due **today, 31 Dec, before 6 PM**: Aman extended it by a day in the session.
+
+## What the transcript says you need to do
+- **Repo:** one new team GitHub repo per team; old personal repos are dropped. A team lead emails the Git link and the MS Teams link to [EMAIL] and [EMAIL].
+- **Roles:** teams have 7–8 people with roles from the Hatchtra sheet, and two people can share a role. Roles rotate every week and nobody repeats one. Your team must email a weekly roster.
+- **How you're graded:** by your **own commits in your own role**, active participation, and attendance (about 20%). They said plainly they won't accept "piggybacking".
+- **Quizzes:** Daily Quiz 4, Daily Quiz 5 and the feedback form are mandatory. The links are in the Zoom chat.
+
+## How the project lines up
+Everything the trainer walked through matches our work:
+- interview notes marked said / measured / assumed
+- success criteria and the problem statement template (his example also scoped the pilot to the top two break types, like ours)
+- as-is and to-be process maps, the value narrative, and ROI with build cost, running cost, payback and sensitivity
+- the "lowest rung" exercise and the token and cost model
+- the weighted matrix, including his "3.95 can beat 4.00" point, which is exactly our A-versus-B tie
+- synthetic data made with the assistant
+
+**Gaps I fixed in the repo:**
+1. **Folder READMEs:** he keeps a README in each docs folder, so I added one each to discovery, value and options.
+2. **Weights:** he takes weights from each stakeholder and averages them. `weights.md` now shows the three stakeholders' weights averaging to our 30/15/15/15/25. Those per-stakeholder numbers are invented role-play, so replace them with what your role-players actually said.
+3. **Roster:** the README roster now fits a 7–8 person team with shared roles.
+
+**Gaps that need you:**
+4. **Data in S3:** he said the synthetic data should live in AWS storage (S3), not just locally. That means creating a bucket in your sandbox account, so I haven't done it. Shall I upload the data pack to an encrypted S3 bucket?
+5. **Doing every role yourself:** since grading looks at individual commits, don't push all of this as one person. Share it with your team. Commit the artefacts for your own role under your name, and let teammates review, adapt and commit theirs, with AI assistance disclosed. Treat the rest as drafts for them.
+
+## Learning the domain
+I wrote a primer for someone coming from marketing: **`FDE Training/Domain-Primer-Trade-Settlement.md`**. In short:
+- **A trade is an order** and **settlement is delivery plus payment**, due one business day after the trade (T+1).
+- **SSI** (standing settlement instructions) is the counterparty's saved shipping address and bank details.
+- **A break is an order mismatch**: our record and theirs disagree, so the trade can't settle.
+- **A fail** is a missed delivery deadline, with penalties.
+- **Four-eyes** is like legal sign-off before a campaign email goes out.
+- **The old core system** is like an ERP that only accepts one nightly CSV upload, at 18:00.
+
+It also covers the six break types in plain words, one break followed start to finish, the AI terms (RAG, agent, tokens, prompt injection, golden set) with marketing comparisons, five sentences to say in the room, and likely questions with answers.
+
+## The document to project
+**`sdc/docs/sprint-review/sprint1-showcase.html`** is a 15-slide deck. Open it in a browser, move with the arrow keys, and switch light/dark with the button in the corner. A PDF copy is next to it for any machine that can't open HTML.
+
+- **Slide 2** is the alignment table: each trainer expectation, our artefact (linked), and its status.
+- **The rest** covers the problem in numbers, stakeholders, break types, problem statement, success criteria, process map, ROI, the three options costed, our evidence, the matrix with a chart, risks, the pilot ask, and how to check our work.
+
+I rendered and checked every slide: nothing overflows. Checking one number showed it was wrong: at ₹8 per minute the payback is 5.6 months, not the "under 6 months, about 2.1 at ₹20" I first wrote. It now reads 5.6 and 2.0. The secret scan is clean and all tests pass.
+
+**Before you present:** fill in your group, team and name on slide 1, and the confirmation row on slide 6.
+
+Files are in `FDE Training/`:
+- sdc/docs/sprint-review/sprint1-showcase.html
+- sdc/docs/sprint-review/sprint1-showcase.pdf
+- Domain-Primer-Trade-Settlement.md
+
+## 🧑 You
+
+I am not able to find teh slide deck and teh code folders
+
+### 🤖 Assistant
+
+I'll check that everything is where I said and work out where your file browser is looking.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Verify files exist and identify the Studio space
+- `Bash`: Create a top-level start-here folder with deck and repo zip
+
+</details>
+
+### 🤖 Assistant
+
+The folder is ready. I'll also try opening the deck in your JupyterLab window directly.
+
+<details><summary>Actions run (3)</summary>
+
+- `ToolSearch`: select:mcp__Jupyter_MCP_Server__open_file
+- `mcp__Jupyter_MCP_Server__open_file`: FDE Training/00 START HERE - Sprint 1/sprint1-showcase.pdf
+- `mcp__Jupyter_MCP_Server__open_file`: FDE Training/00 START HERE - Sprint 1/README.md
+
+</details>
+
+### 🤖 Assistant
+
+Nothing was missing; the deck was just buried three folders deep. I've put a **`00 START HERE - Sprint 1`** folder at the top of `FDE Training/`, and it should now sit first in your file browser. I also opened the PDF deck and the folder's README in your JupyterLab window; look for two new tabs.
+
+**What's in the start-here folder:**
+
+| File | What it is | How to open |
+|---|---|---|
+| `sprint1-showcase.pdf` | The deck to project, 15 slides | Double-click |
+| `sprint1-showcase.html` | The same deck with arrow-key navigation, chart hover and light/dark | Right-click → **Open in New Browser Tab**. Inside JupyterLab its navigation won't work. |
+| `Domain-Primer-Trade-Settlement.md` | The finance terms explained for a marketer | Right-click → Open With → Markdown Preview |
+| `SDC-Study-Guide.md` | The study guide | Markdown Preview |
+| `sdc-repo.zip` | The whole repo: code, docs and data | Right-click → Download |
+
+**Where the code lives:** `FDE Training/sdc/`, which holds `docs/`, `src/`, `scripts/`, `tests/` and `data/`. The original deck is in `sdc/docs/sprint-review/`, and the links inside it only work when you open it from there.
+
+**If the folder isn't visible at all**, you're probably in a different Studio space or app; each space has its own storage. Everything is in the space **G1T2-FDE-Evolving-Project**, in the **JupyterLab** app. In the file browser, click the folder icon in the top-left, go to the home folder, then `FDE Training`. Press the refresh button ⟳ if it still looks stale.
+
+## 🧑 You
+
+hey lets make it a sdollars, not rupees
+
+### 🤖 Assistant
+
+I'll switch the project's money figures from rupees to US dollars. First I'll find every rupee mention so nothing gets missed.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Count rupee mentions per file
+
+</details>
+
+### 🤖 Assistant
+
+The model script is the source of every number, so I'll convert it first and have it compute natively in USD. The original rupee figures stay as documented source values, converted at a stated rate.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: Show rupee-related lines in the model script
+- `Bash`: Convert model to USD and print new figures
+
+</details>
+
+### 🤖 Assistant
+
+The model is now in USD. Paybacks and percentages are unchanged, and all 12 tests pass. Next I'll pull every rupee line from the docs so I can rewrite each one precisely.
+
+<details><summary>Actions run (2)</summary>
+
+- `Bash`: List every rupee line in the docs
+- `Bash`: Apply rupee-to-dollar replacements across docs
+
+</details>
+
+### 🤖 Assistant
+
+A few rupee mentions survived because their wording differed slightly. Showing exactly what's left:
+
+<details><summary>Actions run (3)</summary>
+
+- `Bash`: Show remaining rupee phrases in context
+- `Bash`: Fix the last rupee phrases
+- `Bash`: Fix problem statement; list rupee lines in deck builder
+
+</details>
+
+### 🤖 Assistant
+
+Now the deck builder. It still reads the old rupee field, so it would actually crash if rebuilt now.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Convert deck to USD, rebuild, re-render and re-export PDF
+
+</details>
+
+### 🤖 Assistant
+
+The two remaining ₹ signs are the intended source notes (₹12 and ₹88 = $1). A visual check of the two money slides:
+
+<details><summary>Actions run (2)</summary>
+
+- `Read`: /tmp/shots/light-09.png
+- `Read`: /tmp/shots/light-10.png
+
+</details>
+
+### 🤖 Assistant
+
+Both money slides read correctly in dollars. Last steps: refresh the copies in the start-here folder and the zip, then rerun the checks.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Refresh start-here copies, zip, run checks
+
+</details>
+
+### 🤖 Assistant
+
+The whole project now shows money in US dollars: the model, all the docs, the deck (HTML and PDF), your study guide and the domain primer. I converted the client's rupee figures at ₹88 = $1 rather than re-guessing values, so every payback, percentage and score is unchanged, and so is the recommendation. All tests pass and the secret scan is clean.
+
+**Key figures now:**
+
+| | Was | Now |
+|---|---|---|
+| Analyst cost per minute (sponsor's figure) | ₹12 | $0.136 |
+| Cost per break today | ₹264 | $3.00 |
+| Cost-per-break floor / target / stretch | ₹220 / ₹180 / ₹140 | $2.50 / $2.00 / $1.60 |
+| Option B cost per break (desk-wide) | ₹196 | $2.23 |
+| Build cost (CAPEX): A / B / C | ₹2.5M / ₹6.6M / ₹11.1M | $28k / $75k / $126k |
+| Year-1 total cost: A / B / C | ₹4.0M / ₹8.9M / ₹16.3M | $46k / $101k / $185k |
+| B running cost per month (cloud + half an engineer) | ₹1.9 lakh | $2,200 |
+| B net benefit per year (time freed) | ₹22.6M | $256k |
+| Pilot ask (8 weeks) | ₹4.6M | $52k |
+| Payback | 3.5 months | 3.5 months |
+
+**Two judgement calls:**
+- **Rounded targets:** I rounded the cost-per-break floor, target and stretch to tidy dollar values. Every option still lands on the same side of each one as before.
+- **Rupees kept where the client said them:** the sponsor's "₹12 per minute" stays in the interview notes as a quote, with the dollar figure next to it, and the deck notes the ₹88 = $1 rate. The synthetic data pack also stays in rupees: its Indian share prices and the SOP thresholds are the client's own records. Say if you want those converted too.
+
+The start-here folder has the refreshed deck, PDF and repo zip:
+- 00 START HERE - Sprint 1/sprint1-showcase.pdf
+- 00 START HERE - Sprint 1/sprint1-showcase.html
+- 00 START HERE - Sprint 1/sdc-repo.zip
+
+## 🧑 You
+
+we hav eto merge all these to a Git repo https://github.com/githubgiri/fde-self-copilot
+
+### 🤖 Assistant
+
+You've asked me to push to `githubgiri/fde-self-copilot`, so I'll commit and push. First I'll check whether the repo exists, what's already in it, and whether this environment has GitHub credentials.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Check git config, credentials and remote repo
+
+</details>
+
+### 🤖 Assistant
+
+`git ls-remote` returned nothing. That usually means the repo exists but is empty, though it could also mean it's private. I'll check the exit code and query GitHub's public API.
+
+<details><summary>Actions run (3)</summary>
+
+- `Bash`: Check remote exit code and repo metadata
+- `Bash`: Dry-run staging and scan for sensitive content
+- `Bash`: Generalise role name and add the GitHub remote
+
+</details>
+
+### 🤖 Assistant
+
+Nothing has been pushed yet. The local repo is ready: 337 files, connected to `githubgiri/fde-self-copilot` on branch `main`. The GitHub repo is public and empty, so our work becomes its first commits and nothing in it gets overwritten. I need two things from you to finish.
+
+**1. Your commit identity.** Grading counts individual commits, so they should carry your name, not mine or a placeholder. Please send:
+- your full name, as it should appear on commits
+- your GitHub email: the one on your GitHub account, or the `…@users.noreply.github.com` address if you keep yours private
+
+**2. A way to push.** This environment has no GitHub login, and please don't paste a token into chat. When you reply, I'll make the commits, one per Sprint 1 increment, and stop before pushing. You then run the push yourself:
+1. Make sure the account `githubgiri` has added you as a collaborator with write access, unless you are `githubgiri`.
+2. In JupyterLab, open **File → New → Terminal**.
+3. Run:
+   ```
+   cd "/home/sagemaker-user/FDE Training/sdc"
+   git push -u origin main
+   ```
+4. For **Username**, enter your GitHub username. For **Password**, paste a Personal Access Token, not your GitHub password. Create one at GitHub → Settings → Developer settings → Fine-grained tokens, limited to this repo with **Contents: Read and write**.
+
+**Before it goes public:**
+- **What's in it:** the `sdc/` folder only, with synthetic data, the docs, the code and the deck. Your secret scan is clean, and I replaced the sandbox's IAM role name with "name withheld". The course PDFs, the Zoom recording and transcript, your study guide and the domain primer stay out, because they sit outside `sdc/`.
+- **Placeholders:** the README roster and slide 1 still show `<name>`. Fill them in now, or push and fix them in a follow-up commit.
+- **Repo name:** the trainer asked for **one repo per team**, with its link and the Teams link emailed to Asheesh and Aman. Check that `fde-self-copilot` is your team's official repo, or share this link with your team lead.
+
+## 🧑 You
+
+https://github.com/githubgiri/fde-copilot
+for team 
+
+https://github.com/githubgiri/fde-self-copilot  for self
+
+what is the difference between these?
+Can teh initial commit of these folders we have created for sprint 1 be part of both same?
+
+### 🤖 Assistant
+
+I'll check the team repo first, since what's already in it changes the answer.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: Inspect team and self repos on GitHub
+
+</details>
+
+### 🤖 Assistant
+
+The team repo isn't empty. It has two commits (Giri's first commit, then Kairav adding his name to the README) and its own folder layout. I'll look at that layout to see how ours would fit.
+
+<details><summary>Actions run (1)</summary>
+
+- `Bash`: List team repo files and read its README
+
+</details>
+
+### 🤖 Assistant
+
+## What each repo is for
+
+| | `fde-copilot` (team) | `fde-self-copilot` (self) |
+|---|---|---|
+| Purpose | **Official Sprint 1 submission, and what gets graded.** In the Day 5 session the trainer said "no more personal links, you have your team's GitHub link only" and that evaluation is "based on your commits in the repository". | Your own practice space. Optional and not graded. |
+| Current state | **Not empty.** Giri made the first commit, then Kairav added his name to the README (he's the team's AI Builder). | Empty. |
+| Layout | The team's own skeleton: `backend/` (Python with uv, `backend/src/sdc/…` already holding agent, guardrails, MCP-server and integration stubs), `frontend/` (React), `docs/01…07` with a placeholder README in each, `evals/`, `infra/`. | Whatever you push. |
+| Rules | README: "**no direct pushes to `main`**. Small PRs, one per increment, reviewed by someone in a different role." There's also an ownership file (`CODEOWNERS`) and a PR template. | None. |
+| Data | `data/` is meant to be git-ignored: "synthetic data pack (git-ignored)". | Can include everything. |
+
+## Can the same Sprint 1 work go into both?
+
+**Same content, yes. Same commits pushed the same way, no.**
+
+**Self repo: yes, as-is.** It's empty, so our local repo can go in exactly as it is: one commit per increment, then push.
+
+**Team repo: not as-is.** Pushing our folder straight in would break or clash with three things:
+1. **Structure:** our code is in `src/sdc/` and `scripts/`, theirs is in `backend/src/sdc/`. Both have `docs/0x/README.md` and a CI file, so ours would overwrite theirs.
+2. **History and rules:** the team repo already has commits, and its README forbids direct pushes to `main`. Our work has to go on a branch and arrive as pull requests.
+3. **Roles:** Kairav is listed as the AI Builder, and grading counts each person's commits in their own role. If you commit all five roles' work yourself, that's the "piggybacking" the trainers said they'd flag.
+
+## What I'd do
+1. **Self repo:** push the complete `sdc/` work as it is, as your personal record.
+2. **Team repo:** I'd make a separate local copy of the team repo and keep our current repo untouched. In that copy I'd put our work on a branch, fitted to the team's layout:
+   - **Docs:** our `docs/01…07` go into their `docs/` folders. Our README content replaces their placeholder READMEs; nothing of theirs is deleted.
+   - **Code:** our spikes, mock services and mock core go in as new modules under `backend/src/sdc/`, next to their existing ones. I wouldn't touch their `graph.py`, `classify.py` and other stubs.
+   - **Scripts and tests:** our scripts go to `backend/scripts/`, and our tests are added to `backend/tests/`.
+   - **Data:** the generator script is committed and the data folder stays ignored, as their README intends.
+   - **Pull requests:** you open one per role-area, so your role's PR is yours and teammates can take over, adapt and commit the others.
+
+## Three answers I need from you
+1. **Your role this sprint** on the team sheet (Client Lead, Architect, Platform or Trust and Eval). Kairav has AI Builder.
+2. **Your name and GitHub email** for the commits.
+3. **Go-ahead:** do both repos as above, or only the self repo for now?
+
+You'll still run `git push` yourself from a JupyterLab terminal, with your GitHub username and a personal access token. You also need write access to both repos: they belong to `githubgiri`, so if that isn't you, ask Giri to add you as a collaborator.
+
+## 🧑 You
+
+can you do the git push and commit?
+Also, we need to create a folder for storing the chat histoy on GIT because the labs seem to be cleaned up every day. what is your sy=uggestion to this
+
+### 🤖 Assistant
+
+Yes, I can make the commits. To push I still need GitHub credentials, so I'll check again whether any have been set up since last time. I'll also find where this chat is stored on disk for the history question.
+
+<details><summary>Actions run (4)</summary>
+
+- `Bash`: Recheck git credentials and locate chat transcripts
+- `Bash`: Inspect the chat transcript structure
+- `Write`: /home/sagemaker-user/FDE Training/sdc/scripts/export_ai_session.py
+- `Bash`: Export the session and scan the result for leaks
+
+</details>
