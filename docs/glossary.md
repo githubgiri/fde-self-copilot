@@ -1,6 +1,6 @@
-# Glossary: terms used in the Settlement Desk Copilot project
+# Agentic AI glossary: key terms by step (Settlement Desk Copilot)
 
-Short explanations, grouped by the course day and deck step where each term first matters. The Sprint 1 deck's glossary slide is generated from this file.
+Short explanations, grouped by the day and step where each term first matters. The Sprint 1 deck's glossary slide is generated from this file.
 
 ## Domain basics (used throughout)
 | Term | Meaning |

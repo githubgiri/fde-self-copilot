@@ -1,6 +1,6 @@
-"""Builds docs/sprint-review/sprint1-showcase.html: the Sprint 1 review deck for tech and leadership.
+"""Builds docs/sprint-review/sprint1-showcase.html: Sprint 1 review deck: an education recap for participants and a project story for leaders.
 
-Story: project overview → week 1 at a glance (index) → one step per course concept, each showing
+Story: the problem → lifecycle → week 1 at a glance (index) → glossary → one step per FDE concept, each showing
 "the concept (Day N)" next to "how it shows up in this project" → recommendation, risks, next steps.
 Numbers come from evals/results/*.json so the deck never drifts from the docs.
 Run: python3 scripts/build_showcase.py   (then export the PDF with the Playwright snippet in docs/sprint-review)
@@ -82,10 +82,10 @@ def step(n, day, title, concept, project, why, arts, pid):
     SLIDES.append((pid, f"""
 <header class="sh"><span class="kick">STEP {n:02d}</span><h2>{title}</h2><span class="inc">{day}</span></header>
 <div class="cp">
-  <div class="col concept"><h3>📘 The concept <span>what the course taught</span></h3>{concept}</div>
-  <div class="col project"><h3>🛠 In this project <span>what we did with it</span></h3>{project}</div>
+  <div class="col concept"><h3>📘 Concept recap <span>the FDE method</span></h3>{concept}</div>
+  <div class="col project"><h3>🛠 Applied to Northbridge <span>what we did</span></h3>{project}</div>
 </div>
-<div class="why"><b>Why it matters</b> {why}</div>
+<div class="why"><b>Business takeaway</b> {why}</div>
 <p class="art"><b>In Git</b> {art}</p>"""))
 
 
@@ -99,10 +99,10 @@ def plain(pid, kick, title, tag, body, why=None, arts=()):
 SLIDES.append(("title", f"""<div class="title">
 <p class="kicker">FDE Capability Program · Technology Track · Sprint 1 review</p>
 <h1>Settlement Desk Copilot</h1>
-<p class="sub">From a vague ask to a measured problem, a value case and a recommended solution, in six days</p>
+<p class="sub">Can AI help a settlement desk clear trade breaks faster, without adding risk?</p>
 <p class="meta">Client (fictional): <b>Northbridge Securities</b>, settlement operations desk<br>
 Solo project · <b>{OWNER}</b> · 31 Dec 2026</p>
-<p class="answer">Recommendation: pilot <b>Option B</b> on <b>Amazon Bedrock Flows</b>. It gathers the facts, checks the rules and drafts the message, and an <b>analyst approves every action</b>. On SSI and allocation breaks, handling time drops <b>{V['slice_baseline_ssi_alloc']} → {B['slice_minutes']} min ({B['slice_saved_pct']}%)</b>.</p>
+<p class="answer"><b>1,200 trade breaks a day</b>, about <b>22 minutes</b> each, and <b>6%</b> still open after T+2. The desk asked for <i>"full automation with AI"</i>. Week 1: find the real problem, size it, and decide what is worth building.</p>
 <p class="fine">All data synthetic · all money in USD (client INR figures at ₹88 = $1) · AI-assisted, disclosed · <a href="{GH}">{GH.replace('https://', '')}</a> · arrow keys to move</p></div>"""))
 
 plain("overview", "OVERVIEW", "The project on one page", "For tech and leadership", f"""
@@ -113,10 +113,10 @@ plain("overview", "OVERVIEW", "The project on one page", "For tech and leadershi
 <div class="kpi"><div class="n">$3.00</div><div class="l">analyst cost per break<br><span>≈ 440 analyst-hours a day</span></div></div></div>
 <div class="cols4">
 <div class="card"><h3>The problem</h3><p>Analysts spend most of each break <b>looking things up</b> across 3+ systems and 40+ pages of procedures, then drafting an email a colleague must approve.</p></div>
-<div class="card"><h3>What we're building</h3><p>A copilot that <b>gathers, checks and drafts</b>. The analyst <b>approves, edits or rejects</b>. Nothing is sent or written without that click.</p></div>
-<div class="card"><h3>What we recommend</h3><p><b>Option B on Bedrock Flows</b> for an 8-week pilot on SSI and allocation breaks (48% of volume): <b>−42% handling time</b>, ~$52k.</p></div>
-<div class="card"><h3>Where we are</h3><p><b>Sprint 1 done:</b> discovery, framing, value case, costed options and a recommendation. <b>Sprint 2 next:</b> build the knowledge base, triage call and approval flow.</p></div></div>""",
-      "Most of the desk's 440 hours a day go on finding information. That is what we automate, and a person stays in control of every action.",
+<div class="card"><h3>The ask</h3><p>The Head of Settlement Ops wants breaks cleared <b>faster and cheaper</b>, with <b>no new risk</b>, as the market moves to a shorter settlement cycle.</p></div>
+<div class="card"><h3>The constraints</h3><p>Four-eyes on every outbound message · no autonomous writes · legacy core takes one batch file a day · confidential data stays in region.</p></div>
+<div class="card"><h3>What week 1 had to answer</h3><p>Is this really an AI problem? What does success look like in numbers? What is it worth? Which approach fits, at what cost and risk?</p></div></div>""",
+      "Most of the desk's 440 analyst-hours a day go on finding information, not fixing breaks. Week 1 set out to prove that, size it, and choose what is worth building.",
       [("Repository", ""), ("Problem statement", "docs/01-discovery/problem-statement.md")])
 
 WEEK = [
@@ -124,13 +124,13 @@ WEEK = [
     ("Day 2", "Discovery interviews · success criteria and eval-ready metrics", "3 interviews (S/M/A notes), 11 success criteria with hard gates", (4, 5)),
     ("Day 3", "Problem framing · process maps · value narrative · ROI", "One-page problem statement, as-is / to-be map, ROI with sensitivity", (6, 8)),
     ("Day 4", "Solution spectrum · build vs buy · GenAI cost economics", "Options on Bedrock KB / Flows / Agents; token model measured on the data", (9, 10)),
-    ("Day 5", "Options trade-off: evidence sprint, weights, scoring, sensitivity", "Bedrock spikes on synthetic data; weighted matrix; Option B", (11, 12)),
+    ("Day 5", "Options trade-off: evidence sprint, weights, scoring, sensitivity", "Bedrock spikes on synthetic data; weighted matrix and decision", (11, 12)),
     ("Day 6", "AWS for FDEs · LLM fundamentals · closing Sprint 1", "Reference map + least-privilege IAM; triage call design; retro", (13, 14)),
 ]
 rows = "".join(f'<tr><td><b>{d}</b></td><td>{t}</td><td>{p}</td><td>' + " · ".join(f'<a href="#st{k}">Step {k:02d}</a>' for k in range(r[0], r[1] + 1)) + "</td></tr>"
                for d, t, p, r in WEEK)
 plain("index", "INDEX", "Week 1 at a glance: what we learned, and where it shows up", "Days 1 to 6 · Modules 1 and 2", f"""
-<div class="goal"><b>Sprint 1 objective:</b> turn a vague ask (<i>"use AI on our breaks"</i>) into a <b>measured problem</b>, a <b>value case</b> and a <b>recommended solution option</b>.<br><span class="small">Each step: 📘 the concept → 🛠 how we used it → ✔ why it matters → 📁 the artefact in Git · See also: <a href="#lifecycle">the lifecycle</a> · <a href="#glossary">the glossary</a></span></div>
+<div class="goal"><b>Sprint 1 objective:</b> turn a vague ask (<i>"use AI on our breaks"</i>) into a <b>measured problem</b>, a <b>value case</b> and a <b>recommended solution option</b>.<br><span class="small"><b>Participants:</b> 📘 concept recap · <b>Leaders:</b> ✔ business takeaway · <b>Both:</b> 📁 artefact in Git · <a href="#glossary">Agentic AI glossary</a></span></div>
 <table class="t mini"><tr><th>Day</th><th>Concepts covered</th><th>Applied in the project as</th><th>Go to</th></tr>{rows}
 <tr><td><b>Close</b></td><td>For leadership</td><td>Recommendation and ask · risks and controls · Sprint 1 close and next steps</td><td><a href="#ask">Ask</a> · <a href="#risks">Risks</a> · <a href="#close">Close</a></td></tr></table>
 """)
@@ -141,7 +141,7 @@ step(1, "Day 1", "Work like an FDE: start from the problem, not the tool",
          "Never name a solution before the problem is clear", "Every number carries a source: <b>S</b>aid, <b>M</b>easured or <b>A</b>ssumed"]),
      ul(["The client asked for <i>\"full automation with AI\"</i>. We named <b>no technology until Day 4</b>",
          "Solo project: I played <b>all five roles</b> (Client Lead, Architect, AI Builder, Platform, Trust and Eval), with one role log each",
-         "We <b>looped back twice</b>: the ticket data corrected the 22-minute baseline, and the trainer's service choice changed the cost model"]),
+         "We <b>looped back twice</b>: the ticket data corrected the 22-minute baseline, and choosing the target services (Bedrock KB, Flows, Agents) re-ran the cost model"]),
      "Decisions trace back to evidence and to a role, so the client can challenge a number instead of an opinion.",
      [("README (roles)", "README.md"), ("Role logs", "docs/role-logs")], "st1")
 
@@ -343,7 +343,7 @@ STAGES = [("01", "Discover", "People, pain, data, systems"), ("02", "Frame and v
           ("05", "Prove and present", "Evals, observability, readout")]
 WEEKS = [  # (week, sprint, days, grid columns, theme, deliverables, increments)
     (1, "Sprint 1", "Days 1–6", "1 / 4", "Discover · frame · value · options",
-     ["Stakeholder map · 3 interviews · systems inventory", "Problem statement · success criteria · ROI", "Costed options · matrix · recommendation: B"], "1.0–1.9"),
+     ["Stakeholder map · 3 interviews · systems inventory", "Problem statement · success criteria · ROI", "Costed options · weighted matrix · decision"], "1.0–1.9"),
     (2, "Sprint 2", "Days 7–11", "4 / 5", "Build the copilot",
      ["Triage call, tools", "SOP knowledge base", "Approval flow"], "2.1–2.9"),
     (3, "Sprint 3", "Days 12–16", "5 / 6", "Deploy, integrate, secure",
@@ -392,7 +392,7 @@ def glossary_groups():
 
 gg = "".join(f'<div class="gg"><h4>{html.escape(g)}</h4><dl>' + "".join(f"<dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd>" for t, d in items) + "</dl></div>"
              for g, items in glossary_groups())
-GLOSSARY = ('<header class="sh"><span class="kick">GLOSSARY</span><h2>Terms you will hear, grouped by step</h2><span class="inc">One page · source: docs/glossary.md</span></header>'
+GLOSSARY = ('<header class="sh"><span class="kick">GLOSSARY</span><h2>Agentic AI glossary: key terms by step</h2><span class="inc">One page · source: docs/glossary.md</span></header>'
             f'<div class="gl">{gg}</div><p class="art"><b>In Git</b> {a("Glossary", "docs/glossary.md")}</p>')
 
 _ids = [i for i, _ in SLIDES]
