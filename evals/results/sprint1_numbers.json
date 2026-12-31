@@ -1,0 +1,355 @@
+{
+  "design": {
+    "A": "nova-pro",
+    "B": "nova-pro",
+    "C": "sonnet-4.5"
+  },
+  "token_usd_per_break": {
+    "A": 0.008921599999999998,
+    "B": 0.00335766,
+    "C": 0.0439978
+  },
+  "token_usd_per_break_alt_models": {
+    "A": 0.039581519999999995,
+    "B": 0.0160139,
+    "C": 0.007013333333333334
+  },
+  "measured_avg": {
+    "A/nova-pro": {
+      "calls": 1.0,
+      "in": 974.6666666666666,
+      "out": 418.0
+    },
+    "A/sonnet-4.5": {
+      "calls": 1.0,
+      "in": 1066.0,
+      "out": 386.3333333333333
+    },
+    "B/nova-pro": {
+      "calls": 3.0,
+      "in": 1465.3333333333333,
+      "out": 347.6666666666667
+    },
+    "B/sonnet-4.5": {
+      "calls": 3.0,
+      "in": 1499.3333333333333,
+      "out": 437.0
+    },
+    "C/nova-pro": {
+      "calls": 3.0,
+      "in": 3277.3333333333335,
+      "out": 372.3333333333333
+    },
+    "C/sonnet-4.5": {
+      "calls": 3.0,
+      "in": 5259.333333333333,
+      "out": 814.6666666666666
+    }
+  },
+  "monthly_usd": {
+    "A": {
+      "tokens": 235.53023999999996,
+      "floors": 390.4,
+      "total": 625.9302399999999
+    },
+    "B": {
+      "tokens": 88.642224,
+      "floors": 390.4,
+      "step_functions": 7.920000000000001,
+      "total": 486.962224
+    },
+    "C": {
+      "tokens": 1161.54192,
+      "floors": 390.4,
+      "agentcore_runtime": 15.898666666666669,
+      "total": 1567.8405866666665
+    }
+  },
+  "roi": {
+    "A": {
+      "minutes": 19.6,
+      "saved_min": 2.4,
+      "saved_pct": 11,
+      "capacity_hours_per_day": 48,
+      "fte_equiv": 6.0,
+      "benefit_year_usd": 103680,
+      "run_year_usd": 17738,
+      "build_usd": 28125,
+      "net_year_usd": 85942,
+      "payback_months": 3.9,
+      "roi_year1_pct": 206,
+      "run_cost_per_break_usd": 0.056,
+      "token_cost_per_break_usd": 0.0089,
+      "cost_per_break_usd": 2.73,
+      "year1_tco_usd": 45863
+    },
+    "B": {
+      "minutes": 13.0,
+      "saved_min": 9.0,
+      "saved_pct": 41,
+      "capacity_hours_per_day": 180,
+      "fte_equiv": 22.5,
+      "benefit_year_usd": 388800,
+      "run_year_usd": 26298,
+      "build_usd": 75000,
+      "net_year_usd": 362502,
+      "payback_months": 2.5,
+      "roi_year1_pct": 383,
+      "run_cost_per_break_usd": 0.083,
+      "token_cost_per_break_usd": 0.0034,
+      "cost_per_break_usd": 1.86,
+      "year1_tco_usd": 101298
+    },
+    "C": {
+      "minutes": 12.3,
+      "saved_min": 9.7,
+      "saved_pct": 44,
+      "capacity_hours_per_day": 194,
+      "fte_equiv": 24.3,
+      "benefit_year_usd": 419904,
+      "run_year_usd": 59723,
+      "build_usd": 125568,
+      "net_year_usd": 360181,
+      "payback_months": 4.2,
+      "roi_year1_pct": 187,
+      "run_cost_per_break_usd": 0.189,
+      "token_cost_per_break_usd": 0.044,
+      "cost_per_break_usd": 1.86,
+      "year1_tco_usd": 185291
+    }
+  },
+  "cost_sensitivity_B": {
+    "Base": 486.962224,
+    "Answer and draft on Sonnet 4.5 instead of Nova Pro": 821.08696,
+    "Retrieved SOP text x3 (+6,000 tokens)": 571.442224,
+    "Vector store on S3 Vectors (~$5) instead of OpenSearch Serverless": 141.562224,
+    "Twice the volume (shorter settlement cycle)": 583.524448
+  },
+  "roi_sensitivity_B": {
+    "Base": 2.5,
+    "Clean share 50% not 75%": 3.3,
+    "Review takes 13 min not 9": 3.5,
+    "Analyst cost USD 0.09/min (INR 8) not 0.136": 3.9,
+    "Analyst cost USD 0.23/min (INR 20, deck)": 1.4,
+    "Build cost +50%": 3.7
+  },
+  "roi_sensitivity_B_minutes": {
+    "clean 50%": 15.0,
+    "review 13": 15.4
+  },
+  "weights": {
+    "fit": 30,
+    "cost": 15,
+    "feasibility": 15,
+    "adoption": 15,
+    "security": 25
+  },
+  "scores": {
+    "A": [
+      2,
+      5,
+      5,
+      3,
+      5
+    ],
+    "B": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "C": [
+      4,
+      2,
+      3,
+      3,
+      2
+    ]
+  },
+  "matrix_sensitivity": {
+    "Agreed": {
+      "weights": [
+        30,
+        15,
+        15,
+        15,
+        25
+      ],
+      "A": 3.8,
+      "B": 4.0,
+      "C": 2.9,
+      "leader": "B (clear)"
+    },
+    "Deck example": {
+      "weights": [
+        30,
+        20,
+        20,
+        15,
+        15
+      ],
+      "A": 3.8,
+      "B": 4.0,
+      "C": 2.95,
+      "leader": "B (clear)"
+    },
+    "Fit-heavy": {
+      "weights": [
+        40,
+        10,
+        20,
+        15,
+        15
+      ],
+      "A": 3.5,
+      "B": 4.0,
+      "C": 3.15,
+      "leader": "B (clear)"
+    },
+    "Cost-heavy": {
+      "weights": [
+        10,
+        40,
+        20,
+        15,
+        15
+      ],
+      "A": 4.4,
+      "B": 4.0,
+      "C": 2.55,
+      "leader": "A (clear)"
+    },
+    "Security-heavy": {
+      "weights": [
+        15,
+        15,
+        20,
+        15,
+        35
+      ],
+      "A": 4.25,
+      "B": 4.0,
+      "C": 2.65,
+      "leader": "A (clear)"
+    },
+    "Equal": {
+      "weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "A": 4.0,
+      "B": 4.0,
+      "C": 2.8,
+      "leader": "A (tied)"
+    }
+  },
+  "jitter_wins_pct": {
+    "A": 19,
+    "B": 81,
+    "C": 0
+  },
+  "v1_1_pack": {
+    "effort_by_type": {
+      "SECURITIES": 31.1,
+      "SSI": 19.2,
+      "UNMATCHED": 16.3,
+      "ALLOC": 16.7,
+      "CORP_ACTION": 50.3,
+      "PRICE_QTY": 18.5
+    },
+    "desk_baseline": 22.3,
+    "slice_baseline_ssi_alloc": 18.2,
+    "effort_share_ca_sec": 0.357,
+    "A": {
+      "desk_minutes": 19.9,
+      "desk_saved": 2.4,
+      "desk_saved_pct": 11,
+      "slice_minutes": 15.8,
+      "slice_saved_pct": 13,
+      "cost_per_break_usd": 2.77,
+      "net_year_usd": 85942,
+      "payback_months": 3.9
+    },
+    "B": {
+      "desk_minutes": 15.7,
+      "desk_saved": 6.5,
+      "desk_saved_pct": 29,
+      "slice_minutes": 10.5,
+      "slice_saved_pct": 42,
+      "cost_per_break_usd": 2.23,
+      "net_year_usd": 256377,
+      "payback_months": 3.5
+    },
+    "C": {
+      "desk_minutes": 13.2,
+      "desk_saved": 9.1,
+      "desk_saved_pct": 41,
+      "slice_minutes": 10.8,
+      "slice_saved_pct": 41,
+      "cost_per_break_usd": 1.99,
+      "net_year_usd": 332056,
+      "payback_months": 4.5
+    },
+    "review13_B_desk": 18.1,
+    "clean50_B_desk": 16.9,
+    "rescored": {
+      "A": [
+        2,
+        5,
+        5,
+        3,
+        5
+      ],
+      "B": [
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "C": [
+        4,
+        2,
+        3,
+        3,
+        2
+      ]
+    },
+    "rescored_totals": {
+      "Agreed": {
+        "A": 3.8,
+        "B": 3.7,
+        "C": 2.9
+      },
+      "Deck example": {
+        "A": 3.8,
+        "B": 3.7,
+        "C": 2.95
+      },
+      "Fit-heavy": {
+        "A": 3.5,
+        "B": 3.6,
+        "C": 3.15
+      },
+      "Cost-heavy": {
+        "A": 4.4,
+        "B": 3.9,
+        "C": 2.55
+      },
+      "Security-heavy": {
+        "A": 4.25,
+        "B": 3.85,
+        "C": 2.65
+      },
+      "Equal": {
+        "A": 4.0,
+        "B": 3.8,
+        "C": 2.8
+      }
+    }
+  }
+}
