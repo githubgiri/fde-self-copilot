@@ -3,6 +3,7 @@ Numbers come from evals/results/*.json so the deck never drifts from the docs.
 Run: python3 scripts/build_showcase.py
 """
 import html
+import re
 import json
 import pathlib
 
@@ -46,11 +47,20 @@ CHART = "".join(svg)
 nm = C["models"]["amazon.nova-micro-v1:0"]
 ev1, ev2 = E["v1"], E["v2"]
 B, A, Cc = V["B"], V["A"], V["C"]
-L = "../"  # links are relative to docs/sprint-review/
+GH = "https://github.com/githubgiri/fde-self-copilot"
+
+
+def gh(path):
+    """Repo-relative path -> GitHub URL (tree/ for folders, blob/ for files)."""
+    path = path.strip("/")
+    kind = "blob" if pathlib.PurePosixPath(path).suffix else "tree"
+    return f"{GH}/{kind}/main/{path}"
 
 
 def link(p, t):
-    return f'<a href="{L}{p}">{t}</a>'
+    """p is relative to docs/ (as written in the slides); '../x' points to the repo root."""
+    import posixpath
+    return f'<a href="{gh(posixpath.normpath("docs/" + p))}">{t}</a>'
 
 
 OK = '<span class="st ok">✔ Done</span>'
@@ -81,7 +91,7 @@ S(f"""<h2>What the trainer asked for in Sprint 1, and where it is</h2>
 <tr><td>Weight matrix: stakeholder weights, 3 options, scored 1 to 5 ("3.95 can beat 4.00")</td><td>{link('03-options/weights.md','weights')} · {link('03-options/options-matrix.md','matrix')} · {link('03-options/recommendation.md','recommendation')}</td><td>{OK}</td></tr>
 <tr><td>Synthetic data generated with the assistant</td><td>{link('../data/README.md','data pack')}: 5,000 trades, 300 tickets, 120 emails, 40 SOPs</td><td>{OK}</td></tr>
 <tr><td>Put the data into AWS stores (S3), not only local</td><td>Upload script + KMS bucket (Sprint 2 start)</td><td>{NEXT}</td></tr>
-<tr><td>One team GitHub repo; commits from every member, by role; roster emailed</td><td>This repo · {link('../README.md','README roster')}</td><td>{TODO}</td></tr>
+<tr><td>One team GitHub repo; commits from every member, by role; roster emailed</td><td>Self repo pushed ({link('../README.md','fde-self-copilot')}); team repo PR + roster email pending</td><td>{TODO}</td></tr>
 <tr><td>Golden dataset (hand-labelled ~40 cases)</td><td>Spec ready; 20-case signal set + answer key</td><td>{NEXT} (Sprint 4)</td></tr>
 </table>""")
 
@@ -190,11 +200,11 @@ S(f"""<h2>Weighted matrix and recommendation</h2>
 <tr><td>A · Knowledge base</td><td>2</td><td>5</td><td>5</td><td>3</td><td>5</td><td><b>3.80</b></td></tr>
 <tr class="pick"><td>B · Workflow</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>3.70</b></td></tr>
 <tr><td>C · Agent</td><td>4</td><td>2</td><td>3</td><td>3</td><td>2</td><td><b>2.90</b></td></tr></table>
-<p>A and B are within 0.1, so it's a <b>tie</b>. The Day 5 rule is to find the evidence that separates them:</p>
-<ol><li>A <b>misses the 16-min floor</b> (19.9 desk-wide) → not worth shipping on its own.</li>
-<li>On the pilot slice, B saves <b>42%</b>; A saves 13%. C equals B at ~2× the cost.</li>
-<li>B gives <b>zero unapproved writes by construction</b>, which is what compliance asked for.</li></ol>
-<p class="note">Sensitivity: cost- or security-heavy weights favour A (B's first building block). C never leads. Random ±50% weights: B 81%, A 19% (v1 scores).</p>
+<p>A and B are within 0.1, a <b>tie</b>. What separates them:</p>
+<ol><li>A <b>misses the 16-min floor</b> (19.9 min desk-wide).</li>
+<li>Pilot slice: B saves <b>42%</b>, A 13%; C equals B at ~2× cost.</li>
+<li>B gives <b>zero unapproved writes by construction</b>.</li></ol>
+<p class="note">Cost- or security-heavy weights favour A; C never leads.</p>
 </div><div>{CHART}<p class="caption">Pilot slice (SSI + allocation) · hover a bar for detail</p></div></div>""")
 
 S(f"""<h2>Risks, and what the copilot will <u>not</u> do</h2>
@@ -238,6 +248,92 @@ PYTHONPATH=src python -m sdc.spikes.email_spike
 bash scripts/check_secrets.sh &amp;&amp; PYTHONPATH=src pytest -q tests</pre>
 <p class="answer">Questions?</p>""")
 
+# ---------------------------------------------------------------- slide frame: title, objective, conclusion, artefacts
+META = [  # (section title, increment tag, objective, label, conclusion, [(artefact label, repo path)])
+ ("Sprint 1 scorecard: trainer expectations vs our artefacts", "Sprint 1 gate",
+  "Show that every Sprint 1 expectation (project brief + Day 5 session) has an artefact, and what is still open.",
+  "Conclusion", "9 of 12 expectations are done. Two are planned next steps (S3 upload, golden set) and one is due today (team repo PR + roster email).",
+  [("Repo README", "README.md"), ("docs/", "docs")]),
+ ("The client's problem, in their numbers", "1.3 · 1.4",
+  "Size the pain with the client's own numbers, each marked S (said), M (measured) or A (assumed).",
+  "Conclusion", "About 440 analyst-hours a day and $3.00 a break go mostly on gathering, not fixing. \"Full automation\" is ruled out by four-eyes, the no-write rule and batch-only legacy, so the problem is time-to-evidence.",
+  [("Interview notes", "docs/01-discovery/interview-notes.md"), ("Baseline check", "docs/01-discovery/baseline-and-readiness.md"), ("baseline_check.py", "scripts/baseline_check.py")]),
+ ("Discovery: stakeholders and interviews", "1.1 · 1.3",
+  "Find who decides, who can block, and what each stakeholder needs to say yes.",
+  "Conclusion", "The sponsor accepts a human approval step if time and fails fall. Compliance accepts draft-and-approve with an audit trail. The ops lead needs a capacity story, not a headcount one.",
+  [("Stakeholder map", "docs/01-discovery/stakeholder-map.md"), ("Interview notes", "docs/01-discovery/interview-notes.md"), ("Systems inventory", "docs/01-discovery/systems-inventory.md")]),
+ ("Is it an agent? The six break types on the ladder", "1.2",
+  "Choose the lowest rung (rules → RPA → workflow → LLM step → agent) that works for each break type.",
+  "Conclusion", "Four of six types (80% of volume) follow a fixed path, so a workflow fits. Only corporate actions justify an agent, and they are out of pilot scope (phase 2).",
+  [("Pain-point log", "docs/01-discovery/pain-point-log.md"), ("Solution spectrum", "docs/03-options/solution-spectrum.md")]),
+ ("Problem statement", "1.5",
+  "State the problem on one page: no solution named, every number sourced, scope in and out, constraints, measures.",
+  "Deliverable", "One-page problem statement in the Day 3 template. Status: awaiting confirmation by the client role-player.",
+  [("Problem statement", "docs/01-discovery/problem-statement.md")]),
+ ("Success criteria", "1.4",
+  "Turn \"faster, cheaper, safer\" into metrics with baseline, floor, target, method, owner and date.",
+  "Deliverable", "11 measurable criteria across the four metric families, 2 hard gates (unapproved writes = 0; account numbers in logs = 0), a stop rule, and an eval spec for triage accuracy.",
+  [("Success criteria", "docs/01-discovery/success-criteria.md"), ("Eval metrics", "docs/06-eval/eval-metrics.md")]),
+ ("Process map: as-is vs to-be", "1.6",
+  "Show where the time goes today and exactly where a person stays in control tomorrow.",
+  "Conclusion", "The copilot adds a layer before the analyst: it gathers, checks and drafts. The analyst reviews evidence in ~9 min instead of collecting it. No path skips the approval step.",
+  [("Process maps", "docs/02-value/process-maps.md")]),
+ ("Value narrative and ROI", "1.6",
+  "Show the business case: CAPEX, OPEX, payback, and how sensitive it is to the shakiest assumptions.",
+  "Conclusion", "Payback is about 3.5 months on capacity value. The biggest risk is review time: at 13 min instead of 9, the floor is missed, so the pilot measures it first.",
+  [("ROI model", "docs/02-value/roi-model-v1.md"), ("Value narrative", "docs/02-value/value-narrative.md"), ("Value case", "docs/03-options/value-case.md"), ("sprint1_models.py", "scripts/sprint1_models.py")]),
+ ("Options and cost model: Bedrock KB · Flows · Agents", "1.7",
+  "Cost the three options on the trainer's chosen services with real AWS prices: tokens (input, cache, output, reasoning), then the full cost.",
+  "Conclusion", "Tokens are small for A ($182/mo) and B ($88/mo). C on Bedrock Agents costs about 20× B, because every step re-sends the prompt. The vector store and people drive total cost.",
+  [("Token cost model (options README)", "docs/03-options/README.md"), ("Full cost model", "docs/03-options/cost-model.md"), ("token_cost_model.py", "scripts/token_cost_model.py")]),
+ ("Evidence: spikes on the synthetic data", "1.8 · App. B",
+  "Test the riskiest assumptions with real Bedrock calls before scoring the options.",
+  "Conclusion", "A small model classifies well enough. Prompt v2 handles 17 of 18 injections, but forwarded notes still misroute, so routing must rest on rule checks and lookups (option B's design).",
+  [("Spike log", "docs/03-options/spike-log.md"), ("Spike code", "src/sdc/spikes"), ("Data pack", "data/README.md"), ("Generator", "scripts/generate_data_pack.py")]),
+ ("Weighted matrix and recommendation", "1.8",
+  "Score the three options on fit, cost, feasibility, adoption and security with the stakeholders' weights, then decide.",
+  "Deliverable", "Recommendation: Option B (Bedrock Flows workflow with analyst approval) for the SSI + allocation pilot. A and B tie on the total; the 16-minute floor and the pilot-slice result separate them.",
+  [("Weights", "docs/03-options/weights.md"), ("Options matrix", "docs/03-options/options-matrix.md"), ("Recommendation", "docs/03-options/recommendation.md")]),
+ ("Risks and boundaries", "Trust and Eval",
+  "Show what could go wrong, how it is controlled, and what the copilot will never do.",
+  "Conclusion", "The top risk is prompt injection via counterparty email (score 20). It is controlled by untrusted-data prompts, Guardrails, rule-based routing and mandatory approval. Sending, writing and SSI changes stay human.",
+  [("Risk register", "docs/05-security/risk-register.md"), ("Data sensitivity", "docs/05-security/data-sensitivity-inventory.md"), ("Security evidence", "docs/03-options/security-evidence.md")]),
+ ("The ask and next steps", "1.9",
+  "Get a decision from the sponsor and show what happens next.",
+  "Deliverable", "Ask: an 8-week pilot with one analyst team on SSI + allocation breaks, ~$52k, with go/no-go at week 8 on the floor targets and zero unapproved actions. Sprint 2 builds the KB, the triage call, MCP lookups and the approval graph.",
+  [("Value case", "docs/03-options/value-case.md"), ("Day 6 readout script", "docs/sprint-review/day6-readout.md"), ("Role logs", "docs/role-logs")]),
+ ("How to check our work", "Repo",
+  "Let any reviewer find, rerun and verify every artefact.",
+  "Conclusion", "One script produces every number in the docs. CI runs the secret scan, the redaction check and 12 tests. AI assistance is disclosed in every commit and in the session logs.",
+  [("Repository", ""), ("scripts/", "scripts"), ("tests/", "tests"), ("AI session logs", "docs/ai-sessions")]),
+]
+assert len(META) == len(SLIDES) - 1, (len(META), len(SLIDES))
+
+
+def frame(i, body, m):
+    title, inc, obj, label, concl, arts = m
+    body = re.sub(r"^\s*<h2>.*?</h2>", "", body, count=1, flags=re.S)
+    art = " · ".join(f'<a href="{gh(p) if p else GH}">{html.escape(t)}</a>' for t, p in arts)
+    return (f'<header class="sh"><span class="secno">{i:02d}</span><h2>{title}</h2><span class="inc">{inc}</span></header>'
+            f'<p class="obj"><b>Objective</b> {obj}</p><div class="content">{body}</div>'
+            f'<div class="concl"><b>{label}</b> {concl}</div><p class="art"><b>In Git</b> {art}</p>')
+
+
+SECTIONS = [m[0] for m in META]
+INDEX = (f'<header class="sh"><span class="secno">00</span><h2>Contents and Sprint 1 objective</h2><span class="inc">Days 1 to 6 · Modules 1 and 2</span></header>'
+         '<div class="split idx"><div>'
+         '<div class="goal"><b>Sprint 1 objective</b><br>Turn a vague ask (\"use AI on our breaks\") into a <b>measured problem</b>, a <b>value case</b> and a <b>recommended solution option</b> for Northbridge\'s settlement desk.</div>'
+         '<h3>Exit gate (mentor checks)</h3><ul>'
+         '<li>Stakeholder map and problem statement with measurable success criteria, accepted by the client role-player</li>'
+         '<li>Options matrix with cost and value rationale, and a preferred option</li>'
+         '<li>A role log for every member</li></ul>'
+         '<h3>How each slide reads</h3><p class="note"><b>Objective</b> → content → <b>Conclusion / Deliverable</b> → <b>In Git</b> links to the artefact</p>'
+         f'<p class="note">Repository: <a href="{GH}">{GH.replace("https://", "")}</a> · all data synthetic · all money in USD</p></div>'
+         '<div><h3>Contents</h3><ol class="toc">' +
+         "".join(f'<li><a href="#s{k + 3}"><span>{k + 1:02d}</span>{html.escape(t)}</a></li>' for k, t in enumerate(SECTIONS)) +
+         '</ol></div></div>')
+SLIDES[:] = [SLIDES[0], INDEX] + [frame(k + 1, b, m) for k, (b, m) in enumerate(zip(SLIDES[1:], META))]
+
 CSS = """
 .viz-root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#898781;
 --grid:#e1e0d9;--axis:#c3c2b7;--series-1:#2a78d6;--border:rgba(11,11,11,.10);--good:#006300;--warn:#8a5a00;--crit:#d03b3b;--wash:rgba(42,120,214,.08)}
@@ -248,7 +344,16 @@ CSS = """
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary)}
 .deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;background:var(--page)}
-.slide{scroll-snap-align:start;min-height:100vh;padding:4.5vh 5vw 6vh;background:var(--surface-1);border-bottom:1px solid var(--border);position:relative;font-size:clamp(15px,1.4vw,23px);line-height:1.45}
+.slide{scroll-snap-align:start;min-height:100vh;padding:4.5vh 5vw 6vh;background:var(--surface-1);border-bottom:1px solid var(--border);position:relative;font-size:clamp(14px,1.28vw,21px);line-height:1.45}
+.sh{display:flex;align-items:baseline;gap:.7em;border-bottom:2px solid var(--series-1);padding-bottom:.3em;margin-bottom:.5em}
+.sh h2{margin:0;font-size:1.7em}.secno{font-weight:700;color:var(--series-1);font-size:1.3em;font-variant-numeric:tabular-nums}
+.sh .inc{margin-left:auto;color:var(--text-secondary);font-size:.8em;border:1px solid var(--border);border-radius:999px;padding:.15em .7em;white-space:nowrap}
+.obj{margin:.2em 0 .7em;color:var(--text-secondary)}.obj b,.concl b,.art b{color:var(--text-primary);margin-right:.4em}
+.obj b::before{content:"🎯 "}.concl{border-left:4px solid var(--series-1);background:var(--wash);padding:.5em .9em;margin:.7em 0 .4em;border-radius:0 8px 8px 0}
+.concl b::before{content:"✔ "}.art{font-size:.85em;color:var(--text-secondary);margin:.2em 0 0}.art b::before{content:"📁 "}
+.goal{font-size:1.1em;border:2px solid var(--series-1);border-radius:10px;padding:.8em 1em;margin-bottom:.8em}
+ol.toc{list-style:none;padding:0;margin:0;columns:1}ol.toc li{margin:.18em 0}ol.toc a{text-decoration:none;color:var(--text-primary);display:flex;gap:.7em}
+ol.toc a span{color:var(--series-1);font-weight:700;font-variant-numeric:tabular-nums}ol.toc a:hover{text-decoration:underline}
 .slide .num{position:absolute;right:3vw;bottom:2.5vh;color:var(--muted);font-size:.8em;font-variant-numeric:tabular-nums}
 h1{font-size:3.2em;margin:.2em 0}h2{font-size:1.9em;margin:0 0 .6em;letter-spacing:-.01em}h3{font-size:1.1em;margin:.2em 0 .4em}
 .title{display:flex;flex-direction:column;justify-content:center;min-height:80vh}
@@ -306,7 +411,7 @@ document.getElementById('theme').addEventListener('click',()=>{const r=document.
 const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'});
 document.getElementById('print').addEventListener('click',()=>print());
 """
-body = "".join(f'<section class="slide" aria-label="Slide {i + 1}">{s}<div class="num">{i + 1} / {len(SLIDES)}</div></section>'
+body = "".join(f'<section class="slide" id="s{i + 1}" aria-label="Slide {i + 1}">{s}<div class="num">{i + 1} / {len(SLIDES)}</div></section>'
                for i, s in enumerate(SLIDES))
 out = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
        f'<title>SDC Sprint 1 review</title><style>{CSS}</style></head><body class="viz-root">'
