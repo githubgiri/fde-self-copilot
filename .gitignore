@@ -1,0 +1,25 @@
+# Secrets and local config: never commit
+.env
+.env.*
+*.pem
+*.key
+credentials*
+.aws/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Notebooks: commit only with outputs cleared
+.ipynb_checkpoints/
+
+# Data: only the synthetic pack is allowed in the repo
+data/real/
+*.xlsx
+
+# Local experiment output that may contain account IDs
+/batch_input.jsonl
+/cost-model.md

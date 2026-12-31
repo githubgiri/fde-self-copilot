@@ -1,0 +1,34 @@
+# Sprint 1 CI skeleton (Platform and DevOps). Grows in Sprint 4 into the offline eval gate (4.6).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No secrets in the repo (increment 1.0)
+        run: bash scripts/check_secrets.sh
+      - name: Full-history secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Notebooks have no outputs (they can hold account IDs)
+        run: |
+          for nb in $(git ls-files '*.ipynb'); do
+            python -c "import json,sys; nb=json.load(open(sys.argv[1])); sys.exit(any(c.get('outputs') for c in nb['cells']))" "$nb" \
+              || { echo "Clear outputs in $nb"; exit 1; }
+          done
+      - name: AI session logs are redacted
+        run: python scripts/export_ai_session.py --check
+      - name: Unit tests (model arithmetic)
+        run: PYTHONPATH=src pytest -q tests
+      # Sprint 4 (4.6): add `python evals/run_evals.py --gate` here; a PR with failing evals is blocked.
