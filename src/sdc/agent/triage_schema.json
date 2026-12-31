@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TriageRecord",
+  "description": "One structured triage of a settlement break (increment 2.1). Fixed keys, allowed values, room to say unknown.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["break_type", "severity", "missing_fields", "next_step", "needs_approval", "confidence"],
+  "properties": {
+    "break_type": {"type": "string", "enum": ["SSI", "ALLOC", "PRICE_QTY", "UNMATCHED", "SECURITIES", "CORP_ACTION", "unknown"]},
+    "severity": {"type": "string", "enum": ["low", "medium", "high"]},
+    "missing_fields": {"type": "array", "items": {"type": "string", "enum": ["trade_id", "counterparty_id", "settlement_date", "ssi_account", "custodian_bic", "place_of_settlement", "quantity", "price", "allocation"]}},
+    "next_step": {"type": "string", "enum": ["request_confirmation", "request_allocation", "query_price_or_qty", "chase_affirmation", "escalate_senior", "escalate_compliance", "route_to_analyst"]},
+    "needs_approval": {"type": "boolean"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

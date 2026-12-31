@@ -1,0 +1,15 @@
+{
+  "_comment": "Least-privilege permissions policy for the Bedrock Flows execution role (Option B). Replace ${AccountId}, ${SopKbId}, ${GuardrailId} at deploy time; never commit real IDs.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "InvokeTwoModels", "Effect": "Allow", "Action": ["bedrock:InvokeModel"],
+     "Resource": ["arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0",
+                  "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-pro-v1:0"]},
+    {"Sid": "RetrieveFromSopKb", "Effect": "Allow", "Action": ["bedrock:Retrieve"],
+     "Resource": "arn:aws:bedrock:us-east-1:${AccountId}:knowledge-base/${SopKbId}"},
+    {"Sid": "ApplyOneGuardrail", "Effect": "Allow", "Action": ["bedrock:ApplyGuardrail"],
+     "Resource": "arn:aws:bedrock:us-east-1:${AccountId}:guardrail/${GuardrailId}"},
+    {"Sid": "CallLookupLambdaOnly", "Effect": "Allow", "Action": ["lambda:InvokeFunction"],
+     "Resource": "arn:aws:lambda:us-east-1:${AccountId}:function:sdc-lookups"}
+  ]
+}
