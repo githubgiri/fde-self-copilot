@@ -1,5 +1,7 @@
 # Token and cost model (increment 1.7)
 
+> **Update (Day 5):** the measured, tokens-only model (input, cache, output, reasoning) is in [README.md, section "Token cost model"](README.md). It supersedes the token lines below: A $198 · B $101 · C $2,132 per month. Fixed floors and people costs below still apply.
+
 Owner: Solution Architect · Tokens measured by: AI Builder · Floors and support: Platform and DevOps
 Reproduce: `python3 scripts/sprint1_models.py` → `evals/results/sprint1_numbers.json`
 

@@ -1,0 +1,287 @@
+{
+ "sizes": {
+  "nova": {
+   "sop": [
+    195,
+    680
+   ],
+   "email": [
+    70,
+    109
+   ],
+   "ticket": [
+    33,
+    67
+   ],
+   "facts": [
+    328,
+    347
+   ],
+   "question": [
+    10,
+    16
+   ],
+   "sys_a": 82,
+   "sys_b_classify": 252,
+   "sys_b_extract": 72,
+   "sys_b_answer": 57,
+   "sys_b_draft": 37,
+   "policy_pack": 810,
+   "sop00": 309,
+   "sop03": 330
+  },
+  "claude": {
+   "sop": [
+    212,
+    739
+   ],
+   "email": [
+    71,
+    111
+   ],
+   "facts": [
+    291,
+    306
+   ],
+   "sys_c": 70,
+   "tool_specs": 250,
+   "policy_pack": 884
+  }
+ },
+ "prefixes": {
+  "prefix_a": 391,
+  "prefix_b": 867,
+  "prefix_c": 1550,
+  "case_nova": 55,
+  "case_claude": 56,
+  "facts_nova": 328,
+  "facts_claude": 291,
+  "question": 10
+ },
+ "options": {
+  "A": {
+   "steps": [
+    {
+     "step": "Q1 answer (history 0 tok)",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 1901,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0028008,
+     "cached": false
+    },
+    {
+     "step": "Q2 answer (history 410 tok)",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 2311,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0031288,
+     "cached": false
+    },
+    {
+     "step": "Q3 answer (history 820 tok)",
+     "share": 0.8,
+     "model": "nova-pro",
+     "in": 2721,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 400,
+     "reasoning": 0,
+     "usd": 0.0034568000000000003,
+     "cached": false
+    },
+    {
+     "step": "query embeddings (3)",
+     "share": 0.8,
+     "model": "titan-embed-v2",
+     "in": 30,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 6e-07,
+     "cached": false
+    }
+   ],
+   "per_break": {
+    "in": 5570.400000000001,
+    "cache_read": 0.0,
+    "cache_write": 0.0,
+    "out": 960.0,
+    "reasoning": 0.0,
+    "usd": 0.007509600000000001
+   },
+   "per_month_usd": 198.25344,
+   "per_year_usd": 2379.0412800000004,
+   "pack_eval_run_usd": 3.1540320000000004
+  },
+  "B": {
+   "steps": [
+    {
+     "step": "classify (Nova Micro)",
+     "share": 1.0,
+     "model": "nova-micro",
+     "in": 307,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 4,
+     "reasoning": 0,
+     "usd": 1.1297253333333334e-05,
+     "cached": false
+    },
+    {
+     "step": "extract fields from email (Nova Micro)",
+     "share": 0.6,
+     "model": "nova-micro",
+     "in": 142,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 90,
+     "reasoning": 0,
+     "usd": 1.7556e-05,
+     "cached": false
+    },
+    {
+     "step": "rule checks: SSI compare, allocation sum, tolerance",
+     "share": 1.0,
+     "model": "code",
+     "in": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 0.0,
+     "cached": false
+    },
+    {
+     "step": "retrieve SOP: query embedding",
+     "share": 1.0,
+     "model": "titan-embed-v2",
+     "in": 60,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 0,
+     "reasoning": 0,
+     "usd": 1.2e-06,
+     "cached": false
+    },
+    {
+     "step": "answer: cause + next step, cited (Nova Pro)",
+     "share": 1.0,
+     "model": "nova-pro",
+     "in": 2775,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 170,
+     "reasoning": 0,
+     "usd": 0.0027639680000000003,
+     "cached": false
+    },
+    {
+     "step": "draft counterparty message (Nova Pro)",
+     "share": 0.6,
+     "model": "nova-pro",
+     "in": 1385,
+     "cache_read": 0,
+     "cache_write": 0,
+     "out": 200,
+     "reasoning": 0,
+     "usd": 0.0017479680000000001,
+     "cached": false
+    }
+   ],
+   "per_break": {
+    "in": 4058.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0,
+    "out": 348.0,
+    "reasoning": 0.0,
+    "usd": 0.0038357796533333337
+   },
+   "per_month_usd": 101.264582848,
+   "per_year_usd": 1215.174994176,
+   "pack_eval_run_usd": 1.6110274544
+  },
+  "C": {
+   "steps": [
+    {
+     "step": "turn 1: read case, call get_trade + get_ssi",
+     "share": 1.0,
+     "model": "sonnet-4.5",
+     "in": 56,
+     "cache_read": 1519,
+     "cache_write": 31,
+     "out": 120,
+     "reasoning": 700,
+     "usd": 0.014342533508237547,
+     "cached": true
+    },
+    {
+     "step": "turn 2: read lookups, call search_sop",
+     "share": 1.0,
+     "model": "sonnet-4.5",
+     "in": 1070,
+     "cache_read": 1519,
+     "cache_write": 31,
+     "out": 60,
+     "reasoning": 700,
+     "usd": 0.016698997508237546,
+     "cached": true
+    },
+    {
+     "step": "turn 3: read SOP passages, call propose_message",
+     "share": 1.0,
+     "model": "sonnet-4.5",
+     "in": 2630,
+     "cache_read": 1519,
+     "cache_write": 31,
+     "out": 300,
+     "reasoning": 700,
+     "usd": 0.02580699750823755,
+     "cached": true
+    },
+    {
+     "step": "turn 4: confirm queued, final summary",
+     "share": 1.0,
+     "model": "sonnet-4.5",
+     "in": 2950,
+     "cache_read": 1519,
+     "cache_write": 31,
+     "out": 120,
+     "reasoning": 700,
+     "usd": 0.02389299750823755,
+     "cached": true
+    }
+   ],
+   "per_break": {
+    "in": 6706.0,
+    "cache_read": 6076.0,
+    "cache_write": 124.0,
+    "out": 600.0,
+    "reasoning": 2800.0,
+    "usd": 0.08074152603295019
+   },
+   "per_month_usd": 2131.576287269885,
+   "per_year_usd": 25578.91544723862,
+   "pack_eval_run_usd": 33.91144093383908
+  }
+ },
+ "sensitivity": {
+  "A: no prompt caching": 198.25344,
+  "B: no prompt caching": 101.264582848,
+  "C: no prompt caching": 2605.282575269885,
+  "C: reasoning 0 tok/turn": 728.9442872698852,
+  "C: reasoning 1500 tok/turn": 3734.5842872698854,
+  "C: reasoning 3000 tok/turn": 6740.224287269884,
+  "B: retrieved SOP text 3,000 not 1,500": 132.944582848,
+  "A: retrieved SOP text 3,000 not 1,500": 274.28544
+ },
+ "kb_ingest_usd": 0.00015597999999999998
+}
