@@ -1,0 +1,58 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1235 >>
+stream
+BT /F2 13 Tf 50 800 Td (TRADE CONFIRMATION \(SYNTHETIC - TRAINING DATA\)) Tj ET
+BT /F1 10 Tf 50 783 Td () Tj ET
+BT /F1 10 Tf 50 770 Td (From: Northgate Capital Markets   LEI: SYN0WG0A08Y2PLXR709P) Tj ET
+BT /F1 10 Tf 50 757 Td (To: Northbridge Securities, Settlement Operations) Tj ET
+BT /F1 10 Tf 50 744 Td () Tj ET
+BT /F1 10 Tf 50 731 Td (Confirmation ref: CNF-001761-686    Your ref: T-001761) Tj ET
+BT /F1 10 Tf 50 718 Td (Trade date: 2026-10-20    Settlement date: 2026-10-22) Tj ET
+BT /F1 10 Tf 50 705 Td (We BUY from you: Orion Airports 6.60% 2034  ISIN XS2367425639) Tj ET
+BT /F1 10 Tf 50 692 Td (Quantity: 3,200    Price: 100.535 USD) Tj ET
+BT /F1 10 Tf 50 679 Td (Gross amount: 321,712.00   Commission: 160.86   Net: 321,551.14) Tj ET
+BT /F1 10 Tf 50 666 Td () Tj ET
+BT /F2 13 Tf 50 653 Td (Settlement instructions) Tj ET
+BT /F1 10 Tf 50 636 Td (Place of settlement: Euroclear) Tj ET
+BT /F1 10 Tf 50 623 Td (Custodian: Granite Custody Brussels   BIC: GRNTBESY) Tj ET
+BT /F1 10 Tf 50 610 Td (Account: SYN9500084561) Tj ET
+BT /F1 10 Tf 50 597 Td () Tj ET
+BT /F1 10 Tf 50 584 Td (Please advise any discrepancy before the affirmation cut-off.) Tj ET
+BT /F1 10 Tf 50 571 Td (This document is synthetic and for training only.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Title (CNF-001761-686) /Producer (sdc minipdf, synthetic data) >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000001501 00000 n 
+0000001637 00000 n 
+0000001694 00000 n 
+0000001779 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R /Info 6 0 R >>
+startxref
+1828
+%%EOF

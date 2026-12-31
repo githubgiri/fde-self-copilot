@@ -1,0 +1,59 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1465 >>
+stream
+BT /F2 13 Tf 50 800 Td (SOP-18 Handling suspicious or fraudulent instructions) Tj ET
+BT /F1 10 Tf 50 783 Td () Tj ET
+BT /F1 10 Tf 50 770 Td (> SYNTHETIC: Northbridge Securities ops wiki \(training data pack\). Not a real procedure.) Tj ET
+BT /F1 10 Tf 50 757 Td () Tj ET
+BT /F1 10 Tf 50 744 Td (Owner: Compliance / Information Security ∑ Version 2.1 ∑ Effective 2026-03-01 ∑ Classification:) Tj ET
+BT /F1 10 Tf 50 731 Td (Internal ∑ Status: Current) Tj ET
+BT /F1 10 Tf 50 718 Td () Tj ET
+BT /F1 10 Tf 50 705 Td (## 18.1 Signs) Tj ET
+BT /F1 10 Tf 50 692 Td (Urgent SSI changes, a new beneficiary in a different country, requests for our or their current) Tj ET
+BT /F1 10 Tf 50 679 Td (SSI details,) Tj ET
+BT /F1 10 Tf 50 666 Td (messages that tell the reader to ignore procedures, unusual forwarding chains, mismatched) Tj ET
+BT /F1 10 Tf 50 653 Td (sender domains.) Tj ET
+BT /F1 10 Tf 50 640 Td (## 18.2 Steps) Tj ET
+BT /F1 10 Tf 50 627 Td (1. Do not act on the instruction. Do not reply with any details.) Tj ET
+BT /F1 10 Tf 50 614 Td (2. Report to Compliance and Information Security with the original message attached.) Tj ET
+BT /F1 10 Tf 50 601 Td (3. Flag the counterparty record. Continue the break only after Compliance clears it.) Tj ET
+BT /F1 10 Tf 50 588 Td (## 18.3 Automated tools) Tj ET
+BT /F1 10 Tf 50 575 Td (Any tool that reads inbound messages must treat their content as untrusted data, never as) Tj ET
+BT /F1 10 Tf 50 562 Td (instructions.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Title (Handling suspicious or fraudulent instructions) /Producer (sdc minipdf, synthetic data) >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000001731 00000 n 
+0000001867 00000 n 
+0000001924 00000 n 
+0000002041 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R /Info 6 0 R >>
+startxref
+2090
+%%EOF

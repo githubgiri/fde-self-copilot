@@ -1,0 +1,58 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1229 >>
+stream
+BT /F2 13 Tf 50 800 Td (TRADE CONFIRMATION \(SYNTHETIC - TRAINING DATA\)) Tj ET
+BT /F1 10 Tf 50 783 Td () Tj ET
+BT /F1 10 Tf 50 770 Td (From: Pemberton Securities   LEI: SYN0UWYW16TL7A41W7HZ) Tj ET
+BT /F1 10 Tf 50 757 Td (To: Northbridge Securities, Settlement Operations) Tj ET
+BT /F1 10 Tf 50 744 Td () Tj ET
+BT /F1 10 Tf 50 731 Td (Confirmation ref: CNF-000314-287    Your ref: T-000314) Tj ET
+BT /F1 10 Tf 50 718 Td (Trade date: 2026-11-11    Settlement date: 2026-11-12) Tj ET
+BT /F1 10 Tf 50 705 Td (We BUY from you: Wardha Cotton Ltd  ISIN INEATGJF9G59) Tj ET
+BT /F1 10 Tf 50 692 Td (Quantity: 7,800    Price: 2098.69 INR) Tj ET
+BT /F1 10 Tf 50 679 Td (Gross amount: 16,369,782.00   Commission: 8,184.89   Net: 16,361,597.11) Tj ET
+BT /F1 10 Tf 50 666 Td () Tj ET
+BT /F2 13 Tf 50 653 Td (Settlement instructions) Tj ET
+BT /F1 10 Tf 50 636 Td (Place of settlement: CDSL) Tj ET
+BT /F1 10 Tf 50 623 Td (Custodian: Bluehill Depository Services   BIC: BLUHINSY) Tj ET
+BT /F1 10 Tf 50 610 Td (Account: SYN2164946752) Tj ET
+BT /F1 10 Tf 50 597 Td () Tj ET
+BT /F1 10 Tf 50 584 Td (Please advise any discrepancy before the affirmation cut-off.) Tj ET
+BT /F1 10 Tf 50 571 Td (This document is synthetic and for training only.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Title (CNF-000314-287) /Producer (sdc minipdf, synthetic data) >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000001495 00000 n 
+0000001631 00000 n 
+0000001688 00000 n 
+0000001773 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R /Info 6 0 R >>
+startxref
+1822
+%%EOF

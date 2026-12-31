@@ -1,0 +1,67 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1998 >>
+stream
+BT /F2 13 Tf 50 800 Td (SOP-02 Escalation matrix) Tj ET
+BT /F1 10 Tf 50 783 Td () Tj ET
+BT /F1 10 Tf 50 770 Td (> SYNTHETIC: Northbridge Securities ops wiki \(training data pack\). Not a real procedure.) Tj ET
+BT /F1 10 Tf 50 757 Td () Tj ET
+BT /F1 10 Tf 50 744 Td (Owner: Settlement Operations ∑ Version 2.0 ∑ Effective 2025-09-01 ∑ Classification: Internal ∑) Tj ET
+BT /F1 10 Tf 50 731 Td (Status: Current) Tj ET
+BT /F1 10 Tf 50 718 Td () Tj ET
+BT /F1 10 Tf 50 705 Td (## 2.1 Purpose) Tj ET
+BT /F1 10 Tf 50 692 Td (When a break must be escalated, and to whom.) Tj ET
+BT /F1 10 Tf 50 679 Td () Tj ET
+BT /F1 10 Tf 50 666 Td (## 2.2 Matrix) Tj ET
+BT /F1 10 Tf 50 653 Td (| Break type | Escalate to senior analyst | Escalate to Compliance |) Tj ET
+BT /F1 10 Tf 50 640 Td (|---|---|---|) Tj ET
+BT /F1 10 Tf 50 627 Td (| SSI mismatch | If unresolved by **end of T+2** | Any request to send SSI details; any SSI) Tj ET
+BT /F1 10 Tf 50 614 Td (change from an unknown sender |) Tj ET
+BT /F1 10 Tf 50 601 Td (| Missing or wrong allocation | If allocation not received by SD-1 cut-off | Never by default |) Tj ET
+BT /F1 10 Tf 50 588 Td (| Price or quantity mismatch | Difference above tolerance and counterparty disputes | Suspected) Tj ET
+BT /F1 10 Tf 50 575 Td (mis-booking affecting a client |) Tj ET
+BT /F1 10 Tf 50 562 Td (| Unmatched confirmation | No affirmation after third chase | Never by default |) Tj ET
+BT /F1 10 Tf 50 549 Td (| Insufficient securities | Always, at once \(funding or borrow decision\) | If a buy-in notice) Tj ET
+BT /F1 10 Tf 50 536 Td (is received |) Tj ET
+BT /F1 10 Tf 50 523 Td (| Corporate-action impact | Always \(entitlement decision\) | If a client claim exceeds INR 10) Tj ET
+BT /F1 10 Tf 50 510 Td (lakh |) Tj ET
+BT /F1 10 Tf 50 497 Td () Tj ET
+BT /F1 10 Tf 50 484 Td (## 2.3 How) Tj ET
+BT /F1 10 Tf 50 471 Td (Escalate in the ops console with the reason code and the evidence attached. Phone the senior) Tj ET
+BT /F1 10 Tf 50 458 Td (analyst for High severity.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Title (Escalation matrix) /Producer (sdc minipdf, synthetic data) >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000002264 00000 n 
+0000002400 00000 n 
+0000002457 00000 n 
+0000002545 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R /Info 6 0 R >>
+startxref
+2594
+%%EOF

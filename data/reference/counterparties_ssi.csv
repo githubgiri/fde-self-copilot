@@ -1,0 +1,151 @@
+counterparty_id,name,lei,market,custodian,custodian_bic,place_of_settlement,account_number,currency,ops_email,callback_phone,last_change_date,classification
+CP-001,Redcliffe Asset Management,SYN0DM5ZLNH8GVPX61ZN,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN4616827681,INR,settlements@redcliffe-cp001.example,+91-00-5550-0001,2023-11-18,Confidential
+CP-002,Cindermoor Asset Management,SYN0GDBWVX64A74A6C68,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN3262101152,INR,settlements@cindermoor-cp002.example,+91-00-5550-0002,2024-08-19,Confidential
+CP-003,Quarry Hill Asset Management,SYN0B80J1HW0GQHNJ4UW,ICSD,Falcon Bank Luxembourg,FALCLUSY,Clearstream,SYN4966346983,USD,settlements@quarry-cp003.example,+1-000-555-0003,2023-04-01,Confidential
+CP-004,Pemberton Investments,SYN0KKF4PN6WFATJ3WPH,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN6809216746,USD,settlements@pemberton-cp004.example,+1-000-555-0004,2023-02-20,Confidential
+CP-005,Brightwater Brokerage,SYN03QMGBJZGTE04BWYM,US,Delft Trust Company,DELFUSSY,DTC,SYN3459173226,USD,settlements@brightwater-cp005.example,+1-000-555-0005,2026-04-21,Confidential
+CP-006,Dunmore Securities,SYN00N7DCN8ZRA10W3ZW,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN9239585946,INR,settlements@dunmore-cp006.example,+91-00-5550-0006,2024-12-07,Confidential
+CP-007,Mirefield Global Markets,SYN0H60M3M9CX6QR7DQT,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN2209275491,INR,settlements@mirefield-cp007.example,+91-00-5550-0007,2023-12-13,Confidential
+CP-008,Juno Securities,SYN0YCA5LDVH700YL8ZS,IN,Arden Custody India,ARDNINSY,NSDL,SYN8483306422,INR,settlements@juno-cp008.example,+91-00-5550-0008,2023-08-14,Confidential
+CP-009,Fairhaven Brokerage,SYN08UUBPBUFTAMYVE1K,US,Delft Trust Company,DELFUSSY,DTC,SYN2028353445,USD,settlements@fairhaven-cp009.example,+1-000-555-0009,2025-09-03,Confidential
+CP-010,Cindermoor Brokerage,SYN07D08GL4UHVY7AAH3,US,Delft Trust Company,DELFUSSY,DTC,SYN5747044917,USD,settlements@cindermoor-cp010.example,+1-000-555-0010,2023-04-18,Confidential
+CP-011,Vantage Point Global Markets,SYN0TTKT6CU1VZ0XU878,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN1278281263,INR,settlements@vantage-cp011.example,+91-00-5550-0011,2025-11-02,Confidential
+CP-012,Fairhaven Global Markets,SYN0N4LGFVFK14ZG5F0S,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6916844023,INR,settlements@fairhaven-cp012.example,+91-00-5550-0012,2023-11-03,Confidential
+CP-013,Ashgrove Investments,SYN0P6UE3ZXXP3WZGW6W,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN7246048242,INR,settlements@ashgrove-cp013.example,+91-00-5550-0013,2025-02-08,Confidential
+CP-014,Vantage Point Capital Markets,SYN0LAXV1SQZ9JJA85Q9,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN4891814372,INR,settlements@vantage-cp014.example,+91-00-5550-0014,2025-11-19,Confidential
+CP-015,Brightwater Securities,SYN046YK7CCYLESP6MR1,IN,Arden Custody India,ARDNINSY,NSDL,SYN8441470005,INR,settlements@brightwater-cp015.example,+91-00-5550-0015,2026-03-10,Confidential
+CP-016,Marlowe Global Markets,SYN02VUBSAKA51SQV7M4,IN,Arden Custody India,ARDNINSY,NSDL,SYN5244069914,INR,settlements@marlowe-cp016.example,+91-00-5550-0016,2025-05-24,Confidential
+CP-017,Dunmore Investments,SYN0R23DBR7SG3EUSGFD,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5593319050,INR,settlements@dunmore-cp017.example,+91-00-5550-0017,2024-04-08,Confidential
+CP-018,Dunmore Global Markets,SYN0T71KEMB7PU1CLDV1,IN,Arden Custody India,ARDNINSY,NSDL,SYN5507656160,INR,settlements@dunmore-cp018.example,+91-00-5550-0018,2026-05-10,Confidential
+CP-019,Pemberton Brokerage,SYN023ASQYDMK8XE4LJ6,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN3863765305,INR,settlements@pemberton-cp019.example,+91-00-5550-0019,2023-02-04,Confidential
+CP-020,Vantage Point Asset Management,SYN07ULF3HFPCEXX0XX5,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5919523603,INR,settlements@vantage-cp020.example,+91-00-5550-0020,2026-06-01,Confidential
+CP-021,Thornbury Investments,SYN00MKQGLKFBFVADNPH,IN,Arden Custody India,ARDNINSY,NSDL,SYN2871787221,INR,settlements@thornbury-cp021.example,+91-00-5550-0021,2023-04-11,Confidential
+CP-022,Mirefield Investments,SYN03N3N9QBL31YS461X,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5762476556,INR,settlements@mirefield-cp022.example,+91-00-5550-0022,2024-06-17,Confidential
+CP-023,Kingsmere Asset Management,SYN0NU3775XQ3T6R0JB2,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN1509991046,INR,settlements@kingsmere-cp023.example,+91-00-5550-0023,2025-05-14,Confidential
+CP-024,Kestrel Capital Markets,SYN044C8U0CJ99SH1LX4,IN,Arden Custody India,ARDNINSY,NSDL,SYN3433529578,INR,settlements@kestrel-cp024.example,+91-00-5550-0024,2023-11-08,Confidential
+CP-025,Hollis Brokerage,SYN0CW18W06EGPJR4L03,IN,Arden Custody India,ARDNINSY,NSDL,SYN1975694554,INR,settlements@hollis-cp025.example,+91-00-5550-0025,2025-10-03,Confidential
+CP-026,Evenfield Asset Management,SYN0CVATFMZC35GH4V0M,IN,Arden Custody India,ARDNINSY,NSDL,SYN3122088839,INR,settlements@evenfield-cp026.example,+91-00-5550-0026,2025-12-04,Confidential
+CP-027,Glenrock Capital Markets,SYN08XUD75SD2K3MRPGC,IN,Arden Custody India,ARDNINSY,NSDL,SYN3477665625,INR,settlements@glenrock-cp027.example,+91-00-5550-0027,2023-04-03,Confidential
+CP-028,Marlowe Brokerage,SYN0DM8JV9PM7965YKXY,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN4822960430,INR,settlements@marlowe-cp028.example,+91-00-5550-0028,2026-07-06,Confidential
+CP-029,Halcyon Securities,SYN042ZDD3691T9JJQLN,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN4512604822,USD,settlements@halcyon-cp029.example,+1-000-555-0029,2025-02-17,Confidential
+CP-030,Upland Investments,SYN0E0ZHZQYALGDV7F6N,US,Delft Trust Company,DELFUSSY,DTC,SYN9170127642,USD,settlements@upland-cp030.example,+1-000-555-0030,2025-07-30,Confidential
+CP-031,Upland Capital Markets,SYN0MFC2JVV0APFQSJ46,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN3839910997,INR,settlements@upland-cp031.example,+91-00-5550-0031,2024-07-22,Confidential
+CP-032,Evenfield Securities,SYN04D2WQ3B3HLLFDNEC,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6803992212,INR,settlements@evenfield-cp032.example,+91-00-5550-0032,2024-01-05,Confidential
+CP-033,Upland Global Markets,SYN0R90ZGB6KDPN97KM8,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN9686794417,USD,settlements@upland-cp033.example,+1-000-555-0033,2025-08-11,Confidential
+CP-034,Northgate Capital Markets,SYN0WG0A08Y2PLXR709P,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN9500084691,USD,settlements@northgate-cp034.example,+1-000-555-0034,2025-12-16,Confidential
+CP-035,Pemberton Capital Markets,SYN05VGWRKNED6F77CWU,US,Emerald Custody NA,EMRTUSSY,DTC,SYN2119393403,USD,settlements@pemberton-cp035.example,+1-000-555-0035,2024-10-13,Confidential
+CP-036,Redcliffe Capital Markets,SYN0QE35WTPST1VST4X9,IN,Arden Custody India,ARDNINSY,NSDL,SYN3986284804,INR,settlements@redcliffe-cp036.example,+91-00-5550-0036,2026-04-27,Confidential
+CP-037,Marlowe Capital Markets,SYN0GEYTM9U4KT8KV02C,IN,Arden Custody India,ARDNINSY,NSDL,SYN9217382249,INR,settlements@marlowe-cp037.example,+91-00-5550-0037,2026-04-11,Confidential
+CP-038,Oakhurst Asset Management,SYN085KSGSZPE6NFSN6S,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN3263406190,INR,settlements@oakhurst-cp038.example,+91-00-5550-0038,2024-04-22,Confidential
+CP-039,Oakhurst Global Markets,SYN0EAT32J6Q2YT4ZGEB,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN1036178396,INR,settlements@oakhurst-cp039.example,+91-00-5550-0039,2024-10-07,Confidential
+CP-040,Redcliffe Investments,SYN097SD5HQFP4L4QSQ6,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN4361984551,INR,settlements@redcliffe-cp040.example,+91-00-5550-0040,2025-08-25,Confidential
+CP-041,Upland Brokerage,SYN0FFKJHT50APTU42XW,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN5729588913,INR,settlements@upland-cp041.example,+91-00-5550-0041,2026-03-26,Confidential
+CP-042,Cindermoor Investments,SYN02VBEVN2W8ZAP8SCR,IN,Arden Custody India,ARDNINSY,NSDL,SYN5823958614,INR,settlements@cindermoor-cp042.example,+91-00-5550-0042,2025-05-28,Confidential
+CP-043,Northgate Global Markets,SYN0CVW3ZUFKS5DC4P9V,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN8169035268,INR,settlements@northgate-cp043.example,+91-00-5550-0043,2024-08-27,Confidential
+CP-044,Dunmore Brokerage,SYN0PDB6R8L1BEXG9RH2,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN1451227876,USD,settlements@dunmore-cp044.example,+1-000-555-0044,2025-01-15,Confidential
+CP-045,Lowther Brokerage,SYN0HQX2J1VYUB7E81ZJ,US,Delft Trust Company,DELFUSSY,DTC,SYN2497485636,USD,settlements@lowther-cp045.example,+1-000-555-0045,2023-10-11,Confidential
+CP-046,Oakhurst Investments,SYN09UXFESBYVB5T83WA,ICSD,Falcon Bank Luxembourg,FALCLUSY,Clearstream,SYN9592857084,USD,settlements@oakhurst-cp046.example,+1-000-555-0046,2023-02-09,Confidential
+CP-047,Mirefield Brokerage,SYN0SP471FAN2054EDL8,IN,Arden Custody India,ARDNINSY,NSDL,SYN1121205179,INR,settlements@mirefield-cp047.example,+91-00-5550-0047,2023-05-21,Confidential
+CP-048,Brightwater Investments,SYN08JBBX14RYX386U8T,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN2688643730,USD,settlements@brightwater-cp048.example,+1-000-555-0048,2024-08-31,Confidential
+CP-049,Stonebridge Investments,SYN05JKB6XD5CFGE0FLA,IN,Arden Custody India,ARDNINSY,NSDL,SYN9838371785,INR,settlements@stonebridge-cp049.example,+91-00-5550-0049,2025-09-21,Confidential
+CP-050,Halcyon Brokerage,SYN0UPMRNKPTUQD9724D,US,Emerald Custody NA,EMRTUSSY,DTC,SYN8211596832,USD,settlements@halcyon-cp050.example,+1-000-555-0050,2023-06-16,Confidential
+CP-051,Evenfield Capital Markets,SYN0CX49PC912V0AZDMH,US,Emerald Custody NA,EMRTUSSY,DTC,SYN3044273437,USD,settlements@evenfield-cp051.example,+1-000-555-0051,2023-07-13,Confidential
+CP-052,Lowther Asset Management,SYN04C908QDV8AR0JYY6,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN2993391107,INR,settlements@lowther-cp052.example,+91-00-5550-0052,2024-05-11,Confidential
+CP-053,Thornbury Capital Markets,SYN0EVH4JW6PLU02CH2H,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN9752307726,INR,settlements@thornbury-cp053.example,+91-00-5550-0053,2025-02-01,Confidential
+CP-054,Kestrel Global Markets,SYN0GC4QQYZZURFY3P2M,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN9203193354,INR,settlements@kestrel-cp054.example,+91-00-5550-0054,2025-07-09,Confidential
+CP-055,Brightwater Capital Markets,SYN0Y2KDFQ32X0MNKATC,IN,Arden Custody India,ARDNINSY,NSDL,SYN7785939393,INR,settlements@brightwater-cp055.example,+91-00-5550-0055,2025-03-09,Confidential
+CP-056,Halcyon Capital Markets,SYN0P8XXDMBH0L2TP8ZN,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN7554577340,INR,settlements@halcyon-cp056.example,+91-00-5550-0056,2026-03-09,Confidential
+CP-057,Thornbury Brokerage,SYN0BR7NXASS8P11T71R,US,Emerald Custody NA,EMRTUSSY,DTC,SYN7493416011,USD,settlements@thornbury-cp057.example,+1-000-555-0057,2026-05-30,Confidential
+CP-058,Ivybridge Capital Markets,SYN0JTXCFRENA8XY118P,US,Delft Trust Company,DELFUSSY,DTC,SYN2612962831,USD,settlements@ivybridge-cp058.example,+1-000-555-0058,2023-08-24,Confidential
+CP-059,Redcliffe Global Markets,SYN0ALUJGJL3GJXSC3FU,US,Emerald Custody NA,EMRTUSSY,DTC,SYN9240801608,USD,settlements@redcliffe-cp059.example,+1-000-555-0059,2024-05-08,Confidential
+CP-060,Oakhurst Brokerage,SYN0VR6Q42JRDWG5TKKU,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN2648404755,USD,settlements@oakhurst-cp060.example,+1-000-555-0060,2023-10-29,Confidential
+CP-061,Halcyon Global Markets,SYN0ZUK7VSWE8M6ZGYVC,US,Emerald Custody NA,EMRTUSSY,DTC,SYN9385963463,USD,settlements@halcyon-cp061.example,+1-000-555-0061,2026-01-21,Confidential
+CP-062,Evenfield Investments,SYN0VUDC0YDH70VR6EXE,US,Emerald Custody NA,EMRTUSSY,DTC,SYN1913461980,USD,settlements@evenfield-cp062.example,+1-000-555-0062,2023-09-03,Confidential
+CP-063,Evenfield Brokerage,SYN0YUJKPFQ3DRYZBX20,US,Emerald Custody NA,EMRTUSSY,DTC,SYN3542486817,USD,settlements@evenfield-cp063.example,+1-000-555-0063,2023-07-23,Confidential
+CP-064,Stonebridge Securities,SYN0SGEJ0KR3TAN8Y62F,IN,Arden Custody India,ARDNINSY,NSDL,SYN4988761663,INR,settlements@stonebridge-cp064.example,+91-00-5550-0064,2023-11-09,Confidential
+CP-065,Upland Securities,SYN0CTVJVL4Z2GU7E71M,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN8977827809,USD,settlements@upland-cp065.example,+1-000-555-0065,2023-03-21,Confidential
+CP-066,Glenrock Investments,SYN0U04AX8988DA647KQ,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6224164394,INR,settlements@glenrock-cp066.example,+91-00-5550-0066,2026-04-01,Confidential
+CP-067,Ashgrove Asset Management,SYN03F2X5HYL0S1LRSLQ,IN,Arden Custody India,ARDNINSY,NSDL,SYN7649641556,INR,settlements@ashgrove-cp067.example,+91-00-5550-0067,2024-10-10,Confidential
+CP-068,Quarry Hill Capital Markets,SYN0556Y8QYB0M5ZMD7U,IN,Arden Custody India,ARDNINSY,NSDL,SYN4997196082,INR,settlements@quarry-cp068.example,+91-00-5550-0068,2026-03-24,Confidential
+CP-069,Oakhurst Securities,SYN090E3L14UWKFF04GC,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5932251444,INR,settlements@oakhurst-cp069.example,+91-00-5550-0069,2023-10-06,Confidential
+CP-070,Thornbury Asset Management,SYN02J20BSTTUV989B59,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN4759665110,INR,settlements@thornbury-cp070.example,+91-00-5550-0070,2026-07-24,Confidential
+CP-071,Pemberton Asset Management,SYN0WABXDUVFB7A9B8B9,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN4204307074,INR,settlements@pemberton-cp071.example,+91-00-5550-0071,2024-11-27,Confidential
+CP-072,Juno Brokerage,SYN0P9LAS986D118G5U9,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN1659343163,USD,settlements@juno-cp072.example,+1-000-555-0072,2024-01-12,Confidential
+CP-073,Halcyon Asset Management,SYN0WH2BT3YLR17HUZPC,US,Emerald Custody NA,EMRTUSSY,DTC,SYN3600803714,USD,settlements@halcyon-cp073.example,+1-000-555-0073,2023-08-17,Confidential
+CP-074,Ashgrove Global Markets,SYN0UF7NB3S36QEHPT50,US,Delft Trust Company,DELFUSSY,DTC,SYN3162766755,USD,settlements@ashgrove-cp074.example,+1-000-555-0074,2025-09-08,Confidential
+CP-075,Thornbury Securities,SYN04AL1ESJLCZ1NFW3N,US,Delft Trust Company,DELFUSSY,DTC,SYN4859846679,USD,settlements@thornbury-cp075.example,+1-000-555-0075,2026-05-14,Confidential
+CP-076,Dunmore Capital Markets,SYN0DPFP7TNJ7A4RUYSA,IN,Arden Custody India,ARDNINSY,NSDL,SYN1462333152,INR,settlements@dunmore-cp076.example,+91-00-5550-0076,2025-02-23,Confidential
+CP-077,Quarry Hill Securities,SYN0H1VX6Z1V0LPPTYKV,IN,Arden Custody India,ARDNINSY,NSDL,SYN7759791317,INR,settlements@quarry-cp077.example,+91-00-5550-0077,2023-09-20,Confidential
+CP-078,Kingsmere Capital Markets,SYN0T0H2MNLJ84US0BGH,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN8672871565,INR,settlements@kingsmere-cp078.example,+91-00-5550-0078,2025-04-22,Confidential
+CP-079,Northgate Securities,SYN0MWJG8Y55NQN51VR3,US,Delft Trust Company,DELFUSSY,DTC,SYN7483232929,USD,settlements@northgate-cp079.example,+1-000-555-0079,2023-04-07,Confidential
+CP-080,Glenrock Brokerage,SYN0BY9YUYG74FZFPNLU,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN2237897784,INR,settlements@glenrock-cp080.example,+91-00-5550-0080,2025-04-25,Confidential
+CP-081,Juno Asset Management,SYN0G75SSB3U3SKRG753,US,Emerald Custody NA,EMRTUSSY,DTC,SYN4232682164,USD,settlements@juno-cp081.example,+1-000-555-0081,2023-12-18,Confidential
+CP-082,Kestrel Investments,SYN0N358CWD83E84R8CP,US,Emerald Custody NA,EMRTUSSY,DTC,SYN1190937180,USD,settlements@kestrel-cp082.example,+1-000-555-0082,2023-07-13,Confidential
+CP-083,Marlowe Asset Management,SYN0D6VJMTDRSS7TWC8G,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN1848197980,INR,settlements@marlowe-cp083.example,+91-00-5550-0083,2026-02-10,Confidential
+CP-084,Hollis Capital Markets,SYN05VYHDTD814K575W0,IN,Arden Custody India,ARDNINSY,NSDL,SYN6941181625,INR,settlements@hollis-cp084.example,+91-00-5550-0084,2024-06-17,Confidential
+CP-085,Hollis Investments,SYN0SHU82R18DLK8EG5Q,IN,Arden Custody India,ARDNINSY,NSDL,SYN1914638789,INR,settlements@hollis-cp085.example,+91-00-5550-0085,2023-09-24,Confidential
+CP-086,Ashgrove Securities,SYN0Y4TYE7LMLWVQC3H4,ICSD,Falcon Bank Luxembourg,FALCLUSY,Clearstream,SYN3529819195,USD,settlements@ashgrove-cp086.example,+1-000-555-0086,2025-01-18,Confidential
+CP-087,Lowther Global Markets,SYN01LUEG41SRT5F4Q6K,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN3684822516,INR,settlements@lowther-cp087.example,+91-00-5550-0087,2023-02-08,Confidential
+CP-088,Lowther Investments,SYN0J23GF4TEURDWQKLC,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN9421134198,INR,settlements@lowther-cp088.example,+91-00-5550-0088,2026-06-19,Confidential
+CP-089,Pemberton Securities,SYN0UWYW16TL7A41W7HZ,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN2164946673,INR,settlements@pemberton-cp089.example,+91-00-5550-0089,2025-06-09,Confidential
+CP-090,Redcliffe Brokerage,SYN0Q6A5RBN30BNZ6QH0,IN,Arden Custody India,ARDNINSY,NSDL,SYN7369264630,INR,settlements@redcliffe-cp090.example,+91-00-5550-0090,2024-07-07,Confidential
+CP-091,Ivybridge Asset Management,SYN01M7MPHCG52DULEYZ,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN9312049639,INR,settlements@ivybridge-cp091.example,+91-00-5550-0091,2026-02-19,Confidential
+CP-092,Glenrock Securities,SYN0310MVLUZQ8V1ES3M,IN,Arden Custody India,ARDNINSY,NSDL,SYN5951440083,INR,settlements@glenrock-cp092.example,+91-00-5550-0092,2025-11-06,Confidential
+CP-093,Cindermoor Securities,SYN0ML2WF6LV2L77YZQN,US,Emerald Custody NA,EMRTUSSY,DTC,SYN6088794301,USD,settlements@cindermoor-cp093.example,+1-000-555-0093,2024-12-16,Confidential
+CP-094,Fairhaven Investments,SYN0542529N9X8H4T6HP,IN,Arden Custody India,ARDNINSY,NSDL,SYN6450640801,INR,settlements@fairhaven-cp094.example,+91-00-5550-0094,2024-05-08,Confidential
+CP-095,Stonebridge Capital Markets,SYN096TKE5JESTFFLAJS,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN1112466654,INR,settlements@stonebridge-cp095.example,+91-00-5550-0095,2025-02-07,Confidential
+CP-096,Cindermoor Capital Markets,SYN0DD1831B1RS79GNL2,US,Delft Trust Company,DELFUSSY,DTC,SYN7957983263,USD,settlements@cindermoor-cp096.example,+1-000-555-0096,2025-03-07,Confidential
+CP-097,Vantage Point Brokerage,SYN0JMLAR6EVTQ2ZXFDM,US,Delft Trust Company,DELFUSSY,DTC,SYN1805009999,USD,settlements@vantage-cp097.example,+1-000-555-0097,2023-03-19,Confidential
+CP-098,Fairhaven Asset Management,SYN0MJ6Q03DNXRPFGS9P,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN8258146014,INR,settlements@fairhaven-cp098.example,+91-00-5550-0098,2025-01-31,Confidential
+CP-099,Kestrel Securities,SYN0M5MAJHC6JV594RPF,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN9273539921,INR,settlements@kestrel-cp099.example,+91-00-5550-0099,2025-04-27,Confidential
+CP-100,Hollis Securities,SYN03C78A0WGHVHXJMMF,US,Delft Trust Company,DELFUSSY,DTC,SYN7207591192,USD,settlements@hollis-cp100.example,+1-000-555-0100,2025-07-20,Confidential
+CP-101,Brightwater Asset Management,SYN0L0TPJBK2WGPR8AGE,US,Delft Trust Company,DELFUSSY,DTC,SYN2870098848,USD,settlements@brightwater-cp101.example,+1-000-555-0101,2024-08-17,Confidential
+CP-102,Dunmore Asset Management,SYN0WVM6BLB7L5CYB4UV,IN,Arden Custody India,ARDNINSY,NSDL,SYN2537455076,INR,settlements@dunmore-cp102.example,+91-00-5550-0102,2023-01-10,Confidential
+CP-103,Quarry Hill Brokerage,SYN0J64DRP5MCZCJHFM9,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6619969032,INR,settlements@quarry-cp103.example,+91-00-5550-0103,2024-12-28,Confidential
+CP-104,Pemberton Global Markets,SYN0NL7QVLUV7Z445FLG,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN6072600140,USD,settlements@pemberton-cp104.example,+1-000-555-0104,2024-09-11,Confidential
+CP-105,Mirefield Securities,SYN0DXCTSRC9SGA62T2E,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5152861183,INR,settlements@mirefield-cp105.example,+91-00-5550-0105,2023-08-23,Confidential
+CP-106,Lowther Securities,SYN0T9XD76752UHLMTQ1,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN8249521270,INR,settlements@lowther-cp106.example,+91-00-5550-0106,2023-09-21,Confidential
+CP-107,Kingsmere Securities,SYN0VZDVC25GF6PY8LV6,US,Emerald Custody NA,EMRTUSSY,DTC,SYN8076778456,USD,settlements@kingsmere-cp107.example,+1-000-555-0107,2026-07-08,Confidential
+CP-108,Thornbury Global Markets,SYN0PLJ5QSAQCJTFPVN3,IN,Arden Custody India,ARDNINSY,NSDL,SYN4367476776,INR,settlements@thornbury-cp108.example,+91-00-5550-0108,2023-10-16,Confidential
+CP-109,Juno Investments,SYN0LGGW0NGGHE4GFER5,US,Delft Trust Company,DELFUSSY,DTC,SYN8143982717,USD,settlements@juno-cp109.example,+1-000-555-0109,2025-08-09,Confidential
+CP-110,Stonebridge Global Markets,SYN01P7ULZ3KWMFF8S80,US,Delft Trust Company,DELFUSSY,DTC,SYN4460109196,USD,settlements@stonebridge-cp110.example,+1-000-555-0110,2026-07-13,Confidential
+CP-111,Ivybridge Brokerage,SYN0VTQ46THMVXYM4Z3C,US,Emerald Custody NA,EMRTUSSY,DTC,SYN9051725734,USD,settlements@ivybridge-cp111.example,+1-000-555-0111,2023-09-14,Confidential
+CP-112,Fairhaven Securities,SYN0ZC387TL9DMA9WQAE,IN,Arden Custody India,ARDNINSY,NSDL,SYN9738258212,INR,settlements@fairhaven-cp112.example,+91-00-5550-0112,2024-11-26,Confidential
+CP-113,Northgate Asset Management,SYN083JK6FMGVZC2UGX4,US,Emerald Custody NA,EMRTUSSY,DTC,SYN5287211084,USD,settlements@northgate-cp113.example,+1-000-555-0113,2023-03-19,Confidential
+CP-114,Kingsmere Investments,SYN009D8VKRK52REPQYF,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN5109571093,INR,settlements@kingsmere-cp114.example,+91-00-5550-0114,2025-12-10,Confidential
+CP-115,Redcliffe Securities,SYN0K323SVYS0U1W5931,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN8150551887,INR,settlements@redcliffe-cp115.example,+91-00-5550-0115,2023-03-14,Confidential
+CP-116,Northgate Investments,SYN0SEX5WNK258LWLV18,IN,Arden Custody India,ARDNINSY,NSDL,SYN2576493765,INR,settlements@northgate-cp116.example,+91-00-5550-0116,2024-10-15,Confidential
+CP-117,Ashgrove Brokerage,SYN0WYY2GYD4G2HWD8UG,IN,Arden Custody India,ARDNINSY,NSDL,SYN1612636458,INR,settlements@ashgrove-cp117.example,+91-00-5550-0117,2024-03-18,Confidential
+CP-118,Kingsmere Brokerage,SYN0FS1KLQQYR9YBGCLL,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN1072995558,USD,settlements@kingsmere-cp118.example,+1-000-555-0118,2023-09-14,Confidential
+CP-119,Cindermoor Global Markets,SYN0RNNT72AAGU4GSXYT,US,Emerald Custody NA,EMRTUSSY,DTC,SYN4179190266,USD,settlements@cindermoor-cp119.example,+1-000-555-0119,2024-02-21,Confidential
+CP-120,Lowther Capital Markets,SYN0VU5CGWCYNUXP6WQE,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN7639844296,INR,settlements@lowther-cp120.example,+91-00-5550-0120,2024-12-04,Confidential
+CP-121,Quarry Hill Global Markets,SYN0LNT8DVBTN3MLYB1E,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN2064437521,INR,settlements@quarry-cp121.example,+91-00-5550-0121,2025-05-09,Confidential
+CP-122,Mirefield Capital Markets,SYN0LFTHCC903TQ21RZ6,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN3150304098,INR,settlements@mirefield-cp122.example,+91-00-5550-0122,2023-08-24,Confidential
+CP-123,Evenfield Global Markets,SYN046MVLU377JXK0E70,US,Emerald Custody NA,EMRTUSSY,DTC,SYN3479226665,USD,settlements@evenfield-cp123.example,+1-000-555-0123,2024-09-04,Confidential
+CP-124,Vantage Point Securities,SYN03TF2BF56Y2NAVGWE,IN,Arden Custody India,ARDNINSY,NSDL,SYN8228563511,INR,settlements@vantage-cp124.example,+91-00-5550-0124,2024-10-20,Confidential
+CP-125,Vantage Point Investments,SYN0REUJGZ2JZA1GWYN0,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN6718313391,INR,settlements@vantage-cp125.example,+91-00-5550-0125,2024-08-09,Confidential
+CP-126,Juno Capital Markets,SYN0JUYS3T6CJE7BHXBN,IN,Arden Custody India,ARDNINSY,NSDL,SYN4339094734,INR,settlements@juno-cp126.example,+91-00-5550-0126,2024-06-30,Confidential
+CP-127,Glenrock Asset Management,SYN0BHJ94KKZ0C4SY317,ICSD,Falcon Bank Luxembourg,FALCLUSY,Clearstream,SYN6390949272,USD,settlements@glenrock-cp127.example,+1-000-555-0127,2025-03-30,Confidential
+CP-128,Ashgrove Capital Markets,SYN0V62MNAWR8M6LF37J,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN2562809608,INR,settlements@ashgrove-cp128.example,+91-00-5550-0128,2025-05-27,Confidential
+CP-129,Juno Global Markets,SYN0JXE9AXTT4SZ2BXAS,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN7362992471,USD,settlements@juno-cp129.example,+1-000-555-0129,2023-02-26,Confidential
+CP-130,Northgate Brokerage,SYN0DGDX6YVG4DN1CRX8,IN,Arden Custody India,ARDNINSY,NSDL,SYN9878718090,INR,settlements@northgate-cp130.example,+91-00-5550-0130,2024-06-16,Confidential
+CP-131,Kestrel Brokerage,SYN0MUGE69C8WQ4KME6R,IN,Arden Custody India,ARDNINSY,NSDL,SYN2605386313,INR,settlements@kestrel-cp131.example,+91-00-5550-0131,2024-02-25,Confidential
+CP-132,Fairhaven Capital Markets,SYN0GPBUSMDQQSBJX1HY,IN,Arden Custody India,ARDNINSY,NSDL,SYN6360570729,INR,settlements@fairhaven-cp132.example,+91-00-5550-0132,2023-10-14,Confidential
+CP-133,Glenrock Global Markets,SYN027KWEPMYD5L8HL5K,IN,Arden Custody India,ARDNINSY,NSDL,SYN2033801033,INR,settlements@glenrock-cp133.example,+91-00-5550-0133,2025-04-02,Confidential
+CP-134,Kestrel Asset Management,SYN0K5P8FZRQ352SE9LA,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN2269614450,INR,settlements@kestrel-cp134.example,+91-00-5550-0134,2025-05-17,Confidential
+CP-135,Stonebridge Brokerage,SYN0U8UKW4KEGP4YH4UB,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN9650536410,INR,settlements@stonebridge-cp135.example,+91-00-5550-0135,2026-07-20,Confidential
+CP-136,Mirefield Asset Management,SYN0A9RJ7SYJ1MQN6XQJ,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN8139641915,INR,settlements@mirefield-cp136.example,+91-00-5550-0136,2026-07-21,Confidential
+CP-137,Halcyon Investments,SYN0A0ZBBD1FEM92KFXY,US,Delft Trust Company,DELFUSSY,DTC,SYN4502972590,USD,settlements@halcyon-cp137.example,+1-000-555-0137,2023-07-30,Confidential
+CP-138,Ivybridge Securities,SYN05KGKHC1Y6WKKRCMF,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN8519658450,INR,settlements@ivybridge-cp138.example,+91-00-5550-0138,2024-06-12,Confidential
+CP-139,Marlowe Investments,SYN0A2EC4DTMGDKW4BWR,US,Emerald Custody NA,EMRTUSSY,DTC,SYN9379729470,USD,settlements@marlowe-cp139.example,+1-000-555-0139,2023-03-24,Confidential
+CP-140,Stonebridge Asset Management,SYN01FGK7QLVS0YQ47CG,IN,Arden Custody India,ARDNINSY,NSDL,SYN5853211891,INR,settlements@stonebridge-cp140.example,+91-00-5550-0140,2025-06-08,Confidential
+CP-141,Brightwater Global Markets,SYN0TW35ME14P9PEJDKM,US,Emerald Custody NA,EMRTUSSY,DTC,SYN5065973916,USD,settlements@brightwater-cp141.example,+1-000-555-0141,2024-12-07,Confidential
+CP-142,Upland Asset Management,SYN0151ZUMS7CL9FMVYT,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6373040152,INR,settlements@upland-cp142.example,+91-00-5550-0142,2025-11-11,Confidential
+CP-143,Oakhurst Capital Markets,SYN0BRC66DNPGNK2X4P7,IN,Cobalt Securities Services,COBTINSY,NSDL,SYN5812412079,INR,settlements@oakhurst-cp143.example,+91-00-5550-0143,2023-09-28,Confidential
+CP-144,Marlowe Securities,SYN0FCA9NEXGXUKA069Y,US,Emerald Custody NA,EMRTUSSY,DTC,SYN6117721128,USD,settlements@marlowe-cp144.example,+1-000-555-0144,2023-03-02,Confidential
+CP-145,Quarry Hill Investments,SYN0V4HZ4AZKK5M5R3Z8,ICSD,Harbour Trust London,HRBRGBSY,Euroclear,SYN4323730272,USD,settlements@quarry-cp145.example,+1-000-555-0145,2024-01-29,Confidential
+CP-146,Hollis Global Markets,SYN0H4SZ410P3SFE61RQ,US,Emerald Custody NA,EMRTUSSY,DTC,SYN9981873579,USD,settlements@hollis-cp146.example,+1-000-555-0146,2023-06-22,Confidential
+CP-147,Ivybridge Global Markets,SYN0D3MYNZW5Y74H0UHB,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN8711332166,INR,settlements@ivybridge-cp147.example,+91-00-5550-0147,2024-03-19,Confidential
+CP-148,Kingsmere Global Markets,SYN04XYYZSE4VVZ3X1P7,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN3833545376,INR,settlements@kingsmere-cp148.example,+91-00-5550-0148,2025-12-25,Confidential
+CP-149,Hollis Asset Management,SYN06GRVZND5ZCWCCJT5,IN,Bluehill Depository Services,BLUHINSY,CDSL,SYN6997507168,INR,settlements@hollis-cp149.example,+91-00-5550-0149,2025-06-26,Confidential
+CP-150,Ivybridge Investments,SYN0M5GTM5ASL3WUM19Z,ICSD,Granite Custody Brussels,GRNTBESY,Euroclear,SYN2713538791,USD,settlements@ivybridge-cp150.example,+1-000-555-0150,2026-04-25,Confidential

@@ -1,0 +1,61 @@
+isin,name,market,asset_class,currency,price,settle_lag
+INEHH0UG3KC6,Aravalli Cement Ltd,IN,Equity,INR,3610.64,1
+INE870GPZYF9,Brahmaputra Power Ltd,IN,Equity,INR,3894.3,1
+INELZ7Z93X81,Chilika Foods Ltd,IN,Equity,INR,706.16,1
+INE0SBDPPL10,Deccan Steelworks Ltd,IN,Equity,INR,2398.53,1
+INEJDC33PHJ5,Eastghat Pharma Ltd,IN,Equity,INR,867.02,1
+INE3KW15ZBE4,Falaknuma Hotels Ltd,IN,Equity,INR,1960.97,1
+INE31V6Z9VP1,Godavari Fertilisers Ltd,IN,Equity,INR,172.13,1
+INEBHJHAZH52,Hampi Textiles Ltd,IN,Equity,INR,2139.74,1
+INEBV0C14MU4,Indus Valley Bank Ltd,IN,Equity,INR,2347.85,1
+INEVWDS3H813,Jaisalmer Solar Ltd,IN,Equity,INR,1018.8,1
+INETV0CZF1V0,Kaveri Infotech Ltd,IN,Equity,INR,3363.51,1
+INEKLF0HQN84,Lonavala Motors Ltd,IN,Equity,INR,556.67,1
+INEHW93YF7K4,Malabar Spices Ltd,IN,Equity,INR,2437.03,1
+INEQU1U9T7G5,Narmada Chemicals Ltd,IN,Equity,INR,309.54,1
+INE3JT93AMG4,Ooty Tea Estates Ltd,IN,Equity,INR,2920.0,1
+INE4B93G5JT6,Pench Logistics Ltd,IN,Equity,INR,3085.72,1
+INEV9CD8D6N5,Quilon Shipping Ltd,IN,Equity,INR,1728.34,1
+INE4TEX4YYN5,Rann Salt Works Ltd,IN,Equity,INR,1367.53,1
+INET5G4BLKL0,Sahyadri Paints Ltd,IN,Equity,INR,323.76,1
+INE6P733LNU1,Tapti Polymers Ltd,IN,Equity,INR,123.48,1
+INETHYQSDUM7,Udaipur Glass Ltd,IN,Equity,INR,2163.81,1
+INECTCP6V5J7,Vindhya Mining Ltd,IN,Equity,INR,4112.46,1
+INEATGJF9G59,Wardha Cotton Ltd,IN,Equity,INR,2106.31,1
+INELB5518J77,Yamuna Realty Ltd,IN,Equity,INR,2549.86,1
+INE2UQSNZ7J2,Zanskar Telecom Ltd,IN,Equity,INR,771.74,1
+INE2Z03U0524,Bhima Agro Ltd,IN,Equity,INR,1940.04,1
+INEMTDZWK4U9,Chambal Cables Ltd,IN,Equity,INR,1721.89,1
+INEYV9YNJZD1,Damodar Coal Ltd,IN,Equity,INR,2767.1,1
+INEWDWWT8QX4,Ganga Finance Ltd,IN,Equity,INR,4002.79,1
+INE4SL5EGVV0,Konkan Ports Ltd,IN,Equity,INR,2909.79,1
+INEZG0WKYZ38,Mahanadi Metals Ltd,IN,Equity,INR,185.91,1
+INE30QGM4W13,Nilgiri Dairy Ltd,IN,Equity,INR,2756.25,1
+INE5N73RBLW4,Palar Health Ltd,IN,Equity,INR,1369.87,1
+INEEJNQB55C9,Sabarmati Retail Ltd,IN,Equity,INR,835.01,1
+INE24SC9QPG2,Teesta Hydro Ltd,IN,Equity,INR,3058.2,1
+INEFTQ17MCV5,Ujjain Media Ltd,IN,Equity,INR,3734.32,1
+INER2KG60DL9,Vaigai Auto Parts Ltd,IN,Equity,INR,2516.02,1
+INEQSBMJ1SY3,Kosi Water Ltd,IN,Equity,INR,2453.05,1
+INE8MNLKNNV9,Mandovi Breweries Ltd,IN,Equity,INR,3175.17,1
+INEA30DVFEG4,Periyar Rubber Ltd,IN,Equity,INR,3145.88,1
+US7886996682,Alder Ridge Software Inc,US,Equity,USD,268.44,1
+US4185892407,Blue Mesa Energy Inc,US,Equity,USD,288.29,1
+US5046280864,Cedar Point Biotech Inc,US,Equity,USD,195.13,1
+US0055460572,Driftwood Retail Inc,US,Equity,USD,88.03,1
+US8918486098,Elkhorn Rail Inc,US,Equity,USD,279.13,1
+US5943964008,Foxglove Semiconductors Inc,US,Equity,USD,328.73,1
+US8335374174,Granite Peak Insurance Inc,US,Equity,USD,45.11,1
+US0971376712,Harbor Light Media Inc,US,Equity,USD,129.22,1
+US4592286250,Ironwood Aerospace Inc,US,Equity,USD,73.37,1
+US4918747282,Juniper Bay Foods Inc,US,Equity,USD,326.02,1
+US2411330507,Kettle Creek Pharma Inc,US,Equity,USD,317.54,1
+US0013587094,Larkspur Payments Inc,US,Equity,USD,199.5,1
+XS4587280018,Northwind Infra 6.25% 2031,ICSD,Bond,USD,102.271,2
+XS4027291211,Silver Fern Bank 5.10% 2029,ICSD,Bond,USD,105.608,2
+XS0499386026,Coral Sea Utilities 4.75% 2033,ICSD,Bond,USD,95.024,2
+XS2880299750,Meridian Telecom 7.00% 2030,ICSD,Bond,USD,102.458,2
+XS3990237474,Pacifica Housing 5.85% 2032,ICSD,Bond,USD,100.244,2
+XS2367425639,Orion Airports 6.60% 2034,ICSD,Bond,USD,102.184,2
+XS1287817396,Lumen Renewables 4.90% 2028,ICSD,Bond,USD,100.205,2
+XS7991029475,Atlas Roads 6.10% 2035,ICSD,Bond,USD,105.065,2

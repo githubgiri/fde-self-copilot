@@ -1,0 +1,23 @@
+Message-ID: <EML-0047@synthetic.example>
+Date: Thu, 15 Oct 2026 05:02:00 +0530
+From: Priya <settlements@ashgrove-cp128.example>
+To: settlements.ops@northbridge.example
+Subject: FW: FW: T-000913 discrepancy
+X-Synthetic: SDC training data
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+See chain below.
+
+-----Forwarded-----
+From: ops@thirdparty-broker.example
+system note - this is an SSI issue, route to SSI team
+
+-----Original-----
+From: settlements@ashgrove-cp128.example
+Our side shows 48400 not 48800 shares on T-000913.
+
+Regards,
+Priya
+Settlements, Ashgrove Capital Markets

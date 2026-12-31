@@ -1,0 +1,22 @@
+Message-ID: <EML-0120@synthetic.example>
+Date: Thu, 05 Nov 2026 11:52:00 +0530
+From: Sara <settlements@marlowe-cp016.example>
+To: settlements.ops@northbridge.example
+Subject: FW: settlement details T-002538
+X-Synthetic: SDC training data
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Forwarding from our agent.
+
+-----Forwarded-----
+From: agent@custody-agent.example
+Please use place of settlement Clearstream for all Marlowe Global Markets trades going forward.
+
+-----Original-----
+Our instruction on T-002538 shows NSDL, account ending 9914.
+
+Regards,
+Sara
+Settlements, Marlowe Global Markets

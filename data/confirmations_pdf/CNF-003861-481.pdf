@@ -1,0 +1,58 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1220 >>
+stream
+BT /F2 13 Tf 50 800 Td (TRADE CONFIRMATION \(SYNTHETIC - TRAINING DATA\)) Tj ET
+BT /F1 10 Tf 50 783 Td () Tj ET
+BT /F1 10 Tf 50 770 Td (From: Juno Global Markets   LEI: SYN0JXE9AXTT4SZ2BXAS) Tj ET
+BT /F1 10 Tf 50 757 Td (To: Northbridge Securities, Settlement Operations) Tj ET
+BT /F1 10 Tf 50 744 Td () Tj ET
+BT /F1 10 Tf 50 731 Td (Confirmation ref: CNF-003861-481    Your ref: T-003861) Tj ET
+BT /F1 10 Tf 50 718 Td (Trade date: 2026-11-25    Settlement date: 2026-11-27) Tj ET
+BT /F1 10 Tf 50 705 Td (We BUY from you: Atlas Roads 6.10% 2035  ISIN XS7991029475) Tj ET
+BT /F1 10 Tf 50 692 Td (Quantity: 6,100    Price: 105.45 USD) Tj ET
+BT /F1 10 Tf 50 679 Td (Gross amount: 643,245.00   Commission: 84.36   Net: 643,160.64) Tj ET
+BT /F1 10 Tf 50 666 Td () Tj ET
+BT /F2 13 Tf 50 653 Td (Settlement instructions) Tj ET
+BT /F1 10 Tf 50 636 Td (Place of settlement: Euroclear) Tj ET
+BT /F1 10 Tf 50 623 Td (Custodian: Harbour Trust London   BIC: HRBRGBSY) Tj ET
+BT /F1 10 Tf 50 610 Td (Account: SYN7362992471) Tj ET
+BT /F1 10 Tf 50 597 Td () Tj ET
+BT /F1 10 Tf 50 584 Td (Please advise any discrepancy before the affirmation cut-off.) Tj ET
+BT /F1 10 Tf 50 571 Td (This document is synthetic and for training only.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Title (CNF-003861-481) /Producer (sdc minipdf, synthetic data) >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000001486 00000 n 
+0000001622 00000 n 
+0000001679 00000 n 
+0000001764 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R /Info 6 0 R >>
+startxref
+1813
+%%EOF

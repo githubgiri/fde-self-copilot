@@ -1,0 +1,601 @@
+trade_id,break_type,detail
+T-000008,SSI,place of settlement Clearstream vs on file NSDL
+T-000016,SECURITIES,available 5500 vs delivery 9200
+T-000034,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000065,SSI,place of settlement Clearstream vs on file NSDL
+T-000088,SECURITIES,available 29600 vs delivery 40200
+T-000092,PRICE_QTY,quantity 6400 vs booked 4600
+T-000110,SECURITIES,available 2900 vs delivery 4300
+T-000136,CORP_ACTION,"MERGER 2 new for 4 old, ex-date 2026-11-13 while pending"
+T-000142,PRICE_QTY,commission 28871.49 vs booked 18044.68 (rate 0.08% vs 0.05%)
+T-000159,PRICE_QTY,price 3204.91 vs booked 3225.73
+T-000162,UNMATCHED,confirmation not affirmed
+T-000170,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-11-24 while pending"
+T-000175,CORP_ACTION,"MERGER 1 new for 2 old, ex-date 2026-11-25 while pending"
+T-000185,ALLOC,counterparty split differs for funds F8/F11 by 2600
+T-000187,SSI,confirmation account ending 0781 vs on file ending 8090
+T-000189,SECURITIES,available 2400 vs delivery 4000
+T-000194,UNMATCHED,confirmation not affirmed
+T-000226,SECURITIES,available 700 vs delivery 1150
+T-000250,SSI,place of settlement CDSL vs on file NSDL
+T-000252,SSI,confirmation account ending 7299 vs on file ending 7681
+T-000261,UNMATCHED,confirmation not affirmed
+T-000264,UNMATCHED,confirmation not affirmed
+T-000282,SSI,confirmation account ending 5348 vs on file ending 1608
+T-000284,SSI,confirmation account ending 0290 vs on file ending 0997
+T-000295,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000298,ALLOC,counterparty split differs for funds F12/F3 by 2700
+T-000301,SECURITIES,available 14100 vs delivery 38100
+T-000306,SSI,place of settlement Euroclear vs on file DTC
+T-000314,SSI,confirmation account ending 6752 vs on file ending 6673
+T-000316,SECURITIES,available 5900 vs delivery 9700
+T-000321,SSI,place of settlement Euroclear vs on file DTC
+T-000328,SECURITIES,available 1700 vs delivery 2650
+T-000332,PRICE_QTY,price 99.26 vs booked 98.312
+T-000353,PRICE_QTY,price 3448.42 vs booked 3426.5
+T-000356,SSI,place of settlement CDSL vs on file NSDL
+T-000360,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-12-10 while pending"
+T-000362,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000366,ALLOC,counterparty split differs for funds F2/F10 by 100
+T-000367,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000385,SSI,confirmation account ending 8053 vs on file ending 8242
+T-000395,SECURITIES,available 15800 vs delivery 19000
+T-000423,PRICE_QTY,commission 17144.08 vs booked 10715.05 (rate 0.08% vs 0.05%)
+T-000425,PRICE_QTY,quantity 3600 vs booked 6300
+T-000434,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000440,ALLOC,allocation for fund F10 missing; sum 24000 vs block 38700
+T-000465,PRICE_QTY,quantity 12400 vs booked 42100
+T-000466,SSI,confirmation account ending 2440 vs on file ending 3391
+T-000473,UNMATCHED,confirmation not affirmed
+T-000474,SSI,confirmation account ending 7413 vs on file ending 8839
+T-000490,PRICE_QTY,quantity 71200 vs booked 21700
+T-000495,SSI,confirmation account ending 0421 vs on file ending 0140
+T-000508,CORP_ACTION,"MERGER 1 new for 5 old, ex-date 2026-11-17 while pending"
+T-000511,SSI,confirmation account ending 8586 vs on file ending 8789
+T-000512,PRICE_QTY,quantity 13400 vs booked 43100
+T-000518,SSI,confirmation account ending 6227 vs on file ending 6422
+T-000531,SSI,confirmation account ending 5060 vs on file ending 9921
+T-000533,SSI,confirmation account ending 4910 vs on file ending 4551
+T-000536,PRICE_QTY,price 540.8 vs booked 546.13
+T-000538,SECURITIES,available 39000 vs delivery 44800
+T-000543,SSI,confirmation account ending 7650 vs on file ending 7980
+T-000558,SECURITIES,available 15100 vs delivery 24200
+T-000563,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000585,SSI,place of settlement Euroclear vs on file NSDL
+T-000606,PRICE_QTY,quantity 29700 vs booked 29200
+T-000610,SSI,place of settlement Euroclear vs on file CDSL
+T-000615,SSI,confirmation account ending 3759 vs on file ending 3916
+T-000618,SECURITIES,available 5800 vs delivery 14900
+T-000619,SSI,place of settlement Clearstream vs on file NSDL
+T-000630,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000632,ALLOC,allocation for fund F3 missing; sum 2800 vs block 3000
+T-000646,ALLOC,allocation for fund F8 missing; sum 16400 vs block 31500
+T-000665,SECURITIES,available 14300 vs delivery 24400
+T-000674,CORP_ACTION,"CASH_DIVIDEND INR 12 per share, ex-date 2026-11-06 while pending"
+T-000693,SSI,place of settlement DTC vs on file NSDL
+T-000701,CORP_ACTION,"MERGER 3 new for 5 old, ex-date 2026-10-23 while pending"
+T-000718,SECURITIES,available 23100 vs delivery 31400
+T-000730,SSI,place of settlement Euroclear vs on file NSDL
+T-000735,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000744,PRICE_QTY,price 2752.88 vs booked 2801.63
+T-000752,SECURITIES,available 30100 vs delivery 43000
+T-000769,SSI,place of settlement DTC vs on file CDSL
+T-000777,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000778,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000783,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000803,PRICE_QTY,commission 9559.99 vs booked 5974.99 (rate 0.08% vs 0.05%)
+T-000814,UNMATCHED,confirmation not affirmed
+T-000834,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000843,ALLOC,counterparty split differs for funds F6/F8 by 1400
+T-000859,PRICE_QTY,quantity 11400 vs booked 41100
+T-000866,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-11-17 while pending"
+T-000867,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000873,SECURITIES,available 4800 vs delivery 7600
+T-000874,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000881,PRICE_QTY,commission 68305.35 vs booked 42690.84 (rate 0.08% vs 0.05%)
+T-000890,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-000903,SSI,place of settlement CDSL vs on file NSDL
+T-000913,PRICE_QTY,quantity 88400 vs booked 48800
+T-000914,SSI,confirmation account ending 2344 vs on file ending 3354
+T-000917,ALLOC,allocation for fund F6 missing; sum 28700 vs block 34500
+T-000933,SECURITIES,available 12000 vs delivery 35300
+T-000936,ALLOC,allocation for fund F11 missing; sum 32400 vs block 48400
+T-000944,PRICE_QTY,quantity 94300 vs booked 34900
+T-000945,ALLOC,allocation for fund F5 missing; sum 3900 vs block 5000
+T-000946,PRICE_QTY,price 2542.21 vs booked 2559.97
+T-000951,SECURITIES,available 39100 vs delivery 48500
+T-000967,SECURITIES,available 1900 vs delivery 3900
+T-000969,SECURITIES,available 12700 vs delivery 17400
+T-000980,ALLOC,counterparty split differs for funds F8/F5 by 3100
+T-000982,UNMATCHED,confirmation not affirmed
+T-000984,SSI,confirmation account ending 2218 vs on file ending 1608
+T-000985,CORP_ACTION,"MERGER 2 new for 2 old, ex-date 2026-10-07 while pending"
+T-000986,CORP_ACTION,"CASH_DIVIDEND INR 12 per share, ex-date 2026-10-15 while pending"
+T-000989,SSI,confirmation account ending 5393 vs on file ending 5734
+T-000990,CORP_ACTION,"MERGER 2 new for 5 old, ex-date 2026-11-25 while pending"
+T-000991,PRICE_QTY,price 1368.88 vs booked 1346.19
+T-000993,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-000995,PRICE_QTY,quantity 8100 vs booked 1800
+T-001018,SECURITIES,available 13700 vs delivery 32800
+T-001019,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001027,UNMATCHED,confirmation not affirmed
+T-001032,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001033,SECURITIES,available 22900 vs delivery 43600
+T-001037,UNMATCHED,confirmation not affirmed
+T-001039,SSI,custodian BIC EMRTUSSY vs on file DELFUSSY
+T-001042,PRICE_QTY,commission 3140.95 vs booked 1963.09 (rate 0.08% vs 0.05%)
+T-001049,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001097,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-09 while pending"
+T-001104,PRICE_QTY,quantity 15200 vs booked 25100
+T-001108,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-001121,SSI,confirmation account ending 3698 vs on file ending 3511
+T-001129,SSI,place of settlement Clearstream vs on file CDSL
+T-001141,SSI,confirmation account ending 0721 vs on file ending 5558
+T-001146,ALLOC,allocation for fund F5 missing; sum 12800 vs block 18700
+T-001154,PRICE_QTY,quantity 7300 vs booked 3700
+T-001159,UNMATCHED,confirmation not affirmed
+T-001164,PRICE_QTY,quantity 11300 vs booked 31100
+T-001169,PRICE_QTY,quantity 35400 vs booked 45300
+T-001170,PRICE_QTY,quantity 78200 vs booked 28700
+T-001184,ALLOC,counterparty split differs for funds F1/F10 by 100
+T-001185,UNMATCHED,confirmation not affirmed
+T-001193,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001197,ALLOC,counterparty split differs for funds F8/F4 by 4300
+T-001200,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-12-03 while pending"
+T-001216,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001219,CORP_ACTION,"MERGER 2 new for 4 old, ex-date 2026-11-17 while pending"
+T-001221,PRICE_QTY,quantity 1300 vs booked 31000
+T-001239,SSI,place of settlement DTC vs on file NSDL
+T-001247,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001248,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001250,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001261,ALLOC,counterparty split differs for funds F6/F8 by 5700
+T-001267,PRICE_QTY,quantity 5600 vs booked 5500
+T-001268,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-001273,UNMATCHED,confirmation not affirmed
+T-001274,PRICE_QTY,commission 51028.73 vs booked 31892.96 (rate 0.08% vs 0.05%)
+T-001276,SECURITIES,available 20300 vs delivery 29900
+T-001283,SSI,confirmation account ending 2495 vs on file ending 2471
+T-001298,ALLOC,allocation for fund F12 missing; sum 10300 vs block 11100
+T-001300,ALLOC,allocation for fund F12 missing; sum 5600 vs block 17300
+T-001307,UNMATCHED,confirmation not affirmed
+T-001308,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001317,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-10-28 while pending"
+T-001320,SSI,place of settlement DTC vs on file NSDL
+T-001333,PRICE_QTY,quantity 52400 vs booked 42500
+T-001334,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-11-17 while pending"
+T-001335,SECURITIES,available 29000 vs delivery 32600
+T-001340,PRICE_QTY,quantity 68200 vs booked 28600
+T-001369,ALLOC,counterparty split differs for funds F1/F9 by 600
+T-001372,PRICE_QTY,commission 22449.22 vs booked 14030.76 (rate 0.08% vs 0.05%)
+T-001374,SSI,confirmation account ending 3900 vs on file ending 2079
+T-001378,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-11-11 while pending"
+T-001383,ALLOC,allocation for fund F5 missing; sum 900 vs block 900
+T-001409,SSI,custodian BIC BLUHINSY vs on file ARDNINSY
+T-001414,SECURITIES,available 19800 vs delivery 36800
+T-001416,SSI,confirmation account ending 7666 vs on file ending 7084
+T-001432,SSI,place of settlement Euroclear vs on file DTC
+T-001434,SSI,confirmation account ending 3863 vs on file ending 3437
+T-001440,ALLOC,allocation for fund F8 missing; sum 5800 vs block 9700
+T-001445,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-001462,SECURITIES,available 5300 vs delivery 8600
+T-001469,SSI,place of settlement Euroclear vs on file CDSL
+T-001474,SSI,confirmation account ending 8978 vs on file ending 8839
+T-001487,PRICE_QTY,commission 30445.68 vs booked 19028.55 (rate 0.08% vs 0.05%)
+T-001495,SSI,confirmation account ending 3942 vs on file ending 3916
+T-001498,PRICE_QTY,commission 33180.34 vs booked 20737.71 (rate 0.08% vs 0.05%)
+T-001511,UNMATCHED,confirmation not affirmed
+T-001514,SSI,confirmation account ending 1832 vs on file ending 7221
+T-001525,PRICE_QTY,quantity 92200 vs booked 22900
+T-001534,PRICE_QTY,commission 18980.92 vs booked 11863.08 (rate 0.08% vs 0.05%)
+T-001547,SSI,confirmation account ending 4232 vs on file ending 2516
+T-001559,SSI,confirmation account ending 1454 vs on file ending 1046
+T-001562,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-001564,PRICE_QTY,commission 66172.96 vs booked 41358.1 (rate 0.08% vs 0.05%)
+T-001568,UNMATCHED,confirmation not affirmed
+T-001577,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001579,SECURITIES,available 14800 vs delivery 26600
+T-001612,PRICE_QTY,quantity 9400 vs booked 4900
+T-001618,SSI,place of settlement Clearstream vs on file DTC
+T-001619,SSI,place of settlement Clearstream vs on file CDSL
+T-001625,UNMATCHED,confirmation not affirmed
+T-001637,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-001647,ALLOC,counterparty split differs for funds F2/F9 by 100
+T-001662,SECURITIES,available 9600 vs delivery 18500
+T-001667,PRICE_QTY,quantity 98200 vs booked 28900
+T-001670,SECURITIES,available 14300 vs delivery 26700
+T-001676,SSI,custodian BIC EMRTUSSY vs on file DELFUSSY
+T-001684,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-11-23 while pending"
+T-001693,UNMATCHED,confirmation not affirmed
+T-001727,SSI,place of settlement DTC vs on file CDSL
+T-001754,UNMATCHED,confirmation not affirmed
+T-001761,SSI,confirmation account ending 4561 vs on file ending 4691
+T-001765,UNMATCHED,confirmation not affirmed
+T-001780,SSI,place of settlement Clearstream vs on file NSDL
+T-001788,PRICE_QTY,commission 53245.0 vs booked 33278.13 (rate 0.08% vs 0.05%)
+T-001795,SSI,confirmation account ending 2170 vs on file ending 3714
+T-001812,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001840,PRICE_QTY,quantity 79200 vs booked 29700
+T-001856,PRICE_QTY,price 302.71 vs booked 305.34
+T-001886,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001898,SSI,confirmation account ending 1014 vs on file ending 8456
+T-001901,UNMATCHED,confirmation not affirmed
+T-001914,SSI,confirmation account ending 4705 vs on file ending 0083
+T-001915,SECURITIES,available 13500 vs delivery 28700
+T-001916,ALLOC,allocation for fund F12 missing; sum 1100 vs block 1200
+T-001920,PRICE_QTY,quantity 40100 vs booked 10400
+T-001921,ALLOC,counterparty split differs for funds F12/F2 by 2200
+T-001929,SSI,confirmation account ending 2722 vs on file ending 6313
+T-001931,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001950,PRICE_QTY,price 95.9 vs booked 94.324
+T-001954,PRICE_QTY,commission 75221.03 vs booked 47013.14 (rate 0.08% vs 0.05%)
+T-001966,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-001993,SSI,custodian BIC BLUHINSY vs on file COBTINSY
+T-001995,SSI,confirmation account ending 1046 vs on file ending 3437
+T-002004,SSI,confirmation account ending 3774 vs on file ending 6190
+T-002013,SSI,custodian BIC BLUHINSY vs on file ARDNINSY
+T-002015,SSI,confirmation account ending 4890 vs on file ending 3391
+T-002018,UNMATCHED,confirmation not affirmed
+T-002021,SSI,confirmation account ending 6550 vs on file ending 6190
+T-002024,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-10-29 while pending"
+T-002031,PRICE_QTY,quantity 74100 vs booked 14700
+T-002036,SSI,confirmation account ending 1796 vs on file ending 1033
+T-002039,PRICE_QTY,quantity 4200 vs booked 24000
+T-002044,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-11-24 while pending"
+T-002047,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-11-09 while pending"
+T-002059,SSI,confirmation account ending 1289 vs on file ending 1556
+T-002065,SECURITIES,available 7500 vs delivery 20600
+T-002070,SECURITIES,available 25500 vs delivery 40700
+T-002071,UNMATCHED,confirmation not affirmed
+T-002091,PRICE_QTY,commission 242.91 vs booked 151.82 (rate 0.08% vs 0.05%)
+T-002096,PRICE_QTY,price 3355.02 vs booked 3364.2
+T-002102,SSI,confirmation account ending 3891 vs on file ending 7340
+T-002116,ALLOC,counterparty split differs for funds F5/F12 by 200
+T-002122,SSI,confirmation account ending 1861 vs on file ending 1263
+T-002126,ALLOC,allocation for fund F5 missing; sum 13800 vs block 16600
+T-002129,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-22 while pending"
+T-002131,SECURITIES,available 7800 vs delivery 13800
+T-002141,ALLOC,counterparty split differs for funds F12/F6 by 7900
+T-002145,UNMATCHED,confirmation not affirmed
+T-002160,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-11-03 while pending"
+T-002171,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-002179,SECURITIES,available 4500 vs delivery 7100
+T-002190,PRICE_QTY,quantity 30400 vs booked 40300
+T-002195,ALLOC,allocation for fund F10 missing; sum 14200 vs block 17000
+T-002206,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002209,SSI,confirmation account ending 2353 vs on file ending 2471
+T-002235,SSI,custodian BIC COBTINSY vs on file BLUHINSY
+T-002242,SSI,custodian BIC COBTINSY vs on file BLUHINSY
+T-002243,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-11-27 while pending"
+T-002254,SECURITIES,available 4400 vs delivery 8100
+T-002255,SSI,custodian BIC COBTINSY vs on file ARDNINSY
+T-002293,UNMATCHED,confirmation not affirmed
+T-002294,ALLOC,allocation for fund F4 missing; sum 3500 vs block 25000
+T-002298,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002300,UNMATCHED,confirmation not affirmed
+T-002326,PRICE_QTY,commission 80952.37 vs booked 50595.23 (rate 0.08% vs 0.05%)
+T-002333,ALLOC,counterparty split differs for funds F5/F9 by 3700
+T-002361,ALLOC,allocation for fund F2 missing; sum 28300 vs block 29400
+T-002363,ALLOC,allocation for fund F4 missing; sum 26900 vs block 27400
+T-002364,SSI,confirmation account ending 6564 vs on file ending 8090
+T-002366,SSI,confirmation account ending 4643 vs on file ending 4372
+T-002378,UNMATCHED,confirmation not affirmed
+T-002387,PRICE_QTY,quantity 41300 vs booked 31400
+T-002403,UNMATCHED,confirmation not affirmed
+T-002409,SSI,place of settlement Clearstream vs on file DTC
+T-002420,SECURITIES,available 200 vs delivery 700
+T-002421,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002426,PRICE_QTY,commission 120005.8 vs booked 75003.63 (rate 0.08% vs 0.05%)
+T-002427,CORP_ACTION,"CASH_DIVIDEND USD 0.45 per share, ex-date 2026-11-09 while pending"
+T-002438,ALLOC,allocation for fund F2 missing; sum 3200 vs block 3500
+T-002440,SECURITIES,available 13400 vs delivery 32700
+T-002454,ALLOC,counterparty split differs for funds F12/F4 by 1800
+T-002460,SECURITIES,available 12500 vs delivery 14000
+T-002461,CORP_ACTION,"CASH_DIVIDEND INR 2 per share, ex-date 2026-11-27 while pending"
+T-002466,SSI,confirmation account ending 4301 vs on file ending 0801
+T-002491,SSI,place of settlement Clearstream vs on file NSDL
+T-002511,SSI,confirmation account ending 0609 vs on file ending 1915
+T-002515,SSI,confirmation account ending 0732 vs on file ending 0083
+T-002522,PRICE_QTY,quantity 57300 vs booked 37500
+T-002526,SECURITIES,available 6800 vs delivery 9300
+T-002534,UNMATCHED,confirmation not affirmed
+T-002537,SSI,place of settlement CDSL vs on file NSDL
+T-002538,SSI,custodian BIC BLUHINSY vs on file ARDNINSY
+T-002540,SSI,custodian BIC ARDNINSY vs on file BLUHINSY
+T-002543,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002561,SSI,confirmation account ending 3374 vs on file ending 9578
+T-002562,PRICE_QTY,price 3110.52 vs booked 3090.34
+T-002569,UNMATCHED,confirmation not affirmed
+T-002589,UNMATCHED,confirmation not affirmed
+T-002600,ALLOC,counterparty split differs for funds F6/F9 by 100
+T-002604,SSI,place of settlement CDSL vs on file Clearstream
+T-002605,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002607,SECURITIES,available 13600 vs delivery 26500
+T-002642,SSI,confirmation account ending 0343 vs on file ending 2079
+T-002671,SSI,confirmation account ending 6371 vs on file ending 6832
+T-002673,SSI,place of settlement DTC vs on file NSDL
+T-002678,ALLOC,allocation for fund F9 missing; sum 3400 vs block 9400
+T-002708,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-002709,PRICE_QTY,quantity 69200 vs booked 29600
+T-002711,UNMATCHED,confirmation not affirmed
+T-002721,SSI,confirmation account ending 2428 vs on file ending 1317
+T-002724,SSI,confirmation account ending 3584 vs on file ending 3511
+T-002731,ALLOC,allocation for fund F1 missing; sum 14100 vs block 24600
+T-002742,ALLOC,allocation for fund F6 missing; sum 4200 vs block 4300
+T-002743,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-002747,PRICE_QTY,quantity 97400 vs booked 47900
+T-002750,SSI,confirmation account ending 6406 vs on file ending 6190
+T-002755,SECURITIES,available 7900 vs delivery 11800
+T-002758,SSI,place of settlement DTC vs on file CDSL
+T-002780,SSI,confirmation account ending 8142 vs on file ending 3765
+T-002787,PRICE_QTY,quantity 97400 vs booked 47900
+T-002803,PRICE_QTY,commission 32991.18 vs booked 20619.49 (rate 0.08% vs 0.05%)
+T-002811,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002812,PRICE_QTY,quantity 75100 vs booked 15700
+T-002819,ALLOC,allocation for fund F8 missing; sum 3000 vs block 3100
+T-002840,UNMATCHED,confirmation not affirmed
+T-002850,UNMATCHED,confirmation not affirmed
+T-002853,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-002858,ALLOC,allocation for fund F8 missing; sum 7700 vs block 21600
+T-002869,SSI,confirmation account ending 7379 vs on file ending 7521
+T-002889,UNMATCHED,confirmation not affirmed
+T-002895,ALLOC,counterparty split differs for funds F9/F6 by 100
+T-002904,CORP_ACTION,"CASH_DIVIDEND INR 2 per share, ex-date 2026-11-16 while pending"
+T-002906,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002910,SSI,place of settlement NSDL vs on file CDSL
+T-002917,SSI,confirmation account ending 6478 vs on file ending 4734
+T-002918,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002922,UNMATCHED,confirmation not affirmed
+T-002937,SSI,confirmation account ending 4871 vs on file ending 4630
+T-002951,UNMATCHED,confirmation not affirmed
+T-002956,SSI,confirmation account ending 9110 vs on file ending 8791
+T-002958,SSI,custodian BIC BLUHINSY vs on file COBTINSY
+T-002969,SSI,custodian BIC ARDNINSY vs on file BLUHINSY
+T-002980,ALLOC,allocation for fund F4 missing; sum 8000 vs block 19200
+T-002989,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-12-10 while pending"
+T-002991,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-002992,CORP_ACTION,"MERGER 2 new for 4 old, ex-date 2026-12-10 while pending"
+T-003003,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-10-07 while pending"
+T-003009,SSI,place of settlement DTC vs on file CDSL
+T-003014,SECURITIES,available 16300 vs delivery 28600
+T-003020,ALLOC,allocation for fund F5 missing; sum 12900 vs block 26700
+T-003024,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003031,SSI,confirmation account ending 6859 vs on file ending 6776
+T-003037,UNMATCHED,confirmation not affirmed
+T-003043,PRICE_QTY,quantity 53200 vs booked 23500
+T-003066,UNMATCHED,confirmation not affirmed
+T-003071,SSI,place of settlement Euroclear vs on file NSDL
+T-003075,CORP_ACTION,"MERGER 3 new for 5 old, ex-date 2026-10-07 while pending"
+T-003088,ALLOC,allocation for fund F11 missing; sum 32400 vs block 40800
+T-003093,UNMATCHED,confirmation not affirmed
+T-003096,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-12-09 while pending"
+T-003101,PRICE_QTY,quantity 1050 vs booked 1150
+T-003114,SECURITIES,available 8500 vs delivery 12900
+T-003134,SSI,custodian BIC HRBRGBSY vs on file GRNTBESY
+T-003136,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-003155,SECURITIES,available 16500 vs delivery 19300
+T-003161,UNMATCHED,confirmation not affirmed
+T-003176,ALLOC,counterparty split differs for funds F5/F4 by 1700
+T-003177,SSI,place of settlement CDSL vs on file NSDL
+T-003178,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-003181,PRICE_QTY,commission 12716.12 vs booked 7947.58 (rate 0.08% vs 0.05%)
+T-003193,UNMATCHED,confirmation not affirmed
+T-003206,PRICE_QTY,price 2763.58 vs booked 2787.44
+T-003219,SECURITIES,available 17100 vs delivery 20300
+T-003234,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003254,PRICE_QTY,price 1021.54 vs booked 1017.69
+T-003271,PRICE_QTY,quantity 500 vs booked 5000
+T-003282,SECURITIES,available 15500 vs delivery 17300
+T-003286,SSI,confirmation account ending 8513 vs on file ending 1263
+T-003307,SSI,confirmation account ending 1035 vs on file ending 9639
+T-003327,SECURITIES,available 19600 vs delivery 49700
+T-003334,UNMATCHED,confirmation not affirmed
+T-003354,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003364,SECURITIES,available 44100 vs delivery 49200
+T-003368,SSI,place of settlement Clearstream vs on file CDSL
+T-003373,SECURITIES,available 39000 vs delivery 46500
+T-003376,UNMATCHED,confirmation not affirmed
+T-003407,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-11-06 while pending"
+T-003409,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003413,SECURITIES,available 1700 vs delivery 2950
+T-003419,SECURITIES,available 17200 vs delivery 21900
+T-003420,PRICE_QTY,quantity 18300 vs booked 38100
+T-003421,PRICE_QTY,price 310.54 vs booked 314.2
+T-003426,SSI,place of settlement Clearstream vs on file DTC
+T-003428,PRICE_QTY,price 3152.75 vs booked 3162.82
+T-003431,ALLOC,counterparty split differs for funds F6/F7 by 4000
+T-003433,SECURITIES,available 28300 vs delivery 37000
+T-003442,SSI,place of settlement DTC vs on file NSDL
+T-003447,SECURITIES,available 200 vs delivery 500
+T-003462,UNMATCHED,confirmation not affirmed
+T-003469,SECURITIES,available 40800 vs delivery 49300
+T-003475,ALLOC,allocation for fund F12 missing; sum 25600 vs block 30400
+T-003482,SSI,confirmation account ending 7697 vs on file ending 4804
+T-003491,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003502,ALLOC,counterparty split differs for funds F2/F10 by 4300
+T-003504,CORP_ACTION,"MERGER 3 new for 2 old, ex-date 2026-12-15 while pending"
+T-003528,SSI,confirmation account ending 3805 vs on file ending 7340
+T-003537,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003544,ALLOC,allocation for fund F5 missing; sum 5100 vs block 18700
+T-003549,UNMATCHED,confirmation not affirmed
+T-003591,ALLOC,counterparty split differs for funds F2/F4 by 200
+T-003632,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-07 while pending"
+T-003637,UNMATCHED,confirmation not affirmed
+T-003638,ALLOC,counterparty split differs for funds F8/F2 by 100
+T-003671,SSI,confirmation account ending 0380 vs on file ending 9608
+T-003684,SSI,place of settlement Euroclear vs on file NSDL
+T-003688,SSI,confirmation account ending 3698 vs on file ending 3511
+T-003689,SSI,custodian BIC EMRTUSSY vs on file DELFUSSY
+T-003692,ALLOC,allocation for fund F9 missing; sum 15100 vs block 15800
+T-003709,SSI,custodian BIC ARDNINSY vs on file COBTINSY
+T-003750,ALLOC,allocation for fund F1 missing; sum 36000 vs block 38700
+T-003755,UNMATCHED,confirmation not affirmed
+T-003769,SSI,confirmation account ending 2062 vs on file ending 3916
+T-003775,PRICE_QTY,commission 153596.1 vs booked 95997.56 (rate 0.08% vs 0.05%)
+T-003776,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-12-01 while pending"
+T-003791,CORP_ACTION,"SPLIT 5-for-1, ex-date 2026-12-10 while pending"
+T-003797,UNMATCHED,confirmation not affirmed
+T-003798,SSI,place of settlement CDSL vs on file NSDL
+T-003815,CORP_ACTION,"MERGER 3 new for 2 old, ex-date 2026-12-14 while pending"
+T-003816,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003824,CORP_ACTION,"CASH_DIVIDEND INR 12 per share, ex-date 2026-10-19 while pending"
+T-003827,PRICE_QTY,price 2890.56 vs booked 2853.75
+T-003828,SSI,confirmation account ending 4677 vs on file ending 8913
+T-003833,UNMATCHED,confirmation not affirmed
+T-003837,ALLOC,counterparty split differs for funds F8/F9 by 100
+T-003838,SSI,confirmation account ending 3057 vs on file ending 1915
+T-003839,PRICE_QTY,quantity 33200 vs booked 23300
+T-003844,SSI,confirmation account ending 0387 vs on file ending 0729
+T-003852,CORP_ACTION,"CASH_DIVIDEND INR 5 per share, ex-date 2026-10-06 while pending"
+T-003855,SSI,place of settlement Clearstream vs on file NSDL
+T-003861,PRICE_QTY,quantity 6100 vs booked 1600
+T-003867,ALLOC,counterparty split differs for funds F9/F4 by 400
+T-003877,SSI,custodian BIC BLUHINSY vs on file COBTINSY
+T-003878,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-003879,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-10-27 while pending"
+T-003885,SSI,confirmation account ending 1500 vs on file ending 1084
+T-003892,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-003897,CORP_ACTION,"MERGER 3 new for 5 old, ex-date 2026-10-08 while pending"
+T-003921,ALLOC,allocation for fund F3 missing; sum 350 vs block 450
+T-003924,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-003928,SECURITIES,available 14700 vs delivery 19800
+T-003939,PRICE_QTY,quantity 2400 vs booked 4250
+T-003941,SSI,confirmation account ending 6966 vs on file ending 4691
+T-003950,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-003956,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-27 while pending"
+T-003958,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-16 while pending"
+T-003974,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004000,ALLOC,allocation for fund F6 missing; sum 21300 vs block 26900
+T-004003,CORP_ACTION,"CASH_DIVIDEND INR 5 per share, ex-date 2026-10-27 while pending"
+T-004012,ALLOC,counterparty split differs for funds F6/F7 by 1200
+T-004018,PRICE_QTY,commission 55161.37 vs booked 34475.86 (rate 0.08% vs 0.05%)
+T-004022,SECURITIES,available 20900 vs delivery 33400
+T-004031,SSI,confirmation account ending 5640 vs on file ending 5376
+T-004034,PRICE_QTY,quantity 81200 vs booked 21800
+T-004038,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004040,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-12-01 while pending"
+T-004050,SSI,confirmation account ending 7393 vs on file ending 1192
+T-004052,UNMATCHED,confirmation not affirmed
+T-004063,UNMATCHED,confirmation not affirmed
+T-004070,SSI,place of settlement Clearstream vs on file NSDL
+T-004085,UNMATCHED,confirmation not affirmed
+T-004089,SSI,confirmation account ending 1446 vs on file ending 1046
+T-004093,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-004104,SSI,custodian BIC BLUHINSY vs on file ARDNINSY
+T-004118,PRICE_QTY,commission 6811.68 vs booked 4257.3 (rate 0.08% vs 0.05%)
+T-004119,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-30 while pending"
+T-004122,SSI,confirmation account ending 0433 vs on file ending 2164
+T-004144,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004151,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004165,ALLOC,counterparty split differs for funds F11/F7 by 2200
+T-004174,SSI,place of settlement Clearstream vs on file NSDL
+T-004191,SECURITIES,available 0 vs delivery 200
+T-004194,SSI,confirmation account ending 4351 vs on file ending 4098
+T-004196,SSI,confirmation account ending 2504 vs on file ending 4734
+T-004200,PRICE_QTY,commission 65.79 vs booked 41.12 (rate 0.08% vs 0.05%)
+T-004221,SECURITIES,available 9100 vs delivery 29800
+T-004226,PRICE_QTY,quantity 9400 vs booked 4900
+T-004228,UNMATCHED,confirmation not affirmed
+T-004229,SECURITIES,available 9800 vs delivery 12000
+T-004236,SSI,confirmation account ending 4204 vs on file ending 6422
+T-004238,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004241,SSI,confirmation account ending 4361 vs on file ending 4917
+T-004253,SSI,confirmation account ending 4108 vs on file ending 7784
+T-004256,SECURITIES,available 26200 vs delivery 35300
+T-004257,SSI,custodian BIC COBTINSY vs on file ARDNINSY
+T-004265,ALLOC,counterparty split differs for funds F11/F10 by 2100
+T-004280,ALLOC,allocation for fund F5 missing; sum 1500 vs block 2000
+T-004285,PRICE_QTY,quantity 7100 vs booked 1700
+T-004294,PRICE_QTY,price 2159.34 vs booked 2164.81
+T-004304,SSI,custodian BIC COBTINSY vs on file BLUHINSY
+T-004311,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004325,SSI,place of settlement DTC vs on file NSDL
+T-004327,PRICE_QTY,price 327.41 vs booked 328.48
+T-004341,UNMATCHED,confirmation not affirmed
+T-004349,SSI,confirmation account ending 1473 vs on file ending 1183
+T-004353,SSI,confirmation account ending 3969 vs on file ending 1033
+T-004363,SSI,confirmation account ending 6183 vs on file ending 6082
+T-004365,SSI,custodian BIC BLUHINSY vs on file COBTINSY
+T-004373,SSI,place of settlement DTC vs on file NSDL
+T-004382,SSI,confirmation account ending 1683 vs on file ending 1887
+T-004389,SSI,confirmation account ending 6741 vs on file ending 6665
+T-004391,PRICE_QTY,quantity 8200 vs booked 7700
+T-004396,ALLOC,counterparty split differs for funds F4/F11 by 3700
+T-004397,ALLOC,allocation for fund F2 missing; sum 18100 vs block 23100
+T-004413,PRICE_QTY,quantity 5300 vs booked 3500
+T-004415,PRICE_QTY,price 120.38 vs booked 122.17
+T-004426,ALLOC,counterparty split differs for funds F11/F9 by 3000
+T-004448,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004450,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004455,SSI,confirmation account ending 8918 vs on file ending 7642
+T-004461,SSI,confirmation account ending 2080 vs on file ending 2929
+T-004464,PRICE_QTY,price 2805.31 vs booked 2765.55
+T-004474,SSI,custodian BIC BLUHINSY vs on file ARDNINSY
+T-004480,SSI,confirmation account ending 4499 vs on file ending 4691
+T-004486,UNMATCHED,confirmation not affirmed
+T-004490,ALLOC,allocation for fund F12 missing; sum 4500 vs block 36800
+T-004504,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004511,ALLOC,counterparty split differs for funds F8/F5 by 700
+T-004518,SSI,custodian BIC BLUHINSY vs on file COBTINSY
+T-004526,SECURITIES,available 8600 vs delivery 20800
+T-004530,PRICE_QTY,quantity 4600 vs booked 6400
+T-004539,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-10-12 while pending"
+T-004542,UNMATCHED,confirmation not affirmed
+T-004559,UNMATCHED,confirmation not affirmed
+T-004567,SECURITIES,available 7500 vs delivery 10700
+T-004577,ALLOC,counterparty split differs for funds F12/F8 by 100
+T-004584,ALLOC,allocation for fund F9 missing; sum 2100 vs block 2600
+T-004589,SECURITIES,available 16000 vs delivery 28600
+T-004599,PRICE_QTY,price 2404.69 vs booked 2374.72
+T-004612,SSI,confirmation account ending 9913 vs on file ending 9050
+T-004615,PRICE_QTY,quantity 22400 vs booked 42200
+T-004622,SECURITIES,available 2500 vs delivery 6100
+T-004633,SSI,confirmation account ending 4297 vs on file ending 4296
+T-004642,SSI,place of settlement Euroclear vs on file NSDL
+T-004646,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004658,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-004671,UNMATCHED,confirmation not affirmed
+T-004677,PRICE_QTY,quantity 84200 vs booked 24800
+T-004684,ALLOC,allocation for fund F4 missing; sum 10400 vs block 25200
+T-004701,CORP_ACTION,"MERGER 3 new for 2 old, ex-date 2026-11-25 while pending"
+T-004710,PRICE_QTY,quantity 5600 vs booked 6500
+T-004712,CORP_ACTION,"BONUS 1-for-2, ex-date 2026-12-14 while pending"
+T-004717,SSI,place of settlement Clearstream vs on file DTC
+T-004721,SSI,place of settlement Euroclear vs on file NSDL
+T-004748,SSI,confirmation account ending 4185 vs on file ending 4630
+T-004751,ALLOC,counterparty split differs for funds F11/F6 by 2500
+T-004752,SSI,custodian BIC ARDNINSY vs on file BLUHINSY
+T-004758,SSI,confirmation account ending 0616 vs on file ending 4198
+T-004768,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-004780,CORP_ACTION,"CASH_DIVIDEND INR 8 per share, ex-date 2026-10-07 while pending"
+T-004787,SSI,place of settlement Clearstream vs on file NSDL
+T-004812,ALLOC,fund manager sent a late allocation change by email; OMS not updated
+T-004815,PRICE_QTY,quantity 12400 vs booked 42100
+T-004830,PRICE_QTY,quantity 11200 vs booked 21100
+T-004831,SSI,confirmation account ending 9959 vs on file ending 1915
+T-004842,PRICE_QTY,commission 24824.44 vs booked 15515.27 (rate 0.08% vs 0.05%)
+T-004845,PRICE_QTY,quantity 4700 vs booked 7400
+T-004852,ALLOC,allocation for fund F5 missing; sum 8100 vs block 10200
+T-004854,PRICE_QTY,commission 18610.77 vs booked 11631.73 (rate 0.08% vs 0.05%)
+T-004859,ALLOC,counterparty split differs for funds F1/F7 by 100
+T-004873,SSI,confirmation account ending 9969 vs on file ending 9608
+T-004880,ALLOC,counterparty split differs for funds F10/F9 by 300
+T-004890,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-004905,PRICE_QTY,commission 437.59 vs booked 273.5 (rate 0.08% vs 0.05%)
+T-004907,ALLOC,counterparty split differs for funds F5/F1 by 6000
+T-004918,UNMATCHED,confirmation not affirmed
+T-004921,PRICE_QTY,price 3436.52 vs booked 3397.12
+T-004927,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-10-16 while pending"
+T-004932,PRICE_QTY,price 3062.76 vs booked 3039.39
+T-004934,SECURITIES,available 13400 vs delivery 19200
+T-004939,SSI,custodian BIC COBTINSY vs on file BLUHINSY
+T-004942,SSI,confirmation account ending 3967 vs on file ending 1183
+T-004950,PRICE_QTY,price 1350.99 vs booked 1358.34
+T-004951,PRICE_QTY,price 289.69 vs booked 286.07
+T-004952,ALLOC,allocation for fund F7 missing; sum 12300 vs block 18000
+T-004959,SSI,confirmation account ending 6177 vs on file ending 6776
+T-004979,SSI,confirmation account ending 8746 vs on file ending 5268
+T-004981,CORP_ACTION,"SPLIT 2-for-1, ex-date 2026-12-14 while pending"
+T-004982,UNMATCHED,no confirmation received (counterparty cannot find trade)
+T-004993,SECURITIES,available 9700 vs delivery 20000
+T-004996,CORP_ACTION,"BONUS 1-for-1, ex-date 2026-11-19 while pending"
